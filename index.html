@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CourseFlow 3.0 — Platforma i Kreator Kursów Online</title>
+  <title>CourseFlow 3.5 — Platforma i Kreator Kursów Online</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -69,52 +69,23 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .cf-surface {
-      background-color: var(--bg-surface);
-      border-color: var(--border-color);
-    }
+    .cf-surface { background-color: var(--bg-surface); border-color: var(--border-color); }
+    .cf-surface-2 { background-color: var(--bg-surface-2); border-color: var(--border-color); }
+    .cf-muted { color: var(--text-muted); }
 
-    .cf-surface-2 {
-      background-color: var(--bg-surface-2);
-      border-color: var(--border-color);
-    }
+    .cf-accent-bg { background-color: var(--accent); color: #ffffff; }
+    [data-theme="glamour"] .cf-accent-bg { color: #120e07; }
+    .cf-accent-bg:hover { background-color: var(--accent-hover); }
 
-    .cf-muted {
-      color: var(--text-muted);
-    }
-
-    .cf-accent-bg {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-    [data-theme="glamour"] .cf-accent-bg {
-      color: #120e07;
-    }
-
-    .cf-accent-bg:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .cf-accent-soft {
-      background-color: var(--accent-soft);
-      color: var(--accent-text);
-      border-color: var(--border-color);
-    }
-
-    .cf-hero {
-      background: var(--hero-grad);
-      border-color: var(--border-color);
-    }
+    .cf-accent-soft { background-color: var(--accent-soft); color: var(--accent-text); border-color: var(--border-color); }
+    .cf-hero { background: var(--hero-grad); border-color: var(--border-color); }
 
     .cf-input {
       background-color: var(--bg-surface-2);
       border: 1px solid var(--border-color);
       color: var(--text-main);
     }
-    .cf-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+    .cf-input:focus { outline: none; border-color: var(--accent); }
 
     .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
     .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.3); border-radius: 9999px; }
@@ -130,12 +101,11 @@
           CF
         </div>
         <div>
-          <div class="font-bold text-base leading-tight tracking-tight">CourseFlow</div>
-          <div class="text-[11px] cf-muted">Studio Kursów Online • 0 zł</div>
+          <div class="font-bold text-base leading-tight tracking-tight">CourseFlow <span class="text-xs font-semibold opacity-75">3.5</span></div>
+          <div class="text-[11px] cf-muted">Studio Kursów Online • Szablony & Fiszki</div>
         </div>
       </button>
 
-      <!-- Nawigacja główna -->
       <nav class="flex items-center gap-1.5 cf-surface-2 p-1 rounded-xl border">
         <button id="nav-dashboard" onclick="setView('dashboard')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cf-accent-bg transition">
           Strona Główna
@@ -148,7 +118,6 @@
         </button>
       </nav>
 
-      <!-- Wybór estetyki + eksport -->
       <div class="flex flex-wrap items-center gap-2">
         <select id="theme-selector" onchange="applyTheme(this.value)" title="Styl wizualny strony"
           class="cf-input rounded-xl px-2.5 py-1.5 text-xs font-semibold cursor-pointer">
@@ -174,30 +143,32 @@
 
   <!-- WIDOK 1: STRONA GŁÓWNA / KATALOG KURSÓW -->
   <main id="view-dashboard" class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
-    <!-- Hero Section -->
     <section class="cf-hero border rounded-3xl p-6 sm:p-10 space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-3 max-w-2xl">
           <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider cf-accent-soft border px-3 py-1 rounded-full">
-            Platforma edukacyjna nowej generacji
+            Start w 30 sekund • Gotowe szablony • Fiszki & Testy
           </span>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Twórz kursy z wideo, eBookami, prezentacjami i testami w jednym miejscu
+            Platforma do tworzenia i nauki kursów, którą chce się otwierać każdego dnia
           </h1>
           <p class="text-sm sm:text-base cf-muted leading-relaxed">
-            Zaprojektuj własną akademię online bez abonamentów. Wybierz ulubiony klimat wizualny strony, ułóż lekcje z wieloma zakładkami i udostępnij gotowy kurs jednym plikiem HTML.
+            Wybierz styl strony, wystartuj z gotowego szablonu albo zbuduj własny program z wideo, eBookami, prezentacjami, fiszkami, ściągawką i testem wielokrotnego wyboru.
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
-            <button onclick="createNewCourse()" class="px-5 py-3 rounded-2xl cf-accent-bg font-bold text-sm transition shadow-lg">
-              + Stwórz nowy kurs
+            <button onclick="openTemplatePicker()" class="px-5 py-3 rounded-2xl cf-accent-bg font-bold text-sm transition shadow-lg">
+              + Nowy kurs z szablonu
             </button>
-            <button onclick="setView('editor')" class="px-5 py-3 rounded-2xl cf-surface border font-semibold text-sm transition">
-              Otwórz aktywny edytor
+            <button onclick="createNewCourse('blank')" class="px-5 py-3 rounded-2xl cf-surface border font-semibold text-sm transition">
+              Pusty kurs od zera
+            </button>
+            <button onclick="setView('editor')" class="px-4 py-3 rounded-2xl cf-accent-soft border font-semibold text-sm transition">
+              Edytor aktywnego kursu
             </button>
           </div>
         </div>
 
-        <!-- Karta wyboru estetyki bezpośrednio na stronie głównej -->
+        <!-- Karta wyboru estetyki -->
         <div class="cf-surface border rounded-2xl p-4 sm:p-5 w-full lg:w-80 space-y-3 shrink-0">
           <div class="text-xs font-bold uppercase tracking-wider cf-muted">Wybierz estetykę strony</div>
           <div class="grid grid-cols-2 gap-2">
@@ -233,28 +204,57 @@
         </div>
       </div>
 
-      <!-- Pasek atutów -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+      <!-- Panel wyboru szablonu (ukryty dopóki nie kliknie się "+ Nowy kurs z szablonu") -->
+      <div id="template-picker-panel" class="hidden cf-surface border rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold">Wybierz gotowy szablon startowy</h3>
+            <p class="text-xs cf-muted">Od razu dostaniesz ułożone lekcje, fiszki, ściągawkę i test — wszystko możesz dowolnie zmienić.</p>
+          </div>
+          <button onclick="document.getElementById('template-picker-panel').classList.add('hidden')" class="text-xs cf-muted px-2.5 py-1 rounded-lg border cf-surface-2">
+            Zamknij
+          </button>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <button onclick="createNewCourse('language')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1.5 hover:border-indigo-400 transition">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">Szablon 1 • Języki & Słownictwo</div>
+            <div class="text-sm font-bold">Kurs językowy z fiszkami</div>
+            <p class="text-xs cf-muted">Gotowe zwroty, fiszki przód/tył, ściągawka gramatyczna i quiz wielokrotnego wyboru.</p>
+          </button>
+          <button onclick="createNewCourse('exam')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1.5 hover:border-indigo-400 transition">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">Szablon 2 • Powtórka do egzaminu</div>
+            <div class="text-sm font-bold">Szybka powtórka z esencją</div>
+            <p class="text-xs cf-muted">Krótkie notatki, ściągawka w 60 sekund, fiszki pojęć i test sprawdzający.</p>
+          </button>
+          <button onclick="createNewCourse('workshop')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1.5 hover:border-indigo-400 transition">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">Szablon 3 • Warsztat / Projekt</div>
+            <div class="text-sm font-bold">Program praktyczny krok po kroku</div>
+            <p class="text-xs cf-muted">Moduły z wideo, eBookiem, prezentacją, dodatkami i własną zakładką twórcy.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kafelki przewag -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
         <div class="cf-surface border rounded-2xl p-3.5">
-          <div class="text-xs font-bold">5 zakładek w lekcji</div>
-          <div class="text-[11px] cf-muted mt-0.5">Wideo, eBooki, Prezentacje, Testy i Dodatki</div>
+          <div class="text-xs font-bold">Fiszki & Ściągawka 60s</div>
+          <div class="text-[11px] cf-muted mt-0.5">Aktywne powtórki „Umiem / Powtórz” i esencja lekcji</div>
         </div>
         <div class="cf-surface border rounded-2xl p-3.5">
-          <div class="text-xs font-bold">Quizy wielokrotnego wyboru</div>
-          <div class="text-[11px] cf-muted mt-0.5">Dowolna liczba opcji i kilka poprawnych odpowiedzi</div>
+          <div class="text-xs font-bold">Quiz wielokrotnego wyboru</div>
+          <div class="text-[11px] cf-muted mt-0.5">Jedna lub wiele poprawnych odpowiedzi z weryfikacją</div>
         </div>
         <div class="cf-surface border rounded-2xl p-3.5">
-          <div class="text-xs font-bold">4 motywy wizualne</div>
-          <div class="text-[11px] cf-muted mt-0.5">Jasny, ciemny, glamour oraz kremowy</div>
+          <div class="text-xs font-bold">Własne zakładki twórcy</div>
+          <div class="text-[11px] cf-muted mt-0.5">Dodaj własną zakładkę i ukryj puste u kursanta</div>
         </div>
         <div class="cf-surface border rounded-2xl p-3.5">
-          <div class="text-xs font-bold">Eksport 1-klik</div>
-          <div class="text-[11px] cf-muted mt-0.5">Samodzielna strona kursu w jednym pliku HTML</div>
+          <div class="text-xs font-bold">4 motywy + Eksport HTML</div>
+          <div class="text-[11px] cf-muted mt-0.5">Dark, Glamour, Light, Cream i eksport jednym kliknięciem</div>
         </div>
       </div>
     </section>
 
-    <!-- Katalog kursów -->
     <section class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -286,21 +286,18 @@
       <div class="grid md:grid-cols-3 gap-4">
         <div class="md:col-span-2">
           <label class="block text-xs font-medium cf-muted mb-1.5">Tytuł kursu</label>
-          <input id="course-title" type="text" oninput="updateCourseMeta()" placeholder="Np. Nowoczesny Biznes & Design"
-            class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
+          <input id="course-title" type="text" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-medium cf-muted mb-1.5">Autor / Marka</label>
-          <input id="course-author" type="text" oninput="updateCourseMeta()" placeholder="Twoje imię lub nazwa"
-            class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
+          <input id="course-author" type="text" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
         </div>
       </div>
 
       <div class="grid md:grid-cols-3 gap-4">
         <div>
           <label class="block text-xs font-medium cf-muted mb-1.5">Kategoria</label>
-          <input id="course-category" type="text" oninput="updateCourseMeta()" placeholder="Np. Biznes, Języki, Design"
-            class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
+          <input id="course-category" type="text" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-medium cf-muted mb-1.5">Poziom</label>
@@ -324,8 +321,7 @@
 
       <div>
         <label class="block text-xs font-medium cf-muted mb-1.5">Opis kursu</label>
-        <textarea id="course-desc" rows="2" oninput="updateCourseMeta()" placeholder="Czego dokładnie nauczy się kursant?"
-          class="w-full cf-input rounded-xl px-4 py-2.5 text-sm"></textarea>
+        <textarea id="course-desc" rows="2" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm"></textarea>
       </div>
     </section>
 
@@ -333,7 +329,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold">Moduły i lekcje z zakładkami</h2>
-          <p class="text-xs cf-muted">Każda lekcja zawiera zakładki: Lekcja, eBooki, Prezentacje, Test oraz Dodatki.</p>
+          <p class="text-xs cf-muted">Każda lekcja może mieć: Lekcję, Ściągawkę 60s, Fiszki, eBooki, Prezentacje, Test, Dodatki oraz Własną zakładkę.</p>
         </div>
         <button onclick="addModule()" class="cf-accent-bg font-semibold px-4 py-2.5 rounded-xl text-sm transition shadow-md">
           + Dodaj moduł
@@ -347,7 +343,6 @@
   <!-- WIDOK 3: WIDOK KURSANTA -->
   <main id="view-player" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-7">
     <div class="grid lg:grid-cols-12 gap-6 items-start">
-      <!-- Lewa kolumna -->
       <aside class="lg:col-span-4 space-y-4">
         <div class="cf-surface border rounded-2xl overflow-hidden">
           <div id="player-banner" class="h-24 bg-gradient-to-r from-indigo-600 to-violet-700 p-4 flex items-end justify-between">
@@ -383,7 +378,6 @@
         <div id="player-sidebar" class="cf-surface border rounded-2xl p-4 space-y-4 max-h-[60vh] overflow-y-auto scrollbar-thin"></div>
       </aside>
 
-      <!-- Prawa kolumna -->
       <section class="lg:col-span-8">
         <div id="lesson-player" class="cf-surface border rounded-2xl p-6 space-y-6"></div>
       </section>
@@ -416,71 +410,193 @@
   </div>
 
   <script>
-    const COURSES_KEY = 'courseflow_v4_courses';
-    const ACTIVE_COURSE_KEY = 'courseflow_v4_active_id';
-    const PROGRESS_KEY = 'courseflow_v4_progress';
-    const NOTES_KEY = 'courseflow_v4_notes';
-    const THEME_KEY = 'courseflow_v4_theme';
+    const COURSES_KEY = 'courseflow_v35_courses';
+    const ACTIVE_COURSE_KEY = 'courseflow_v35_active_id';
+    const PROGRESS_KEY = 'courseflow_v35_progress';
+    const NOTES_KEY = 'courseflow_v35_notes';
+    const MASTERED_FLASHCARDS_KEY = 'courseflow_v35_mastered_cards';
+    const THEME_KEY = 'courseflow_v35_theme';
 
-    const starterCourses = [
-      {
-        id: 'course-1',
-        title: 'Architektura Produktów Cyfrowych & Marka Premium',
+    function makeLesson(partial = {}) {
+      return {
+        id: Date.now() + Math.floor(Math.random() * 100000),
+        title: 'Nowa lekcja',
+        videoUrl: '',
+        content: '',
+        summary60s: '',
+        task: '',
+        flashcards: [], // [{ front: '', back: '' }]
+        ebookTitle: '',
+        ebookContent: '',
+        ebookUrl: '',
+        presentationTitle: '',
+        presentationNotes: '',
+        presentationUrl: '',
+        extrasTitle: '',
+        extrasUrl: '',
+        customTabTitle: '',
+        customTabContent: '',
+        customTabUrl: '',
+        quizQuestion: '',
+        quizOptions: ['Opcja A', 'Opcja B', 'Opcja C'],
+        quizCorrectIndices: [0],
+        ...partial
+      };
+    }
+
+    const templates = {
+      language: () => ({
+        id: 'course-' + Date.now(),
+        title: 'Szybki Start: Słownictwo i Zwroty w Praktyce',
         author: 'CourseFlow Studio',
-        category: 'Biznes & Design',
+        category: 'Języki',
         level: 'Dla początkujących',
-        theme: 'from-amber-500 via-yellow-600 to-amber-800',
-        description: 'Kompletny program łączący materiały wideo, eBooki, prezentacje oraz testy sprawdzające wiedzę.',
+        theme: 'from-indigo-600 to-violet-700',
+        description: 'Praktyczny kurs z fiszkami przód/tył, ściągawką w 60 sekund i quizem wielokrotnego wyboru.',
         modules: [
           {
-            id: 101,
-            title: 'Moduł 1: Strategia i struktura kursu',
+            id: Date.now() + 1,
+            title: 'Moduł 1: Codzienna komunikacja',
             lessons: [
-              {
-                id: 1001,
-                title: 'Lekcja 1: Projektowanie doświadczenia kursanta',
-                videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-                content: 'Dobrze zaprojektowany kurs prowadzi odbiorcę krok po kroku bez chaosu informacyjnego.\n\n• Połącz krótkie wideo z konkretnym eBookiem.\n• Dodaj prezentację podsumowującą kluczowe punkty.\n• Zakończ lekcję testem wielokrotnego wyboru.',
-                task: 'Przejdź przez wszystkie zakładki tej lekcji: eBooki, Prezentacje, Test oraz Dodatki.',
-                ebookTitle: 'eBook: Checklista Twórcy Kursu (Rozdział 1)',
-                ebookContent: 'ROZDZIAŁ 1: FUNDAMENTY\n\n1. Zdefiniuj obietnicę kursu w jednym zdaniu.\n2. Rozbij materiał na krótkie lekcje 5-10 minut.\n3. Do każdej lekcji dołącz materiał do pobrania lub kartę pracy.',
-                ebookUrl: 'https://docs.google.com',
-                presentationTitle: 'Prezentacja: Mapa drogowa kursu (12 slajdów)',
-                presentationNotes: 'Slajd 1: Cel główny programu\nSlajd 2: Analiza potrzeb kursanta\nSlajd 3: Struktura modułów i zakładek\nSlajd 4: System weryfikacji wiedzy',
-                presentationUrl: 'https://docs.google.com/presentation',
-                extrasTitle: 'Szablon Notion & Arkusz planowania',
-                extrasUrl: 'https://drive.google.com',
-                quizQuestion: 'Które elementy warto połączyć w nowoczesnej lekcji online? (Zaznacz wszystkie poprawne)',
-                quizOptions: [
-                  'Krótkie wideo z konkretnym celem',
-                  'eBook lub notatka do pobrania',
-                  'Prezentacja ze slajdami podsumowującymi',
-                  'Brak jakiejkolwiek struktury'
+              makeLesson({
+                id: Date.now() + 11,
+                title: 'Lekcja 1: Pewne rozpoczęcie rozmowy',
+                content: 'Najlepiej zapamiętuje się wyrażenia w gotowych kontekstach.\n\n• Zamiast uczyć się pojedynczych słów w izolacji, powtarzaj całe zdania.\n• Wróć do fiszek po 24 godzinach i zaznacz te, które już pewnie znasz.',
+                summary60s: '1. Ucz się całych zwrotów, nie pojedynczych słówek.\n2. Najpierw zgadnij znaczenie, dopiero potem odwróć fiszkę.\n3. Oznaczaj karty „Umiem” dopiero, gdy przypomnisz je bez wahania.',
+                task: 'Przejrzyj wszystkie fiszki w zakładce Fiszki i zaznacz te, które wymagają powtórki.',
+                flashcards: [
+                  { front: 'Break the ice', back: 'Przełamać pierwsze lody / rozluźnić atmosferę' },
+                  { front: 'By and large', back: 'Ogólnie rzecz biorąc / w gruncie rzeczy' },
+                  { front: 'Catch up with someone', back: 'Nadrobić zaległości w kontakcie z kimś' }
                 ],
-                quizCorrectIndices: [0, 1, 2]
-              }
+                quizQuestion: 'Co pomaga skuteczniej utrwalać nowe wyrażenia? (Zaznacz poprawne)',
+                quizOptions: [
+                  'Nauka w kontekście całego zdania',
+                  'Powtórki z fiszek przód–tył',
+                  'Jednorazowe przeczytanie bez powtarzania'
+                ],
+                quizCorrectIndices: [0, 1]
+              })
             ]
           }
         ]
-      }
-    ];
+      }),
 
-    let courses = loadStorage(COURSES_KEY, starterCourses);
+      exam: () => ({
+        id: 'course-' + Date.now(),
+        title: 'Powtórka Egzaminacyjna: Esencja i Kluczowe Pojęcia',
+        author: 'CourseFlow Studio',
+        category: 'Egzaminy',
+        level: 'Średniozaawansowany',
+        theme: 'from-amber-500 via-yellow-600 to-amber-800',
+        description: 'Skondensowana powtórka z zakładką Ściągawka 60s, fiszkami definicji i testem wielokrotnego wyboru.',
+        modules: [
+          {
+            id: Date.now() + 2,
+            title: 'Moduł 1: Najważniejsze fundamenty',
+            lessons: [
+              makeLesson({
+                id: Date.now() + 21,
+                title: 'Lekcja 1: Główne pojęcia i pułapki',
+                content: 'Na egzaminie najwięcej punktów ucieka na niedokładnym czytaniu poleceń i mieszaniu podobnych pojęć.\n\n• Zwracaj uwagę na słowa typu: „zawsze”, „wyłącznie”, „najbardziej”.\n• Korzystaj ze ściągawki przed samym testem.',
+                summary60s: '• Czytaj pytanie dwa razy przed zaznaczeniem odpowiedzi.\n• W pytaniach wielokrotnego wyboru sprawdź każdą opcję osobno.\n• Zapisz w notatkach to, co sprawiło trudność.',
+                task: 'Rozwiąż test w zakładce Test i sprawdź, czy zaznaczyłeś wszystkie właściwe opcje.',
+                flashcards: [
+                  { front: 'Co sprawdzić na końcu każdej odpowiedzi?', back: 'Czy odpowiedź bezpośrednio odpowiada na postawione pytanie i nie pomija warunku.' }
+                ],
+                quizQuestion: 'Na co warto zwrócić uwagę przy pytaniach testowych? (Zaznacz wszystkie poprawne)',
+                quizOptions: [
+                  'Na dokładne brzmienie polecenia',
+                  'Na sprawdzenie każdej opcji osobno',
+                  'Na zgadywanie w ciemno bez czytania pytania'
+                ],
+                quizCorrectIndices: [0, 1]
+              })
+            ]
+          }
+        ]
+      }),
+
+      workshop: () => ({
+        id: 'course-' + Date.now(),
+        title: 'Warsztat Projektowy: Od Pomysłu do Gotowego Produktu',
+        author: 'CourseFlow Studio',
+        category: 'Projekty',
+        level: 'Dla początkujących',
+        theme: 'from-emerald-600 to-teal-700',
+        description: 'Kompletny układ lekcji z wideo, eBookiem, prezentacją, dodatkami i własną zakładką autora.',
+        modules: [
+          {
+            id: Date.now() + 3,
+            title: 'Moduł 1: Plan i wykonanie',
+            lessons: [
+              makeLesson({
+                id: Date.now() + 31,
+                title: 'Lekcja 1: Pierwsza wersja (MVP) w 1 dzień',
+                videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                content: 'Najlepsza pierwsza wersja to taka, którą można szybko pokazać i przetestować.\n\n1. Określ jeden główny cel.\n2. Zrób prosty prototyp.\n3. Dopiero potem dodawaj detale i ulepszenia.',
+                summary60s: '• Najpierw działający szkielet, potem szlifowanie detali.\n• Jeden konkretny cel na jedną lekcję.\n• Krótki test po lekcji utrwala najważniejsze wnioski.',
+                task: 'Przejrzyj zakładki eBooki, Prezentacje oraz Materiały.',
+                ebookTitle: 'eBook: Checklista startu projektu',
+                ebookContent: 'KROK 1: Cel i odbiorca\nKROK 2: Podział na małe etapy\nKROK 3: Publikacja pierwszej wersji',
+                ebookUrl: 'https://docs.google.com',
+                presentationTitle: 'Prezentacja: Proces pracy w 4 krokach',
+                presentationNotes: 'Slajd 1: Wizja\nSlajd 2: Plan\nSlajd 3: Wdrożenie\nSlajd 4: Ulepszanie',
+                presentationUrl: 'https://docs.google.com/presentation',
+                extrasTitle: 'Lista kontrolna PDF',
+                extrasUrl: 'https://drive.google.com',
+                customTabTitle: 'Materiały',
+                customTabContent: 'Własna zakładka twórcy — możesz tu wpisać dowolne instrukcje, zasoby albo linki dla uczestników.',
+                customTabUrl: '',
+                quizQuestion: 'Jaka jest najlepsza zasada przy starcie nowego projektu? (Zaznacz poprawne)',
+                quizOptions: [
+                  'Najpierw prosty, działający szkielet',
+                  'Stopniowe dopracowywanie na bazie testów',
+                  'Czekanie miesiącami na ideał przed startem'
+                ],
+                quizCorrectIndices: [0, 1]
+              })
+            ]
+          }
+        ]
+      }),
+
+      blank: () => ({
+        id: 'course-' + Date.now(),
+        title: 'Nowy Kurs Online',
+        author: 'Twórca',
+        category: 'Edukacja',
+        level: 'Dla początkujących',
+        theme: 'from-indigo-600 to-violet-700',
+        description: 'Wpisz opis swojego kursu i zacznij dodawać moduły oraz lekcje.',
+        modules: [
+          {
+            id: Date.now() + 4,
+            title: 'Moduł 1: Wprowadzenie',
+            lessons: [makeLesson({ id: Date.now() + 41, title: 'Lekcja 1: Start', content: 'Wpisz treść lekcji...' })]
+          }
+        ]
+      })
+    };
+
+    let courses = loadStorage(COURSES_KEY, [templates.workshop(), templates.language()]);
     if (!Array.isArray(courses) || courses.length === 0) {
-      courses = structuredClone(starterCourses);
+      courses = [templates.workshop()];
     }
+
     let activeCourseId = localStorage.getItem(ACTIVE_COURSE_KEY) || courses[0].id;
-    if (!courses.some(c => c.id === activeCourseId)) {
-      activeCourseId = courses[0].id;
-    }
+    if (!courses.some(c => c.id === activeCourseId)) activeCourseId = courses[0].id;
 
     let progressMap = loadStorage(PROGRESS_KEY, {});
     let notesMap = loadStorage(NOTES_KEY, {});
+    let masteredCards = loadStorage(MASTERED_FLASHCARDS_KEY, {});
     let activeLessonId = null;
-    let activeLessonTab = 'lesson'; // 'lesson' | 'ebook' | 'presentation' | 'quiz' | 'extras'
-    let editorOpenTab = {}; // { [lessonId]: 'lesson' | 'ebook' | 'presentation' | 'quiz' | 'extras' }
+    let activeLessonTab = 'lesson';
+    let editorOpenTab = {};
     let selectedQuizChoices = [];
     let selectedCategoryFilter = 'Wszystkie';
+    let flashcardIndex = 0;
+    let flashcardFlipped = false;
 
     function loadStorage(key, fallback) {
       try {
@@ -519,6 +635,12 @@
       return courses.find(c => c.id === activeCourseId) || courses[0];
     }
 
+    function openTemplatePicker() {
+      const panel = document.getElementById('template-picker-panel');
+      panel.classList.toggle('hidden');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
     function setView(viewName) {
       ['dashboard', 'editor', 'player'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
@@ -537,11 +659,17 @@
         const flat = getCourseLessons(c);
         if (!flat.some(l => l.id === activeLessonId)) {
           activeLessonId = flat[0]?.id || null;
-          activeLessonTab = 'lesson';
-          selectedQuizChoices = [];
+          resetLessonInteractionState();
         }
         renderPlayer();
       }
+    }
+
+    function resetLessonInteractionState() {
+      activeLessonTab = 'lesson';
+      selectedQuizChoices = [];
+      flashcardIndex = 0;
+      flashcardFlipped = false;
     }
 
     function getCourseLessons(course) {
@@ -553,8 +681,7 @@
       const categories = ['Wszystkie', ...new Set(courses.map(c => c.category).filter(Boolean))];
       if (!categories.includes(selectedCategoryFilter)) selectedCategoryFilter = 'Wszystkie';
 
-      const filterBar = document.getElementById('category-filters');
-      filterBar.innerHTML = categories.map(cat => `
+      document.getElementById('category-filters').innerHTML = categories.map(cat => `
         <button onclick="selectedCategoryFilter = '${escapeAttr(cat)}'; renderDashboard()"
           class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${selectedCategoryFilter === cat ? 'cf-accent-bg' : 'cf-surface cf-muted'}">
           ${escapeHtml(cat)}
@@ -627,44 +754,11 @@
       }).join('');
     }
 
-    function createNewCourse() {
-      const id = 'course-' + Date.now();
-      courses.unshift({
-        id,
-        title: 'Nowy Kurs Online',
-        author: 'Twórca',
-        category: 'Edukacja',
-        level: 'Dla początkujących',
-        theme: 'from-indigo-600 to-violet-700',
-        description: 'Opis nowego kursu.',
-        modules: [
-          {
-            id: Date.now() + 1,
-            title: 'Moduł 1: Wprowadzenie',
-            lessons: [
-              {
-                id: Date.now() + 2,
-                title: 'Lekcja 1: Start',
-                videoUrl: '',
-                content: 'Wpisz treść lekcji...',
-                task: '',
-                ebookTitle: '',
-                ebookContent: '',
-                ebookUrl: '',
-                presentationTitle: '',
-                presentationNotes: '',
-                presentationUrl: '',
-                extrasTitle: '',
-                extrasUrl: '',
-                quizQuestion: '',
-                quizOptions: ['Odpowiedź A', 'Odpowiedź B', 'Odpowiedź C'],
-                quizCorrectIndices: [0]
-              }
-            ]
-          }
-        ]
-      });
-      activeCourseId = id;
+    function createNewCourse(templateKey = 'workshop') {
+      const builder = templates[templateKey] || templates.workshop;
+      const newCourse = builder();
+      courses.unshift(newCourse);
+      activeCourseId = newCourse.id;
       saveAll();
       setView('editor');
     }
@@ -678,8 +772,7 @@
     function openCourseInPlayer(id) {
       activeCourseId = id;
       activeLessonId = null;
-      activeLessonTab = 'lesson';
-      selectedQuizChoices = [];
+      resetLessonInteractionState();
       saveAll();
       setView('player');
     }
@@ -750,24 +843,9 @@
 
     function addLesson(mIdx) {
       const c = getActiveCourse();
-      c.modules[mIdx].lessons.push({
-        id: Date.now() + Math.floor(Math.random() * 10000),
-        title: `Lekcja ${c.modules[mIdx].lessons.length + 1}`,
-        videoUrl: '',
-        content: '',
-        task: '',
-        ebookTitle: '',
-        ebookContent: '',
-        ebookUrl: '',
-        presentationTitle: '',
-        presentationNotes: '',
-        presentationUrl: '',
-        extrasTitle: '',
-        extrasUrl: '',
-        quizQuestion: '',
-        quizOptions: ['Opcja A', 'Opcja B', 'Opcja C'],
-        quizCorrectIndices: [0]
-      });
+      c.modules[mIdx].lessons.push(makeLesson({
+        title: `Lekcja ${c.modules[mIdx].lessons.length + 1}`
+      }));
       saveAll();
       renderEditor();
     }
@@ -793,16 +871,40 @@
       saveAll();
     }
 
-    function normalizeLessonQuiz(les) {
+    function normalizeLessonData(les) {
       if (!Array.isArray(les.quizOptions)) les.quizOptions = ['Opcja A', 'Opcja B'];
       if (!Array.isArray(les.quizCorrectIndices)) {
         les.quizCorrectIndices = typeof les.quizCorrect === 'number' ? [les.quizCorrect] : [0];
       }
+      if (!Array.isArray(les.flashcards)) les.flashcards = [];
+    }
+
+    function addFlashcard(mIdx, lIdx) {
+      const les = getActiveCourse().modules[mIdx].lessons[lIdx];
+      normalizeLessonData(les);
+      les.flashcards.push({ front: '', back: '' });
+      saveAll();
+      renderEditor();
+    }
+
+    function updateFlashcard(mIdx, lIdx, fIdx, side, val) {
+      const les = getActiveCourse().modules[mIdx].lessons[lIdx];
+      normalizeLessonData(les);
+      les.flashcards[fIdx][side] = val;
+      saveAll();
+    }
+
+    function removeFlashcard(mIdx, lIdx, fIdx) {
+      const les = getActiveCourse().modules[mIdx].lessons[lIdx];
+      normalizeLessonData(les);
+      les.flashcards.splice(fIdx, 1);
+      saveAll();
+      renderEditor();
     }
 
     function addQuizOption(mIdx, lIdx) {
       const les = getActiveCourse().modules[mIdx].lessons[lIdx];
-      normalizeLessonQuiz(les);
+      normalizeLessonData(les);
       les.quizOptions.push(`Opcja ${String.fromCharCode(65 + les.quizOptions.length)}`);
       saveAll();
       renderEditor();
@@ -810,7 +912,7 @@
 
     function removeQuizOption(mIdx, lIdx, oIdx) {
       const les = getActiveCourse().modules[mIdx].lessons[lIdx];
-      normalizeLessonQuiz(les);
+      normalizeLessonData(les);
       if (les.quizOptions.length <= 2) return;
       les.quizOptions.splice(oIdx, 1);
       les.quizCorrectIndices = les.quizCorrectIndices
@@ -822,14 +924,14 @@
 
     function updateQuizOptionText(mIdx, lIdx, oIdx, val) {
       const les = getActiveCourse().modules[mIdx].lessons[lIdx];
-      normalizeLessonQuiz(les);
+      normalizeLessonData(les);
       les.quizOptions[oIdx] = val;
       saveAll();
     }
 
     function toggleQuizCorrectIndex(mIdx, lIdx, oIdx) {
       const les = getActiveCourse().modules[mIdx].lessons[lIdx];
-      normalizeLessonQuiz(les);
+      normalizeLessonData(les);
       if (les.quizCorrectIndices.includes(oIdx)) {
         les.quizCorrectIndices = les.quizCorrectIndices.filter(i => i !== oIdx);
       } else {
@@ -860,7 +962,7 @@
         modCard.className = 'cf-surface border rounded-2xl p-5 space-y-4';
 
         const lessonsHtml = (mod.lessons || []).map((les, lIdx) => {
-          normalizeLessonQuiz(les);
+          normalizeLessonData(les);
           const currentTab = editorOpenTab[les.id] || 'lesson';
 
           const tabBtn = (id, label) => `
@@ -884,16 +986,17 @@
                 </div>
               </div>
 
-              <!-- Zakładki edycji konkretnej lekcji -->
               <div class="flex flex-wrap gap-1.5 border-b pb-3" style="border-color: var(--border-color)">
-                ${tabBtn('lesson', '1. Lekcja & Wideo')}
-                ${tabBtn('ebook', '2. eBooki')}
-                ${tabBtn('presentation', '3. Prezentacje')}
-                ${tabBtn('quiz', '4. Test (Wielokrotny wybór)')}
-                ${tabBtn('extras', '5. Dodatki / Zasoby')}
+                ${tabBtn('lesson', '1. Lekcja & Ściągawka 60s')}
+                ${tabBtn('flashcards', '2. Fiszki')}
+                ${tabBtn('ebook', '3. eBooki')}
+                ${tabBtn('presentation', '4. Prezentacje')}
+                ${tabBtn('quiz', '5. Test')}
+                ${tabBtn('extras', '6. Dodatki')}
+                ${tabBtn('custom', '7. Własna zakładka')}
               </div>
 
-              <!-- ZAKŁADKA 1: LEKCJA -->
+              <!-- 1. LEKCJA & ŚCIĄGAWKA 60S -->
               <div class="${currentTab === 'lesson' ? 'space-y-3' : 'hidden'}">
                 <div class="grid md:grid-cols-2 gap-3">
                   <div>
@@ -904,7 +1007,7 @@
                       class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
                   </div>
                   <div>
-                    <label class="block text-[11px] cf-muted mb-1">Zadanie praktyczne dla kursanta</label>
+                    <label class="block text-[11px] cf-muted mb-1">Zadanie praktyczne</label>
                     <input type="text" value="${escapeAttr(les.task || '')}"
                       oninput="updateLesson(${mIdx}, ${lIdx}, 'task', this.value)"
                       placeholder="Np. Wykonaj ćwiczenie..."
@@ -914,68 +1017,94 @@
                 <div>
                   <label class="block text-[11px] cf-muted mb-1">Treść lekcji</label>
                   <textarea rows="3" oninput="updateLesson(${mIdx}, ${lIdx}, 'content', this.value)"
-                    placeholder="Wpisz główną treść lekcji..."
                     class="w-full cf-input rounded-lg px-3 py-2 text-xs leading-relaxed">${escapeHtml(les.content || '')}</textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] cf-muted mb-1">Ściągawka / Podsumowanie w 60 sekund</label>
+                  <textarea rows="2" oninput="updateLesson(${mIdx}, ${lIdx}, 'summary60s', this.value)"
+                    placeholder="Krótka esencja najważniejszych punktów do szybkiej powtórki..."
+                    class="w-full cf-input rounded-lg px-3 py-2 text-xs leading-relaxed">${escapeHtml(les.summary60s || '')}</textarea>
                 </div>
               </div>
 
-              <!-- ZAKŁADKA 2: EBOOKI -->
+              <!-- 2. FISZKI -->
+              <div class="${currentTab === 'flashcards' ? 'space-y-3' : 'hidden'}">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold cf-muted">Karty przód / tył do aktywnej powtórki</span>
+                  <button type="button" onclick="addFlashcard(${mIdx}, ${lIdx})"
+                    class="px-2.5 py-1 rounded-lg cf-accent-soft border text-[11px] font-semibold">
+                    + Dodaj fiszkę
+                  </button>
+                </div>
+                <div class="space-y-2">
+                  ${les.flashcards.map((fc, fIdx) => `
+                    <div class="grid sm:grid-cols-12 gap-2 items-center cf-surface border rounded-lg p-2.5">
+                      <input type="text" value="${escapeAttr(fc.front)}"
+                        oninput="updateFlashcard(${mIdx}, ${lIdx}, ${fIdx}, 'front', this.value)"
+                        placeholder="Przód fiszki (np. pojęcie / słówko)"
+                        class="sm:col-span-5 cf-input rounded-lg px-2.5 py-1.5 text-xs" />
+                      <input type="text" value="${escapeAttr(fc.back)}"
+                        oninput="updateFlashcard(${mIdx}, ${lIdx}, ${fIdx}, 'back', this.value)"
+                        placeholder="Tył fiszki (np. definicja / tłumaczenie)"
+                        class="sm:col-span-6 cf-input rounded-lg px-2.5 py-1.5 text-xs" />
+                      <button type="button" onclick="removeFlashcard(${mIdx}, ${lIdx}, ${fIdx})"
+                        class="sm:col-span-1 text-xs text-rose-500 text-center py-1">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 3. EBOOKI -->
               <div class="${currentTab === 'ebook' ? 'space-y-3' : 'hidden'}">
                 <div class="grid md:grid-cols-2 gap-3">
                   <div>
                     <label class="block text-[11px] cf-muted mb-1">Tytuł eBooka / Rozdziału</label>
                     <input type="text" value="${escapeAttr(les.ebookTitle || '')}"
                       oninput="updateLesson(${mIdx}, ${lIdx}, 'ebookTitle', this.value)"
-                      placeholder="Np. eBook: Przewodnik krok po kroku"
                       class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
                   </div>
                   <div>
-                    <label class="block text-[11px] cf-muted mb-1">Link do pliku PDF / eBooka (Google Drive, Dropbox)</label>
+                    <label class="block text-[11px] cf-muted mb-1">Link do PDF / eBooka</label>
                     <input type="text" value="${escapeAttr(les.ebookUrl || '')}"
                       oninput="updateLesson(${mIdx}, ${lIdx}, 'ebookUrl', this.value)"
-                      placeholder="https://..."
                       class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
                   </div>
                 </div>
                 <div>
-                  <label class="block text-[11px] cf-muted mb-1">Treść rozdziału eBooka do czytania bezpośrednio na stronie</label>
+                  <label class="block text-[11px] cf-muted mb-1">Treść eBooka</label>
                   <textarea rows="4" oninput="updateLesson(${mIdx}, ${lIdx}, 'ebookContent', this.value)"
-                    placeholder="Wklej fragment lub cały rozdział eBooka..."
                     class="w-full cf-input rounded-lg px-3 py-2 text-xs leading-relaxed">${escapeHtml(les.ebookContent || '')}</textarea>
                 </div>
               </div>
 
-              <!-- ZAKŁADKA 3: PREZENTACJE -->
+              <!-- 4. PREZENTACJE -->
               <div class="${currentTab === 'presentation' ? 'space-y-3' : 'hidden'}">
                 <div class="grid md:grid-cols-2 gap-3">
                   <div>
                     <label class="block text-[11px] cf-muted mb-1">Tytuł prezentacji</label>
                     <input type="text" value="${escapeAttr(les.presentationTitle || '')}"
                       oninput="updateLesson(${mIdx}, ${lIdx}, 'presentationTitle', this.value)"
-                      placeholder="Np. Prezentacja: Najważniejsze wnioski"
                       class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
                   </div>
                   <div>
-                    <label class="block text-[11px] cf-muted mb-1">Link do prezentacji (Canva, Google Slides, PDF)</label>
+                    <label class="block text-[11px] cf-muted mb-1">Link do prezentacji</label>
                     <input type="text" value="${escapeAttr(les.presentationUrl || '')}"
                       oninput="updateLesson(${mIdx}, ${lIdx}, 'presentationUrl', this.value)"
-                      placeholder="https://..."
                       class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
                   </div>
                 </div>
                 <div>
-                  <label class="block text-[11px] cf-muted mb-1">Konspekt slajdów / Notatki z prezentacji</label>
+                  <label class="block text-[11px] cf-muted mb-1">Konspekt / Notatki z prezentacji</label>
                   <textarea rows="4" oninput="updateLesson(${mIdx}, ${lIdx}, 'presentationNotes', this.value)"
-                    placeholder="Slajd 1: ...&#10;Slajd 2: ..."
                     class="w-full cf-input rounded-lg px-3 py-2 text-xs leading-relaxed">${escapeHtml(les.presentationNotes || '')}</textarea>
                 </div>
               </div>
 
-              <!-- ZAKŁADKA 4: TEST WIELOKROTNEGO WYBORU -->
+              <!-- 5. TEST WIELOKROTNEGO WYBORU -->
               <div class="${currentTab === 'quiz' ? 'space-y-3' : 'hidden'}">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-[11px] font-bold" style="color: var(--accent-text)">
-                    Zaznacz po lewej WSZYSTKIE poprawne odpowiedzi (możesz zaznaczyć 1, 2 lub więcej)
+                    Zaznacz po lewej WSZYSTKIE poprawne odpowiedzi (1, 2 lub więcej)
                   </span>
                   <button type="button" onclick="addQuizOption(${mIdx}, ${lIdx})"
                     class="px-2.5 py-1 rounded-lg cf-accent-soft border text-[11px] font-semibold">
@@ -985,7 +1114,7 @@
 
                 <input type="text" value="${escapeAttr(les.quizQuestion || '')}"
                   oninput="updateLesson(${mIdx}, ${lIdx}, 'quizQuestion', this.value)"
-                  placeholder="Wpisz treść pytania testowego..."
+                  placeholder="Treść pytania testowego..."
                   class="w-full cf-input rounded-lg px-3 py-2 text-xs font-medium" />
 
                 <div class="space-y-2">
@@ -996,12 +1125,10 @@
                       <div class="flex items-center gap-2 cf-surface border rounded-lg px-3 py-1.5">
                         <input type="checkbox" ${isChecked ? 'checked' : ''}
                           onchange="toggleQuizCorrectIndex(${mIdx}, ${lIdx}, ${oIdx})"
-                          title="Oznacz jako poprawną odpowiedź"
                           class="w-4 h-4 accent-emerald-500 cursor-pointer" />
                         <span class="text-xs font-bold cf-muted w-5">${letter}.</span>
                         <input type="text" value="${escapeAttr(opt)}"
                           oninput="updateQuizOptionText(${mIdx}, ${lIdx}, ${oIdx}, this.value)"
-                          placeholder="Treść odpowiedzi ${letter}"
                           class="flex-1 bg-transparent text-xs focus:outline-none" />
                         ${les.quizOptions.length > 2 ? `
                           <button type="button" onclick="removeQuizOption(${mIdx}, ${lIdx}, ${oIdx})"
@@ -1013,23 +1140,44 @@
                 </div>
               </div>
 
-              <!-- ZAKŁADKA 5: DODATKI -->
+              <!-- 6. DODATKI -->
               <div class="${currentTab === 'extras' ? 'space-y-3' : 'hidden'}">
                 <div class="grid md:grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-[11px] cf-muted mb-1">Nazwa dodatkowego materiału</label>
+                    <label class="block text-[11px] cf-muted mb-1">Nazwa materiału dodatkowego</label>
                     <input type="text" value="${escapeAttr(les.extrasTitle || '')}"
                       oninput="updateLesson(${mIdx}, ${lIdx}, 'extrasTitle', this.value)"
-                      placeholder="Np. Karta pracy / Szablon / Checklist"
                       class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
                   </div>
                   <div>
-                    <label class="block text-[11px] cf-muted mb-1">Adres URL materiału</label>
+                    <label class="block text-[11px] cf-muted mb-1">Link URL</label>
                     <input type="text" value="${escapeAttr(les.extrasUrl || '')}"
                       oninput="updateLesson(${mIdx}, ${lIdx}, 'extrasUrl', this.value)"
-                      placeholder="https://..."
                       class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
                   </div>
+                </div>
+              </div>
+
+              <!-- 7. WŁASNA ZAKŁADKA TWÓRCY -->
+              <div class="${currentTab === 'custom' ? 'space-y-3' : 'hidden'}">
+                <div class="grid md:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] cf-muted mb-1">Nazwa własnej zakładki (np. Zadania, Słowniczek)</label>
+                    <input type="text" value="${escapeAttr(les.customTabTitle || '')}"
+                      oninput="updateLesson(${mIdx}, ${lIdx}, 'customTabTitle', this.value)"
+                      class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] cf-muted mb-1">Opcjonalny link</label>
+                    <input type="text" value="${escapeAttr(les.customTabUrl || '')}"
+                      oninput="updateLesson(${mIdx}, ${lIdx}, 'customTabUrl', this.value)"
+                      class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] cf-muted mb-1">Treść własnej zakładki</label>
+                  <textarea rows="3" oninput="updateLesson(${mIdx}, ${lIdx}, 'customTabContent', this.value)"
+                    class="w-full cf-input rounded-lg px-3 py-2 text-xs leading-relaxed">${escapeHtml(les.customTabContent || '')}</textarea>
                 </div>
               </div>
             </div>
@@ -1070,11 +1218,7 @@
     function toggleLessonComplete(lessonId) {
       const c = getActiveCourse();
       const list = progressMap[c.id] || [];
-      if (list.includes(lessonId)) {
-        progressMap[c.id] = list.filter(x => x !== lessonId);
-      } else {
-        progressMap[c.id] = [...list, lessonId];
-      }
+      progressMap[c.id] = list.includes(lessonId) ? list.filter(x => x !== lessonId) : [...list, lessonId];
       localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressMap));
       renderPlayer();
     }
@@ -1086,6 +1230,18 @@
 
     function switchPlayerTab(tab) {
       activeLessonTab = tab;
+      flashcardFlipped = false;
+      renderPlayer();
+    }
+
+    function markFlashcardStatus(cardKey, known) {
+      if (known) {
+        masteredCards[cardKey] = true;
+      } else {
+        delete masteredCards[cardKey];
+      }
+      localStorage.setItem(MASTERED_FLASHCARDS_KEY, JSON.stringify(masteredCards));
+      flashcardFlipped = false;
       renderPlayer();
     }
 
@@ -1102,7 +1258,7 @@
       const c = getActiveCourse();
       const lesson = getCourseLessons(c).find(l => l.id === activeLessonId);
       if (!lesson) return;
-      normalizeLessonQuiz(lesson);
+      normalizeLessonData(lesson);
 
       const expected = [...lesson.quizCorrectIndices].sort((a, b) => a - b);
       const actual = [...selectedQuizChoices].sort((a, b) => a - b);
@@ -1114,15 +1270,14 @@
         fb.textContent = 'Świetnie! Wszystkie poprawne odpowiedzi zostały zaznaczone.';
         fb.className = 'text-xs font-bold text-emerald-500 pt-2';
       } else {
-        fb.textContent = `Nie do końca — upewnij się, że zaznaczyłeś wszystkie poprawne odpowiedzi (liczba poprawnych: ${expected.length}).`;
+        fb.textContent = `Nie do końca — upewnij się, że zaznaczyłeś wszystkie poprawne odpowiedzi (poprawnych: ${expected.length}).`;
         fb.className = 'text-xs font-bold text-rose-500 pt-2';
       }
     }
 
     function renderPlayer() {
       const c = getActiveCourse();
-      const banner = document.getElementById('player-banner');
-      banner.className = `h-24 bg-gradient-to-r ${c.theme || 'from-indigo-600 to-violet-700'} p-4 flex items-end justify-between`;
+      document.getElementById('player-banner').className = `h-24 bg-gradient-to-r ${c.theme || 'from-indigo-600 to-violet-700'} p-4 flex items-end justify-between`;
       document.getElementById('player-category').textContent = c.category || 'Kurs';
       document.getElementById('player-level').textContent = c.level || '';
       document.getElementById('player-title').textContent = c.title || 'Bez tytułu';
@@ -1138,8 +1293,7 @@
       document.getElementById('progress-bar').style.width = `${pct}%`;
       document.getElementById('certificate-box').classList.toggle('hidden', !(allLessons.length > 0 && doneCount === allLessons.length));
 
-      const sidebar = document.getElementById('player-sidebar');
-      sidebar.innerHTML = (c.modules || []).map(mod => `
+      document.getElementById('player-sidebar').innerHTML = (c.modules || []).map(mod => `
         <div class="space-y-1.5">
           <div class="text-[11px] font-bold uppercase tracking-wider cf-muted px-1">${escapeHtml(mod.title)}</div>
           <div class="space-y-1">
@@ -1147,7 +1301,7 @@
               const isAct = les.id === activeLessonId;
               const isDone = completed.includes(les.id);
               return `
-                <button onclick="activeLessonId = ${les.id}; activeLessonTab = 'lesson'; selectedQuizChoices = []; renderPlayer()"
+                <button onclick="activeLessonId = ${les.id}; resetLessonInteractionState(); renderPlayer()"
                   class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center justify-between gap-2 transition ${isAct ? 'cf-accent-bg font-semibold' : 'cf-surface-2 cf-muted'}">
                   <span class="truncate">${escapeHtml(les.title)}</span>
                   <span class="shrink-0 text-xs">${isDone ? '✓' : '○'}</span>
@@ -1165,18 +1319,33 @@
         return;
       }
 
-      normalizeLessonQuiz(lesson);
+      normalizeLessonData(lesson);
+      const validCards = lesson.flashcards.filter(fc => fc.front || fc.back);
+      const hasEbook = Boolean(lesson.ebookTitle || lesson.ebookContent || lesson.ebookUrl);
+      const hasPresentation = Boolean(lesson.presentationTitle || lesson.presentationNotes || lesson.presentationUrl);
+      const hasQuiz = Boolean(lesson.quizQuestion);
+      const hasExtras = Boolean(lesson.extrasTitle || lesson.extrasUrl);
+      const hasCustom = Boolean(lesson.customTabTitle && (lesson.customTabContent || lesson.customTabUrl));
+
+      const availableTabs = [
+        { id: 'lesson', label: 'Lekcja' },
+        ...(lesson.summary60s ? [{ id: 'summary', label: 'Ściągawka 60s' }] : []),
+        ...(validCards.length ? [{ id: 'flashcards', label: `Fiszki (${validCards.length})` }] : []),
+        ...(hasEbook ? [{ id: 'ebook', label: 'eBooki' }] : []),
+        ...(hasPresentation ? [{ id: 'presentation', label: 'Prezentacje' }] : []),
+        ...(hasQuiz ? [{ id: 'quiz', label: 'Test' }] : []),
+        ...(hasExtras ? [{ id: 'extras', label: 'Dodatki' }] : []),
+        ...(hasCustom ? [{ id: 'custom', label: lesson.customTabTitle }] : [])
+      ];
+
+      if (!availableTabs.some(t => t.id === activeLessonTab)) {
+        activeLessonTab = 'lesson';
+      }
+
       const embed = getYouTubeEmbed(lesson.videoUrl);
       const isDone = completed.includes(lesson.id);
       const idx = allLessons.findIndex(l => l.id === lesson.id);
       const nextLesson = idx >= 0 && idx + 1 < allLessons.length ? allLessons[idx + 1] : null;
-
-      const pTabBtn = (id, label) => `
-        <button onclick="switchPlayerTab('${id}')"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${activeLessonTab === id ? 'cf-accent-bg' : 'cf-surface-2 cf-muted'}">
-          ${label}
-        </button>
-      `;
 
       let tabBody = '';
 
@@ -1203,87 +1372,121 @@
               class="w-full cf-input rounded-lg px-3 py-2 text-xs sm:text-sm">${escapeHtml(notesMap[lesson.id] || '')}</textarea>
           </div>
         `;
+      } else if (activeLessonTab === 'summary') {
+        tabBody = `
+          <div class="cf-accent-soft border rounded-2xl p-5 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider">Ściągawka • Esencja w 60 sekund</div>
+            <div class="text-sm sm:text-base whitespace-pre-line leading-relaxed">${escapeHtml(lesson.summary60s)}</div>
+          </div>
+        `;
+      } else if (activeLessonTab === 'flashcards') {
+        if (flashcardIndex >= validCards.length) flashcardIndex = 0;
+        const card = validCards[flashcardIndex];
+        const cardKey = `${lesson.id}-${flashcardIndex}`;
+        const isMastered = Boolean(masteredCards[cardKey]);
+        const masteredCount = validCards.filter((_, i) => masteredCards[`${lesson.id}-${i}`]).length;
+
+        tabBody = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs cf-muted">
+              <span>Fiszka ${flashcardIndex + 1} z ${validCards.length} • Opanowano: <strong class="text-emerald-500">${masteredCount}/${validCards.length}</strong></span>
+              <div class="flex gap-1.5">
+                <button onclick="flashcardIndex = (flashcardIndex - 1 + ${validCards.length}) % ${validCards.length}; flashcardFlipped = false; renderPlayer()"
+                  class="px-3 py-1 rounded-lg border cf-surface-2">← Poprzednia</button>
+                <button onclick="flashcardIndex = (flashcardIndex + 1) % ${validCards.length}; flashcardFlipped = false; renderPlayer()"
+                  class="px-3 py-1 rounded-lg border cf-surface-2">Następna →</button>
+              </div>
+            </div>
+
+            <button type="button" onclick="flashcardFlipped = !flashcardFlipped; renderPlayer()"
+              class="w-full min-h-[190px] cf-surface-2 border-2 rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-2 transition">
+              <span class="text-[11px] font-bold uppercase tracking-wider cf-muted">
+                ${flashcardFlipped ? 'Tył fiszki (kliknij, aby zobaczyć przód)' : 'Przód fiszki (kliknij, aby odwrócić)'}
+              </span>
+              <div class="text-lg sm:text-xl font-extrabold">
+                ${escapeHtml(flashcardFlipped ? (card.back || 'Brak treści') : (card.front || 'Brak treści'))}
+              </div>
+              ${isMastered ? `<span class="text-[11px] font-bold text-emerald-500">Oznaczona jako: Umiem ✓</span>` : ''}
+            </button>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="markFlashcardStatus('${cardKey}', true)"
+                class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                Umiem ✓
+              </button>
+              <button type="button" onclick="markFlashcardStatus('${cardKey}', false)"
+                class="flex-1 cf-surface-2 border text-xs font-bold py-2.5 rounded-xl transition">
+                Powtórz później
+              </button>
+            </div>
+          </div>
+        `;
       } else if (activeLessonTab === 'ebook') {
         tabBody = `
           <div class="cf-surface-2 border rounded-2xl p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-extrabold">${escapeHtml(lesson.ebookTitle || 'Materiały eBook do tej lekcji')}</h3>
-              ${lesson.ebookUrl ? `
-                <a href="${escapeAttr(lesson.ebookUrl)}" target="_blank" rel="noopener noreferrer"
-                  class="px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">
-                  Pobierz / Otwórz eBook PDF
-                </a>
-              ` : ''}
+              <h3 class="text-lg font-extrabold">${escapeHtml(lesson.ebookTitle || 'eBook do lekcji')}</h3>
+              ${lesson.ebookUrl ? `<a href="${escapeAttr(lesson.ebookUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">Otwórz PDF / eBook</a>` : ''}
             </div>
-            <div class="text-sm whitespace-pre-line leading-relaxed border-t pt-4" style="border-color: var(--border-color)">
-              ${escapeHtml(lesson.ebookContent || 'Twórca nie dodał jeszcze treści eBooka do tej lekcji.')}
-            </div>
+            <div class="text-sm whitespace-pre-line leading-relaxed border-t pt-4" style="border-color: var(--border-color)">${escapeHtml(lesson.ebookContent || '')}</div>
           </div>
         `;
       } else if (activeLessonTab === 'presentation') {
         tabBody = `
           <div class="cf-surface-2 border rounded-2xl p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-extrabold">${escapeHtml(lesson.presentationTitle || 'Prezentacja do lekcji')}</h3>
-              ${lesson.presentationUrl ? `
-                <a href="${escapeAttr(lesson.presentationUrl)}" target="_blank" rel="noopener noreferrer"
-                  class="px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">
-                  Otwórz pełną prezentację
-                </a>
-              ` : ''}
+              <h3 class="text-lg font-extrabold">${escapeHtml(lesson.presentationTitle || 'Prezentacja')}</h3>
+              ${lesson.presentationUrl ? `<a href="${escapeAttr(lesson.presentationUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">Otwórz prezentację</a>` : ''}
             </div>
-            <div class="text-sm whitespace-pre-line leading-relaxed border-t pt-4" style="border-color: var(--border-color)">
-              ${escapeHtml(lesson.presentationNotes || 'Brak notatek ze slajdów dla tej lekcji.')}
-            </div>
+            <div class="text-sm whitespace-pre-line leading-relaxed border-t pt-4" style="border-color: var(--border-color)">${escapeHtml(lesson.presentationNotes || '')}</div>
           </div>
         `;
       } else if (activeLessonTab === 'quiz') {
-        if (!lesson.quizQuestion) {
-          tabBody = `<p class="text-sm cf-muted">Dla tej lekcji nie dodano jeszcze testu sprawdzającego.</p>`;
-        } else {
-          const isMulti = lesson.quizCorrectIndices.length > 1;
-          tabBody = `
-            <div class="cf-surface-2 border rounded-2xl p-5 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-text)">
-                  ${isMulti ? 'Pytanie wielokrotnego wyboru (zaznacz wszystkie poprawne)' : 'Pytanie testowe'}
-                </span>
-              </div>
-              <p class="font-bold text-base">${escapeHtml(lesson.quizQuestion)}</p>
-              <div class="space-y-2">
-                ${lesson.quizOptions.map((opt, oIdx) => {
-                  const checked = selectedQuizChoices.includes(oIdx);
-                  const letter = String.fromCharCode(65 + oIdx);
-                  return `
-                    <button type="button" onclick="toggleStudentQuizChoice(${oIdx})"
-                      class="w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm flex items-center gap-3 transition ${checked ? 'cf-accent-soft font-semibold' : 'cf-surface'}">
-                      <span class="w-5 h-5 rounded flex items-center justify-center border text-xs font-bold ${checked ? 'cf-accent-bg' : ''}">
-                        ${checked ? '✓' : letter}
-                      </span>
-                      <span>${escapeHtml(opt)}</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-              <div class="pt-1">
-                <button type="button" onclick="verifyMultiChoiceQuiz()" class="px-5 py-2.5 rounded-xl cf-accent-bg text-xs sm:text-sm font-bold">
-                  Sprawdź odpowiedzi
-                </button>
-                <div id="quiz-feedback"></div>
-              </div>
+        const isMulti = lesson.quizCorrectIndices.length > 1;
+        tabBody = `
+          <div class="cf-surface-2 border rounded-2xl p-5 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-text)">
+              ${isMulti ? 'Pytanie wielokrotnego wyboru (zaznacz wszystkie poprawne)' : 'Pytanie testowe'}
+            </span>
+            <p class="font-bold text-base">${escapeHtml(lesson.quizQuestion)}</p>
+            <div class="space-y-2">
+              ${lesson.quizOptions.map((opt, oIdx) => {
+                const checked = selectedQuizChoices.includes(oIdx);
+                const letter = String.fromCharCode(65 + oIdx);
+                return `
+                  <button type="button" onclick="toggleStudentQuizChoice(${oIdx})"
+                    class="w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm flex items-center gap-3 transition ${checked ? 'cf-accent-soft font-semibold' : 'cf-surface'}">
+                    <span class="w-5 h-5 rounded flex items-center justify-center border text-xs font-bold ${checked ? 'cf-accent-bg' : ''}">
+                      ${checked ? '✓' : letter}
+                    </span>
+                    <span>${escapeHtml(opt)}</span>
+                  </button>
+                `;
+              }).join('')}
             </div>
-          `;
-        }
+            <div class="pt-1">
+              <button type="button" onclick="verifyMultiChoiceQuiz()" class="px-5 py-2.5 rounded-xl cf-accent-bg text-xs sm:text-sm font-bold">
+                Sprawdź odpowiedzi
+              </button>
+              <div id="quiz-feedback"></div>
+            </div>
+          </div>
+        `;
       } else if (activeLessonTab === 'extras') {
         tabBody = `
           <div class="cf-surface-2 border rounded-2xl p-5 space-y-3">
-            <h3 class="text-base font-extrabold">Dodatkowe materiały i pliki</h3>
-            ${lesson.extrasUrl ? `
-              <a href="${escapeAttr(lesson.extrasUrl)}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl cf-accent-bg text-xs sm:text-sm font-bold">
-                📎 ${escapeHtml(lesson.extrasTitle || 'Otwórz materiał dodatkowy')}
-              </a>
-            ` : `<p class="text-sm cf-muted">Brak dodatkowych plików w tej lekcji.</p>`}
+            <h3 class="text-base font-extrabold">Dodatkowe materiały</h3>
+            ${lesson.extrasUrl ? `<a href="${escapeAttr(lesson.extrasUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl cf-accent-bg text-xs sm:text-sm font-bold">📎 ${escapeHtml(lesson.extrasTitle || 'Otwórz materiał')}</a>` : `<p class="text-sm font-medium">${escapeHtml(lesson.extrasTitle)}</p>`}
+          </div>
+        `;
+      } else if (activeLessonTab === 'custom') {
+        tabBody = `
+          <div class="cf-surface-2 border rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold">${escapeHtml(lesson.customTabTitle)}</h3>
+              ${lesson.customTabUrl ? `<a href="${escapeAttr(lesson.customTabUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">Otwórz link</a>` : ''}
+            </div>
+            <div class="text-sm whitespace-pre-line leading-relaxed">${escapeHtml(lesson.customTabContent || '')}</div>
           </div>
         `;
       }
@@ -1297,20 +1500,20 @@
           </button>
         </div>
 
-        <!-- Zakładki lekcji dla kursanta -->
         <div class="flex flex-wrap gap-2">
-          ${pTabBtn('lesson', 'Lekcja & Wideo')}
-          ${pTabBtn('ebook', 'eBooki')}
-          ${pTabBtn('presentation', 'Prezentacje')}
-          ${pTabBtn('quiz', 'Test')}
-          ${pTabBtn('extras', 'Dodatki')}
+          ${availableTabs.map(t => `
+            <button onclick="switchPlayerTab('${t.id}')"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${activeLessonTab === t.id ? 'cf-accent-bg' : 'cf-surface-2 cf-muted'}">
+              ${escapeHtml(t.label)}
+            </button>
+          `).join('')}
         </div>
 
         <div class="space-y-5">${tabBody}</div>
 
         <div class="flex justify-end pt-2 border-t" style="border-color: var(--border-color)">
           ${nextLesson ? `
-            <button onclick="activeLessonId = ${nextLesson.id}; activeLessonTab = 'lesson'; selectedQuizChoices = []; renderPlayer()"
+            <button onclick="activeLessonId = ${nextLesson.id}; resetLessonInteractionState(); renderPlayer()"
               class="px-5 py-2.5 rounded-xl cf-accent-bg text-sm font-semibold transition">
               Następna lekcja →
             </button>
@@ -1412,6 +1615,8 @@
       if (tab === 'lesson') {
         body = \`\${emb ? \`<div class="aspect-video rounded-xl overflow-hidden bg-black"><iframe class="w-full h-full" src="\${emb}" allowfullscreen></iframe></div>\` : ''}
           <div class="whitespace-pre-line text-slate-200 leading-relaxed">\${les.content || ''}</div>\`;
+      } else if (tab === 'summary') {
+        body = \`<div class="bg-indigo-950/50 border border-indigo-500/30 rounded-xl p-4 whitespace-pre-line text-slate-100">\${les.summary60s || ''}</div>\`;
       } else if (tab === 'ebook') {
         body = \`<h3 class="text-lg font-bold">\${les.ebookTitle || 'eBook'}</h3><div class="whitespace-pre-line text-slate-200">\${les.ebookContent || ''}</div>\`;
       } else if (tab === 'presentation') {
@@ -1419,10 +1624,11 @@
       }
       document.getElementById('view').innerHTML = \`
         <h2 class="text-2xl font-extrabold border-b border-slate-800 pb-3">\${les.title}</h2>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <button onclick="tab='lesson';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold \${tab==='lesson'?'bg-indigo-600':'bg-slate-800'}">Lekcja</button>
-          <button onclick="tab='ebook';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold \${tab==='ebook'?'bg-indigo-600':'bg-slate-800'}">eBooki</button>
-          <button onclick="tab='presentation';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold \${tab==='presentation'?'bg-indigo-600':'bg-slate-800'}">Prezentacje</button>
+          \${les.summary60s ? \`<button onclick="tab='summary';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold \${tab==='summary'?'bg-indigo-600':'bg-slate-800'}">Ściągawka 60s</button>\` : ''}
+          \${(les.ebookContent || les.ebookTitle) ? \`<button onclick="tab='ebook';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold \${tab==='ebook'?'bg-indigo-600':'bg-slate-800'}">eBooki</button>\` : ''}
+          \${(les.presentationNotes || les.presentationTitle) ? \`<button onclick="tab='presentation';render()" class="px-3 py-1.5 rounded-lg text-xs font-bold \${tab==='presentation'?'bg-indigo-600':'bg-slate-800'}">Prezentacje</button>\` : ''}
         </div>
         \${body}
       \`;
