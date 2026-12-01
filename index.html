@@ -3,66 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CourseFlow 5.0 — Platforma Kursów, Role Uczeń/Twórca, Schematy & AI</title>
+  <title>CourseFlow 6.0 — Clean Studio Kursów, Płatności, Fiszki & AI</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg-page: #060913;
-      --bg-surface: #0d1324;
-      --bg-surface-2: #131b31;
-      --border-color: rgba(148, 163, 184, 0.18);
+      --bg-page: #070b14;
+      --bg-surface: #0e1526;
+      --bg-surface-2: #151f36;
+      --border-color: rgba(148, 163, 184, 0.16);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #6366f1;
       --accent-hover: #4f46e5;
-      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-soft: rgba(99, 102, 241, 0.14);
       --accent-text: #a5b4fc;
-      --hero-grad: linear-gradient(135deg, rgba(49,46,129,0.7) 0%, rgba(13,19,36,0.96) 60%, rgba(88,28,135,0.45) 100%);
+      --hero-grad: linear-gradient(135deg, rgba(79,70,229,0.22) 0%, rgba(14,21,38,0.96) 58%, rgba(168,85,247,0.16) 100%);
       --cert-border: #6366f1;
     }
 
     [data-theme="glamour"] {
-      --bg-page: #090807;
-      --bg-surface: #15110e;
-      --bg-surface-2: #211b15;
-      --border-color: rgba(212, 175, 55, 0.32);
-      --text-main: #faf6ee;
-      --text-muted: #c8b99d;
+      --bg-page: #0a0907;
+      --bg-surface: #15120e;
+      --bg-surface-2: #201b15;
+      --border-color: rgba(234, 179, 8, 0.25);
+      --text-main: #faf7f0;
+      --text-muted: #c4b598;
       --accent: #eab308;
       --accent-hover: #ca8a04;
-      --accent-soft: rgba(234, 179, 8, 0.16);
+      --accent-soft: rgba(234, 179, 8, 0.14);
       --accent-text: #fde047;
-      --hero-grad: linear-gradient(135deg, rgba(133,77,14,0.5) 0%, rgba(21,17,14,0.98) 60%, rgba(161,98,7,0.32) 100%);
+      --hero-grad: linear-gradient(135deg, rgba(234,179,8,0.18) 0%, rgba(21,18,14,0.98) 60%, rgba(180,83,9,0.16) 100%);
       --cert-border: #eab308;
     }
 
     [data-theme="light"] {
-      --bg-page: #f1f5f9;
+      --bg-page: #f5f7fb;
       --bg-surface: #ffffff;
       --bg-surface-2: #f8fafc;
-      --border-color: rgba(15, 23, 42, 0.12);
+      --border-color: rgba(15, 23, 42, 0.1);
       --text-main: #0f172a;
       --text-muted: #475569;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.12);
+      --accent-soft: rgba(37, 99, 235, 0.1);
       --accent-text: #1d4ed8;
-      --hero-grad: linear-gradient(135deg, #dbeafe 0%, #ffffff 55%, #e0e7ff 100%);
+      --hero-grad: linear-gradient(135deg, rgba(37,99,235,0.08) 0%, #ffffff 55%, rgba(99,102,241,0.08) 100%);
       --cert-border: #2563eb;
     }
 
     [data-theme="cream"] {
-      --bg-page: #f6f0e4;
-      --bg-surface: #fffdf8;
-      --bg-surface-2: #f2e9d8;
-      --border-color: rgba(120, 83, 47, 0.2);
-      --text-main: #291f16;
-      --text-muted: #6b5848;
+      --bg-page: #f7f2e8;
+      --bg-surface: #fffdf9;
+      --bg-surface-2: #f3ece0;
+      --border-color: rgba(120, 83, 47, 0.16);
+      --text-main: #292018;
+      --text-muted: #6e5d4f;
       --accent: #b45309;
       --accent-hover: #92400e;
-      --accent-soft: rgba(180, 83, 9, 0.13);
+      --accent-soft: rgba(180, 83, 9, 0.11);
       --accent-text: #92400e;
-      --hero-grad: linear-gradient(135deg, #fde68a44 0%, #fffdf8 55%, #f5deb366 100%);
+      --hero-grad: linear-gradient(135deg, rgba(217,119,6,0.12) 0%, #fffdf9 58%, rgba(180,83,9,0.08) 100%);
       --cert-border: #b45309;
     }
 
@@ -96,6 +96,26 @@
       background-color: var(--bg-surface-2);
     }
 
+    @keyframes cardSolvedPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.025) translateY(-3px); box-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.45); }
+      100% { transform: scale(1); }
+    }
+
+    .flashcard-solved-anim {
+      animation: cardSolvedPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      border-color: rgba(16, 185, 129, 0.65) !important;
+    }
+
+    @keyframes flipReveal {
+      0% { opacity: 0.35; transform: translateY(4px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .flashcard-side-anim {
+      animation: flipReveal 0.24s ease-out;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #cert-modal, #cert-modal * { visibility: visible; }
@@ -106,24 +126,23 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- GÓRNY PASEK NAWIGACJI + LOGOWANIE ROLI -->
+  <!-- GÓRNY PASEK NAWIGACJI -->
   <header class="cf-surface border-b backdrop-blur sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <button onclick="setView('dashboard')" class="flex items-center gap-3 text-left group">
-        <div id="brand-badge" class="w-10 h-10 rounded-xl cf-accent-bg flex items-center justify-center text-lg font-extrabold shadow-md group-hover:scale-105 transition">
+        <div id="brand-badge" class="w-10 h-10 rounded-xl cf-accent-bg flex items-center justify-center text-lg font-extrabold shadow-sm group-hover:scale-105 transition">
           🌌
         </div>
         <div>
           <div class="font-bold text-base leading-tight tracking-tight flex items-center gap-1.5">
-            <span>CourseFlow <span class="text-xs font-semibold opacity-75">5.0</span></span>
+            <span>CourseFlow <span class="text-xs font-semibold opacity-75">6.0</span></span>
             <span id="theme-emoji-tag" class="text-sm">⚡</span>
           </div>
           <div id="session-status-line" class="text-[11px] cf-muted">Zalogowano jako: Uczeń</div>
         </div>
       </button>
 
-      <!-- Nawigacja główna -->
-      <nav class="flex items-center gap-1.5 cf-surface-2 p-1 rounded-xl border">
+      <nav class="flex items-center gap-1 cf-surface-2 p-1 rounded-xl border">
         <button id="nav-dashboard" onclick="setView('dashboard')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cf-accent-bg transition">
           🏠 Główna
         </button>
@@ -135,7 +154,6 @@
         </button>
       </nav>
 
-      <!-- Styl, Konto (Uczeń/Twórca), Eksport -->
       <div class="flex flex-wrap items-center gap-2">
         <select id="theme-selector" onchange="applyTheme(this.value)" title="Styl wizualny strony"
           class="cf-input rounded-xl px-2.5 py-1.5 text-xs font-semibold cursor-pointer">
@@ -146,7 +164,7 @@
         </select>
 
         <button onclick="openLoginModal()" class="px-3 py-1.5 rounded-xl cf-accent-soft border text-xs font-bold transition">
-          🔐 Konto: <span id="header-role-name">Uczeń</span>
+          🔐 <span id="header-role-name">Uczeń</span>
         </button>
 
         <button onclick="exportStandaloneHTML()" class="px-3 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition">
@@ -156,30 +174,30 @@
     </div>
   </header>
 
-  <!-- WIDOCZNY PANEL: AI PORADNIK NA KAŻDYM ETAPIE -->
+  <!-- PANEL: AI PORADNIK NA KAŻDYM ETAPIE -->
   <section class="max-w-7xl w-full mx-auto px-4 pt-4">
-    <div class="cf-surface border rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+    <div class="cf-surface border rounded-2xl px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <div class="space-y-1 max-w-4xl">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider cf-accent-soft border px-2.5 py-0.5 rounded-full">
+          <span class="text-[11px] font-bold uppercase tracking-wider cf-accent-soft border px-2.5 py-0.5 rounded-full">
             🤖 AI Poradnik • <span id="advisor-stage-label">Strona główna</span>
           </span>
           <span id="advisor-audience-badge" class="text-[11px] font-semibold cf-muted"></span>
           <span id="advisor-style-note" class="text-[11px] font-medium" style="color: var(--accent-text)"></span>
         </div>
-        <p id="advisor-tip-text" class="text-xs sm:text-sm leading-relaxed font-medium"></p>
+        <p id="advisor-tip-text" class="text-xs sm:text-sm leading-relaxed"></p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <select id="advisor-audience-select" onchange="changeAdvisorAudience(this.value)"
-          class="cf-input rounded-xl px-3 py-2 text-xs font-semibold cursor-pointer">
+          class="cf-input rounded-xl px-3 py-1.5 text-xs font-semibold cursor-pointer">
           <option value="kids">🧸 Dla dzieci</option>
-          <option value="teens">🎧 Dla młodzieży / nastolatków</option>
-          <option value="adults">💼 Dla dorosłych / pro</option>
+          <option value="teens">🎧 Dla młodzieży</option>
+          <option value="adults">💼 Dla dorosłych</option>
         </select>
         <button type="button" onclick="nextAdvisorTip()"
-          class="px-3.5 py-2 rounded-xl cf-accent-soft border text-xs font-bold transition">
-          🎲 Nowa porada
+          class="px-3 py-1.5 rounded-xl cf-accent-soft border text-xs font-bold transition">
+          🎲 Nowa rada
         </button>
       </div>
     </div>
@@ -187,96 +205,96 @@
 
   <!-- WIDOK 1: STRONA GŁÓWNA -->
   <main id="view-dashboard" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
-    <section class="cf-hero border rounded-3xl p-6 sm:p-10 space-y-6">
+    <section class="cf-hero border rounded-3xl p-6 sm:p-9 space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-3 max-w-2xl">
           <span id="hero-pill" class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider cf-accent-soft border px-3 py-1 rounded-full">
-            🌌 Styl Dark Aesthetic • 6 Schematów • Logowanie Uczeń / Twórca
+            🌌 Dark Aesthetic • Clean Studio
           </span>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Twój świat kursów, fiszek, testów i certyfikatów w jednym miejscu 🚀
+            Przejrzyste kursy, płynne fiszki i płatności w czystym stylu ✨
           </h1>
           <p class="text-sm sm:text-base cf-muted leading-relaxed">
-            Zaloguj się jako <strong>Uczeń</strong> lub <strong>Twórca</strong>, wybierz klimat strony i wystartuj z jednego z 6 gotowych schematów albo stwórz własny program.
+            Twórz kursy z gotowych schematów, zarządzaj dostępem płatnym lub darmowym i daj kursantom wygodne fiszki, ściągawki, testy oraz certyfikat.
           </p>
-          <div class="flex flex-wrap gap-3 pt-1">
-            <button onclick="openTemplatePicker()" class="px-5 py-3 rounded-2xl cf-accent-bg font-bold text-sm transition shadow-lg">
-              📐 Wybierz schemat kursu (6 wzorów)
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button onclick="openTemplatePicker()" class="px-5 py-2.5 rounded-xl cf-accent-bg font-bold text-sm transition shadow-sm">
+              📐 Wybierz schemat (6 wzorów)
             </button>
-            <button onclick="openLoginModal('creator')" class="px-4 py-3 rounded-2xl cf-surface border font-semibold text-sm transition">
-              🛠️ Zaloguj jako Twórca
+            <button onclick="openLoginModal('creator')" class="px-4 py-2.5 rounded-xl cf-surface border font-semibold text-sm transition">
+              🛠️ Panel Twórcy
             </button>
-            <button onclick="openLoginModal('student')" class="px-4 py-3 rounded-2xl cf-accent-soft border font-semibold text-sm transition">
-              🎓 Zaloguj jako Uczeń
+            <button onclick="openLoginModal('student')" class="px-4 py-2.5 rounded-xl cf-accent-soft border font-semibold text-sm transition">
+              🎓 Konto Ucznia
             </button>
           </div>
         </div>
 
-        <!-- Wybór estetyki z emotkami charakterystycznymi -->
-        <div class="cf-surface border rounded-2xl p-4 sm:p-5 w-full lg:w-80 space-y-3 shrink-0">
-          <div class="text-xs font-bold uppercase tracking-wider cf-muted">🎨 Styl i klimat strony</div>
+        <!-- Wybór estetyki -->
+        <div class="cf-surface border rounded-2xl p-4 w-full lg:w-80 space-y-2.5 shrink-0">
+          <div class="text-xs font-bold uppercase tracking-wider cf-muted">🎨 Estetyka strony</div>
           <div class="grid grid-cols-2 gap-2">
             <button onclick="applyTheme('dark')" class="theme-card-btn p-2.5 rounded-xl border text-left transition cf-surface-2" data-t="dark">
               <div class="text-xs font-bold">🌌 Dark</div>
-              <div class="text-[10px] cf-muted">⚡ Nocny neon i kosmos</div>
+              <div class="text-[10px] cf-muted">⚡ Nocny porządek</div>
             </button>
             <button onclick="applyTheme('glamour')" class="theme-card-btn p-2.5 rounded-xl border text-left transition cf-surface-2" data-t="glamour">
               <div class="text-xs font-bold">✨ Glamour</div>
-              <div class="text-[10px] cf-muted">👑 Złoto i wieczorowy szyk</div>
+              <div class="text-[10px] cf-muted">👑 Złoty szyk</div>
             </button>
             <button onclick="applyTheme('light')" class="theme-card-btn p-2.5 rounded-xl border text-left transition cf-surface-2" data-t="light">
               <div class="text-xs font-bold">☀️ Light</div>
-              <div class="text-[10px] cf-muted">📘 Czysty dzień i klarowność</div>
+              <div class="text-[10px] cf-muted">📘 Czysty dzień</div>
             </button>
             <button onclick="applyTheme('cream')" class="theme-card-btn p-2.5 rounded-xl border text-left transition cf-surface-2" data-t="cream">
               <div class="text-xs font-bold">☕ Cream</div>
-              <div class="text-[10px] cf-muted">🖋️ Ciepły papier i notatnik</div>
+              <div class="text-[10px] cf-muted">🖋️ Ciepły papier</div>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 6 Schematów / Wzorów kursów -->
+      <!-- 6 Schematów kursów -->
       <div id="template-picker-panel" class="cf-surface border rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm font-extrabold">📐 Schematy i wzory kursów do wyboru (kliknij, aby utworzyć)</h3>
-            <p class="text-xs cf-muted">Każdy schemat ma już dopasowaną strukturę, fiszki, ściągawkę i pytania testowe.</p>
+            <h3 class="text-sm font-extrabold">📐 Gotowe schematy kursów</h3>
+            <p class="text-xs cf-muted">Wybierz wzór startowy i dopasuj go do własnego pomysłu.</p>
           </div>
           <button onclick="createNewCourse('blank')" class="text-xs font-semibold px-3 py-1.5 rounded-xl border cf-surface-2">
-            ➕ Pusty schemat
+            ➕ Pusty kurs
           </button>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <button onclick="createNewCourse('language')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
+          <button onclick="createNewCourse('language')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:border-indigo-400">
             <div class="text-xs font-extrabold" style="color: var(--accent-text)">🗣️ Schemat 1 • Językowy</div>
             <div class="text-sm font-bold">Słownictwo, zwroty i fiszki</div>
-            <p class="text-xs cf-muted">Fiszki przód/tył, ściągawka i quiz wielokrotnego wyboru.</p>
+            <p class="text-xs cf-muted">Karty przód/tył, ściągawka i quiz wielokrotnego wyboru.</p>
           </button>
-          <button onclick="createNewCourse('exam')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
+          <button onclick="createNewCourse('exam')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:border-indigo-400">
             <div class="text-xs font-extrabold" style="color: var(--accent-text)">📝 Schemat 2 • Egzaminacyjny</div>
-            <div class="text-sm font-bold">Powtórka i pewniaki do testu</div>
-            <p class="text-xs cf-muted">Ściągawka 60s, definicje na fiszkach i trudniejsze pytania.</p>
+            <div class="text-sm font-bold">Powtórka i kluczowe pojęcia</div>
+            <p class="text-xs cf-muted">Ściągawka 60s, definicje i test sprawdzający.</p>
           </button>
-          <button onclick="createNewCourse('workshop')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
+          <button onclick="createNewCourse('workshop')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:border-indigo-400">
             <div class="text-xs font-extrabold" style="color: var(--accent-text)">🛠️ Schemat 3 • Warsztatowy</div>
             <div class="text-sm font-bold">Praktyka od zera do efektu</div>
             <p class="text-xs cf-muted">Wideo, eBook, prezentacja, dodatki i własna zakładka.</p>
           </button>
-          <button onclick="createNewCourse('onboarding')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
-            <div class="text-xs font-extrabold" style="color: var(--accent-text)">🤝 Schemat 4 • Wdrożenie / Start</div>
-            <div class="text-sm font-bold">Onboarding nowego członka / klienta</div>
-            <p class="text-xs cf-muted">Zasady, szybki start w 3 krokach, checklisty i FAQ.</p>
+          <button onclick="createNewCourse('onboarding')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:border-indigo-400">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">🤝 Schemat 4 • Wdrożenie</div>
+            <div class="text-sm font-bold">Szybki start i zasady</div>
+            <p class="text-xs cf-muted">Wprowadzenie, materiały startowe i podsumowanie.</p>
           </button>
-          <button onclick="createNewCourse('sprint3d')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
+          <button onclick="createNewCourse('sprint3d')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:border-indigo-400">
             <div class="text-xs font-extrabold" style="color: var(--accent-text)">🔥 Schemat 5 • Wyzwanie 3 dni</div>
-            <div class="text-sm font-bold">Krótki sprint z codziennym zadaniem</div>
-            <p class="text-xs cf-muted">Dzień 1, Dzień 2, Dzień 3 — szybkie tempo i zero przeciągania.</p>
+            <div class="text-sm font-bold">Krótki sprint z zadaniem</div>
+            <p class="text-xs cf-muted">Trzy konkretne dni nauki krok po kroku.</p>
           </button>
-          <button onclick="createNewCourse('creative')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
-            <div class="text-xs font-extrabold" style="color: var(--accent-text)">✨ Schemat 6 • Kreatywny / Styl</div>
-            <div class="text-sm font-bold">Estetyka, pomysł i własny projekt</div>
-            <p class="text-xs cf-muted">Inspiracje, szkice, prezentacja i certyfikat na koniec.</p>
+          <button onclick="createNewCourse('creative')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:border-indigo-400">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">✨ Schemat 6 • Kreatywny</div>
+            <div class="text-sm font-bold">Pomysł, styl i projekt</div>
+            <p class="text-xs cf-muted">Inspiracje, fiszki i własny pomysł na finał.</p>
           </button>
         </div>
       </div>
@@ -287,7 +305,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-extrabold">📚 Katalog kursów (<span id="courses-count">0</span>)</h2>
-          <p class="text-xs cf-muted">Kliknij „Otwórz kurs”, aby wejść w tryb nauki i certyfikatu.</p>
+          <p class="text-xs cf-muted">Przeglądaj dostępne kursy, status dostępu oraz postępy.</p>
         </div>
         <div id="category-filters" class="flex flex-wrap gap-1.5"></div>
       </div>
@@ -295,18 +313,18 @@
     </section>
   </main>
 
-  <!-- WIDOK 2: EDYTOR KURSU (DOSTĘPNY DLA TWÓRCY) -->
+  <!-- WIDOK 2: EDYTOR KURSU -->
   <main id="view-editor" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
     <section class="cf-surface border rounded-2xl p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-4" style="border-color: var(--border-color)">
         <div>
-          <h2 class="text-lg font-bold">🛠️ Edytor kursu (Panel Twórcy)</h2>
-          <p class="text-xs cf-muted">Wszystkie zmiany zapisują się automatycznie.</p>
+          <h2 class="text-lg font-bold">🛠️ Ustawienia kursu i płatności</h2>
+          <p class="text-xs cf-muted">Skonfiguruj informacje o kursie oraz opcjonalny dostęp płatny.</p>
         </div>
         <div class="flex items-center gap-2.5">
           <span id="save-status" class="text-xs text-emerald-500 font-medium">Zapisano automatycznie</span>
           <button onclick="setView('player')" class="px-3.5 py-1.5 rounded-xl cf-accent-soft border text-xs font-semibold transition">
-            🎓 Widok kursanta →
+            🎓 Podgląd kursanta →
           </button>
         </div>
       </div>
@@ -317,7 +335,7 @@
           <input id="course-title" type="text" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-medium cf-muted mb-1.5">Autor / Prowadzący</label>
+          <label class="block text-xs font-medium cf-muted mb-1.5">Autor</label>
           <input id="course-author" type="text" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
         </div>
       </div>
@@ -328,11 +346,11 @@
           <input id="course-category" type="text" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-medium cf-muted mb-1.5">Grupa odbiorców (AI Poradnik)</label>
+          <label class="block text-xs font-medium cf-muted mb-1.5">Odbiorcy (AI Poradnik)</label>
           <select id="course-audience" onchange="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm">
             <option value="kids">🧸 Dla dzieci</option>
-            <option value="teens">🎧 Dla młodzieży / nastolatków</option>
-            <option value="adults">💼 Dla dorosłych / pro</option>
+            <option value="teens">🎧 Dla młodzieży</option>
+            <option value="adults">💼 Dla dorosłych</option>
           </select>
         </div>
         <div>
@@ -344,7 +362,7 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-medium cf-muted mb-1.5">Baner kursu</label>
+          <label class="block text-xs font-medium cf-muted mb-1.5">Baner okładki</label>
           <select id="course-theme" onchange="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm">
             <option value="from-indigo-600 to-violet-700">🌌 Indygo / Fiolet</option>
             <option value="from-amber-500 via-yellow-600 to-amber-800">✨ Glamour Gold</option>
@@ -359,15 +377,44 @@
         <label class="block text-xs font-medium cf-muted mb-1.5">Opis kursu</label>
         <textarea id="course-desc" rows="2" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm"></textarea>
       </div>
+
+      <!-- Sekcja płatności za kurs -->
+      <div class="cf-surface-2 border rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold">💳 Płatności i dostęp do kursu</h3>
+            <p class="text-xs cf-muted">Wybierz czy kurs jest darmowy, czy płatny — możesz podpiąć link do płatności oraz kod odblokowujący.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+            <input id="course-is-paid" type="checkbox" onchange="updateCourseMeta()" class="w-4 h-4 accent-emerald-500" />
+            <span>Kurs płatny</span>
+          </label>
+        </div>
+
+        <div id="paid-settings-fields" class="grid md:grid-cols-3 gap-3 hidden">
+          <div>
+            <label class="block text-[11px] cf-muted mb-1">Cena (np. 49 zł / $12)</label>
+            <input id="course-price" type="text" oninput="updateCourseMeta()" placeholder="49 zł" class="w-full cf-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] cf-muted mb-1">Link do płatności (Stripe / Lemon Squeezy / inne)</label>
+            <input id="course-checkout-url" type="text" oninput="updateCourseMeta()" placeholder="https://..." class="w-full cf-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] cf-muted mb-1">Kod odblokowujący dla kursanta</label>
+            <input id="course-unlock-code" type="text" oninput="updateCourseMeta()" placeholder="np. VIP2026" class="w-full cf-input rounded-xl px-3 py-2 text-xs" />
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold">📂 Moduły i lekcje</h2>
-          <p class="text-xs cf-muted">Każda lekcja ma: Lekcję, Ściągawkę 60s, Fiszki, eBooki, Prezentacje, Test wielokrotnego wyboru, Dodatki i Własną zakładkę.</p>
+          <p class="text-xs cf-muted">Każda lekcja ma: Lekcję, Ściągawkę 60s, Fiszki, eBooki, Prezentacje, Test, Dodatki i Własną zakładkę.</p>
         </div>
-        <button onclick="addModule()" class="cf-accent-bg font-semibold px-4 py-2.5 rounded-xl text-sm transition shadow-md">
+        <button onclick="addModule()" class="cf-accent-bg font-semibold px-4 py-2.5 rounded-xl text-sm transition shadow-sm">
           + Dodaj moduł
         </button>
       </div>
@@ -399,19 +446,16 @@
               </div>
             </div>
 
-            <!-- Certyfikat dostępny od razu do podglądu oraz w pełni odblokowany po 100% -->
             <div class="pt-3 border-t space-y-2" style="border-color: var(--border-color)">
-              <div id="certificate-status-banner" class="text-[11px] cf-muted">
-                Podgląd certyfikatu dostępny od razu; pełne ukończenie pojawia się po 100% lekcji.
-              </div>
+              <div id="certificate-status-banner" class="text-[11px] cf-muted"></div>
               <button onclick="openCertificateModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl transition">
-                🏆 Otwórz Certyfikat Ukończenia
+                🏆 Certyfikat Ukończenia
               </button>
             </div>
           </div>
         </div>
 
-        <div id="player-sidebar" class="cf-surface border rounded-2xl p-4 space-y-4 max-h-[60vh] overflow-y-auto scrollbar-thin"></div>
+        <div id="player-sidebar" class="cf-surface border rounded-2xl p-4 space-y-4 max-h-[60vh] overflow-y-auto"></div>
       </aside>
 
       <section class="lg:col-span-8">
@@ -420,41 +464,41 @@
     </div>
   </main>
 
-  <!-- MODAL LOGOWANIA: UCZEŃ / TWÓRCA -->
+  <!-- MODAL LOGOWANIA -->
   <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="cf-surface border rounded-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold">🔐 Logowanie i wybór roli</h3>
         <button onclick="closeLoginModal()" class="text-xs cf-muted px-2.5 py-1 rounded-lg border cf-surface-2">✕</button>
       </div>
-      <p class="text-xs cf-muted">Wybierz, czy wchodzisz jako <strong>Uczeń</strong> (nauka, fiszki, notatki, certyfikat) czy <strong>Twórca</strong> (edycja kursów, modułów, pytań i zakładek).</p>
+      <p class="text-xs cf-muted">Wybierz rolę <strong>Uczeń</strong> lub <strong>Twórca</strong>.</p>
 
       <div class="grid grid-cols-2 gap-2">
         <button type="button" id="role-choice-student" onclick="selectLoginRole('student')" class="p-3 rounded-xl border text-left transition cf-accent-bg">
           <div class="text-sm font-bold">🎓 Uczeń</div>
-          <div class="text-[11px] opacity-85">Nauka i postępy</div>
+          <div class="text-[11px] opacity-85">Nauka i fiszki</div>
         </button>
         <button type="button" id="role-choice-creator" onclick="selectLoginRole('creator')" class="p-3 rounded-xl border text-left transition cf-surface-2">
           <div class="text-sm font-bold">🛠️ Twórca</div>
-          <div class="text-[11px] cf-muted">Edytor kursu</div>
+          <div class="text-[11px] cf-muted">Edytor i płatności</div>
         </button>
       </div>
 
       <div>
-        <label class="block text-xs font-medium cf-muted mb-1">Twoje imię / nazwa użytkownika</label>
+        <label class="block text-xs font-medium cf-muted mb-1">Twoje imię / nazwa</label>
         <input id="login-username-input" type="text" placeholder="Np. Kuba / Twórca" class="w-full cf-input rounded-xl px-3.5 py-2 text-sm" />
       </div>
 
       <div id="creator-pin-box" class="hidden space-y-1.5">
-        <label class="block text-xs font-medium cf-muted">Kod twórcy (opcjonalnie, domyślnie 1234 — zostaw puste, jeśli bez hasła)</label>
-        <input id="creator-pin-input" type="password" placeholder="np. 1234" class="w-full cf-input rounded-xl px-3.5 py-2 text-sm" />
+        <label class="block text-xs font-medium cf-muted">Kod twórcy (domyślnie 1234 — opcjonalnie)</label>
+        <input id="creator-pin-input" type="password" placeholder="1234" class="w-full cf-input rounded-xl px-3.5 py-2 text-sm" />
       </div>
 
       <div id="login-error-msg" class="text-xs font-bold text-rose-500 hidden"></div>
 
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl border cf-surface-2 text-xs font-semibold">Anuluj</button>
-        <button type="button" onclick="confirmLoginRole()" class="px-5 py-2 rounded-xl cf-accent-bg text-xs font-bold">Zaloguj się</button>
+        <button type="button" onclick="confirmLoginRole()" class="px-5 py-2 rounded-xl cf-accent-bg text-xs font-bold">Zaloguj</button>
       </div>
     </div>
   </div>
@@ -496,66 +540,67 @@
   </div>
 
   <script>
-    const COURSES_KEY = 'courseflow_v50_courses';
-    const ACTIVE_COURSE_KEY = 'courseflow_v50_active_id';
-    const PROGRESS_KEY = 'courseflow_v50_progress';
-    const NOTES_KEY = 'courseflow_v50_notes';
-    const MASTERED_FLASHCARDS_KEY = 'courseflow_v50_mastered_cards';
-    const THEME_KEY = 'courseflow_v50_theme';
-    const AUDIENCE_KEY = 'courseflow_v50_audience';
-    const USER_KEY = 'courseflow_v50_user';
+    const COURSES_KEY = 'courseflow_v60_courses';
+    const ACTIVE_COURSE_KEY = 'courseflow_v60_active_id';
+    const PROGRESS_KEY = 'courseflow_v60_progress';
+    const NOTES_KEY = 'courseflow_v60_notes';
+    const MASTERED_FLASHCARDS_KEY = 'courseflow_v60_mastered_cards';
+    const UNLOCKED_COURSES_KEY = 'courseflow_v60_unlocked_courses';
+    const THEME_KEY = 'courseflow_v60_theme';
+    const AUDIENCE_KEY = 'courseflow_v60_audience';
+    const USER_KEY = 'courseflow_v60_user';
 
     const themeMeta = {
-      dark: { emoji: '🌌', accentEmoji: '⚡', label: 'Dark Aesthetic', note: 'Tryb nocny • pełen kontrast i neony' },
-      glamour: { emoji: '✨', accentEmoji: '👑', label: 'Glamour Gold', note: 'Styl wieczorowy • złoto i elegancja' },
-      light: { emoji: '☀️', accentEmoji: '📘', label: 'Clean Light', note: 'Styl dzienny • lekkość i przejrzystość' },
-      cream: { emoji: '☕', accentEmoji: '🖋️', label: 'Editorial Cream', note: 'Styl notatnika • ciepły kremowy ton' }
+      dark: { emoji: '🌌', accentEmoji: '⚡', label: 'Dark Aesthetic', note: 'Czysty nocny kontrast' },
+      glamour: { emoji: '✨', accentEmoji: '👑', label: 'Glamour Gold', note: 'Eleganckie złoto i czerń' },
+      light: { emoji: '☀️', accentEmoji: '📘', label: 'Clean Light', note: 'Lekki, przejrzysty dzień' },
+      cream: { emoji: '☕', accentEmoji: '🖋️', label: 'Editorial Cream', note: 'Ciepły papier i spokój' }
     };
 
     const advisorTips = {
       kids: {
         label: 'Dla dzieci',
         dashboard: [
-          '🧸 Zrób tytuł prosty i zachęcający jak przygoda — dzieci od razu chcą wiedzieć, co fajnego będą mogły zrobić albo odkryć!',
-          '🎨 Wybierz jasny lub kremowy motyw (☀️ Light albo ☕ Cream), żeby tekst był super czytelny i przyjazny na co dzień.'
+          '🧸 Krótki, ciepły tytuł i jasne kolory działają najlepiej — dzieci od razu widzą, co fajnego ich czeka!',
+          '🎨 Jasny albo kremowy motyw (☀️ Light / ☕ Cream) daje bardzo przyjemny, spokojny kontrast.'
         ],
         editor: [
-          '🧩 Wpisuj krótkie zdania i małe zadania-misje. Dzieci najlepiej uczą się, gdy mogą coś szybko kliknąć, sprawdzić na fiszce albo rozwiązać mały test.',
-          '⭐ Dodaj 2–3 proste fiszki z obrazowymi hasłami — odwracanie kart działa jak mała gra!'
+          '🧩 Wpisuj proste zdania i kilka fiszek z obrazowymi hasłami — klikanie „Umiem” daje fajny efekt nagrody!',
+          '💳 Jeśli ustawisz kurs jako płatny, pamiętaj o prostym kodzie odblokowującym dla rodzica lub opiekuna.'
         ],
         player: [
-          '🎯 Zacznij od lekcji, zajrzyj do „Ściągawki 60s” i poćwicz fiszki. Każdy ukończony krok zbliża Cię do certyfikatu 🏆!',
-          '💡 Jak czegoś nie pamiętasz na fiszce, kliknij „Powtórz później” — wrócisz do niej na spokojnie.'
+          '🎯 Najpierw kliknij „Odwróć kartę” na fiszce, spróbuj zgadnąć odpowiedź, a potem kliknij „Umiem”!',
+          '🏆 Zbieraj kolejne ukończone lekcje, żeby dojść do certyfikatu.'
         ]
       },
       teens: {
-        label: 'Dla młodzieży / nastolatków',
+        label: 'Dla młodzieży',
         dashboard: [
-          '🎧 Zero sztucznego zadęcia: pokaż od razu po co ten kurs, ile zajmie i jaki realny efekt daje w szkole, projekcie albo codziennym życiu.',
-          '⚡ Przetestuj 🌌 Dark albo ✨ Glamour — dobierz klimat tak, żeby strona miała charakter i nie wyglądała jak nudny podręcznik.'
+          '🎧 Konkret na wejściu wygrywa: krótka obietnica efektu, zero lania wody i szybki wybór tematu.',
+          '⚡ Styl 🌌 Dark albo ✨ Glamour dobrze pasuje do kursów nastawionych na tempo i styl.'
         ],
         editor: [
-          '🔥 Dorzuć ściągawkę w 60 sekund i pytanie wielokrotnego wyboru z kilkoma poprawnymi opcjami — to świetnie sprawdza, czy temat jest naprawdę ogarnięty.',
-          '📌 Nie musisz wypełniać każdej zakładki w każdej lekcji — puste zakładki same znikną w widoku kursanta.'
+          '🔥 Dorzuć ściągawkę w 60 sekund i fiszki — puste zakładki ukrywają się same, więc nic nie rozprasza.',
+          '💳 Przy płatnym kursie możesz podpiąć link do checkoutu oraz własny kod dostępu.'
         ],
         player: [
-          '⚡ Masz mało czasu? Odpal „Ściągawkę 60s”, przeleć fiszki i sprawdź się w teście. Szybko i konkretnie.',
-          '📝 Zapisuj krótkie notatki w lekcji — przydadzą się przy powtórkach przed sprawdzianem albo projektem.'
+          '⚡ Na fiszkach masz osobny przycisk „Odwróć kartę” i wyraźne przyciski „Umiem” / „Powtórz później” — zero przypadkowych kliknięć.',
+          '📝 Zapisuj krótkie notatki z najważniejszego punktu każdej lekcji.'
         ]
       },
       adults: {
-        label: 'Dla dorosłych / pro',
+        label: 'Dla dorosłych',
         dashboard: [
-          '💼 Przejrzysta struktura, konkretny rezultat kursu i szybki wybór schematu budują zaufanie już od pierwszej sekundy.',
-          '📦 Po przygotowaniu programu możesz wyeksportować samodzielny plik HTML i udostępnić go dalej.'
+          '💼 Przejrzysta struktura, jasna informacja o zawartości i czytelny podział na moduły budują zaufanie.',
+          '📦 Eksport do jednego pliku HTML pozwala łatwo podzielić się gotowym materiałem.'
         ],
         editor: [
-          '✅ Każdą lekcję warto zakończyć jednym konkretnym działaniem wdrożeniowym oraz zwięzłym podsumowaniem kluczowych wniosków.',
-          '🧠 Pytania wielokrotnego wyboru świetnie sprawdzają ocenę sytuacji, w których liczy się więcej niż jeden warunek.'
+          '✅ Każdą lekcję warto podsumować jednym praktycznym krokiem oraz krótką ściągawką.',
+          '💳 W sekcji płatności możesz ustawić cenę, zewnętrzny link zakupu oraz kod odblokowujący.'
         ],
         player: [
-          '📌 Przechodź kolejne lekcje we własnym tempie, odnotowuj wnioski i pobierz certyfikat po ukończeniu materiału.',
-          '🏆 Możesz podejrzeć certyfikat w każdej chwili, a po ukończeniu wszystkich lekcji wygenerować finalną wersję.'
+          '📌 Przechodź lekcje w swoim tempie, korzystaj ze ściągawki 60s i notatnika, a po zakończeniu pobierz certyfikat.',
+          '🔐 Jeśli kurs jest płatny, wpisz kod odblokowujący, aby otworzyć pełny materiał.'
         ]
       }
     };
@@ -596,22 +641,27 @@
         audience: 'teens',
         level: 'Dla początkujących',
         theme: 'from-indigo-600 to-violet-700',
-        description: 'Schemat językowy: zwroty w kontekście, fiszki przód/tył, ściągawka i quiz wielokrotnego wyboru.',
+        isPaid: false,
+        price: '49 zł',
+        checkoutUrl: 'https://stripe.com',
+        unlockCode: 'PRO2026',
+        description: 'Praktyczny kurs językowy z płynnymi fiszkami, ściągawką i quizem wielokrotnego wyboru.',
         modules: [{
           id: Date.now() + 1,
-          title: 'Moduł 1: Rozmowa i kontekst',
+          title: 'Moduł 1: Rozmowa na co dzień',
           lessons: [makeLesson({
             id: Date.now() + 11,
             title: 'Lekcja 1: Pewne rozpoczęcie rozmowy',
-            content: 'Ucz się zwrotów w całych zdaniach i powtarzaj je na głos.\n\n• Najpierw spróbuj przypomnieć sobie znaczenie.\n• Dopiero potem odwróć fiszkę.',
-            summary60s: '• Ucz się całych zwrotów, nie pojedynczych słówek.\n• Powtarzaj w krótkich seriach.\n• Zaznaczaj „Umiem” dopiero przy pewnej odpowiedzi.',
-            task: 'Przejrzyj fiszki w zakładce Fiszki i zaznacz te, które już znasz.',
+            content: 'Ucz się zwrotów w naturalnych zdaniach.\n\n• Najpierw spróbuj przypomnieć znaczenie.\n• Odwróć fiszkę i oceń swoją odpowiedź.',
+            summary60s: '• Ucz się zwrotów w kontekście.\n• Najpierw próba przypomnienia, potem podgląd.\n• Kliknij „Umiem”, gdy odpowiedź jest pewna.',
+            task: 'Przejrzyj fiszki i kliknij „Umiem” przy kartach, które znasz.',
             flashcards: [
               { front: 'Break the ice', back: 'Przełamać pierwsze lody' },
-              { front: 'By and large', back: 'Ogólnie rzecz biorąc' }
+              { front: 'By and large', back: 'Ogólnie rzecz biorąc' },
+              { front: 'Catch up', back: 'Nadrobić zaległości w rozmowie' }
             ],
-            quizQuestion: 'Co pomaga najlepiej zapamiętać nowe zwroty? (Zaznacz poprawne)',
-            quizOptions: ['Nauka w kontekście zdania', 'Powtórki z fiszek', 'Brak jakiejkolwiek powtórki'],
+            quizQuestion: 'Co najlepiej pomaga utrwalać słownictwo? (Zaznacz poprawne)',
+            quizOptions: ['Nauka w kontekście zdania', 'Powtórki na fiszkach', 'Pomijanie powtórek'],
             quizCorrectIndices: [0, 1]
           })]
         }]
@@ -619,25 +669,29 @@
 
       exam: () => ({
         id: 'course-' + Date.now(),
-        title: '📝 Powtórka do Egzaminu: Esencja i Pewniaki',
+        title: '📝 Powtórka do Egzaminu: Esencja',
         author: 'CourseFlow Studio',
         category: 'Egzaminy',
         audience: 'teens',
         level: 'Średniozaawansowany',
         theme: 'from-amber-500 via-yellow-600 to-amber-800',
-        description: 'Schemat powtórkowy: ściągawka 60s, definicje na fiszkach i test wielokrotnego wyboru.',
+        isPaid: false,
+        price: '39 zł',
+        checkoutUrl: '',
+        unlockCode: 'EGZAMIN',
+        description: 'Szybka powtórka z zakładką Ściągawka 60s, fiszkami definicji i testem.',
         modules: [{
           id: Date.now() + 2,
           title: 'Moduł 1: Najważniejsze punkty',
           lessons: [makeLesson({
             id: Date.now() + 21,
             title: 'Lekcja 1: Kluczowe pojęcia i pułapki',
-            content: 'Zwracaj uwagę na słowa ograniczające w pytaniach oraz powiązania między pojęciami.',
-            summary60s: '• Czytaj polecenie uważnie.\n• W pytaniach wielokrotnego wyboru oceń każdą opcję osobno.',
+            content: 'Zwracaj uwagę na słowa ograniczające w pytaniach oraz relacje między pojęciami.',
+            summary60s: '• Czytaj pytanie uważnie.\n• W pytaniach wielokrotnego wyboru oceń każdą opcję osobno.',
             task: 'Rozwiąż test w zakładce Test.',
-            flashcards: [{ front: 'Pułapka w pytaniu', back: 'Słowa typu „zawsze” lub „wyłącznie” — sprawdź, czy nie ma wyjątku.' }],
-            quizQuestion: 'Co warto zrobić w teście wielokrotnego wyboru? (Zaznacz poprawne)',
-            quizOptions: ['Sprawdzić każdą odpowiedź osobno', 'Przeczytać pytanie uważnie', 'Zaznaczyć pierwszą lepszą opcję'],
+            flashcards: [{ front: 'Pułapka w teście', back: 'Słowa takie jak „zawsze” lub „wyłącznie” — sprawdź wyjątek.' }],
+            quizQuestion: 'Na co warto zwrócić uwagę w teście? (Zaznacz poprawne)',
+            quizOptions: ['Na każdą opcję osobno', 'Na dokładne brzmienie pytania', 'Na losowe klikanie'],
             quizCorrectIndices: [0, 1]
           })]
         }]
@@ -651,16 +705,20 @@
         audience: 'adults',
         level: 'Dla początkujących',
         theme: 'from-emerald-600 to-teal-700',
-        description: 'Schemat warsztatowy: wideo, eBook, prezentacja, dodatki i test.',
+        isPaid: true,
+        price: '79 zł',
+        checkoutUrl: 'https://lemonsqueezy.com',
+        unlockCode: 'WARSZTAT',
+        description: 'Kompletny warsztat z wideo, eBookiem, prezentacją, dodatkami i opcjonalnym dostępem płatnym.',
         modules: [{
           id: Date.now() + 3,
           title: 'Moduł 1: Pierwszy krok',
           lessons: [makeLesson({
             id: Date.now() + 31,
             title: 'Lekcja 1: Plan działania bez chaosu',
-            content: 'Podziel duży cel na małe etapy i zacznij od najprostszego działającego kroku.',
-            summary60s: '• Jeden cel na jedną lekcję.\n• Najpierw prosty szkic, potem dopracowanie.',
-            task: 'Zapisz swój pierwszy mały krok w notatniku lekcji.',
+            content: 'Podziel cel na małe etapy i zacznij od najprostszego działającego kroku.',
+            summary60s: '• Jeden cel na jedną lekcję.\n• Najpierw prosty szkielet, potem dopracowanie.',
+            task: 'Zapisz swój pierwszy krok w notatniku lekcji.',
             ebookTitle: 'eBook: Checklista startu',
             ebookContent: '1. Określ cel.\n2. Ustal pierwszy krok.\n3. Sprawdź efekt.',
             quizQuestion: 'Co ułatwia start nowego zadania? (Zaznacz poprawne)',
@@ -678,19 +736,23 @@
         audience: 'adults',
         level: 'Dla początkujących',
         theme: 'from-indigo-600 to-violet-700',
-        description: 'Schemat wdrożeniowy: zasady, pierwsze kroki, zasoby i szybkie sprawdzenie.',
+        isPaid: false,
+        price: '59 zł',
+        checkoutUrl: '',
+        unlockCode: 'START',
+        description: 'Przejrzyste wprowadzenie z zasadami, zasobami i podsumowaniem.',
         modules: [{
           id: Date.now() + 4,
-          title: 'Moduł 1: Witamy na pokładzie',
+          title: 'Moduł 1: Witamy',
           lessons: [makeLesson({
             id: Date.now() + 41,
-            title: 'Lekcja 1: Jak korzystać z przestrzeni',
-            content: 'Wszystkie najważniejsze materiały masz w zakładkach lekcji oraz w notatniku.',
-            summary60s: '• Przejrzyj zakładki lekcji.\n• Zaznacz ukończenie po przerobieniu tematu.',
-            task: 'Uzupełnij swoje notatki w tej lekcji.',
-            extrasTitle: 'Pakiet startowy / zasoby',
+            title: 'Lekcja 1: Jak korzystać z kursu',
+            content: 'Wszystkie materiały znajdziesz w zakładkach lekcji oraz w notatniku.',
+            summary60s: '• Przejrzyj zakładki lekcji.\n• Zaznacz ukończenie po przerobieniu materiału.',
+            task: 'Zapisz swoje notatki z pierwszej lekcji.',
+            extrasTitle: 'Materiały startowe',
             extrasUrl: 'https://drive.google.com',
-            quizQuestion: 'Gdzie znajdziesz podsumowanie lekcji? (Zaznacz poprawne)',
+            quizQuestion: 'Gdzie znajdziesz szybkie podsumowanie? (Zaznacz poprawne)',
             quizOptions: ['W zakładce Ściągawka 60s', 'W treści lekcji'],
             quizCorrectIndices: [0, 1]
           })]
@@ -705,39 +767,47 @@
         audience: 'teens',
         level: 'Dla początkujących',
         theme: 'from-rose-600 to-pink-700',
-        description: 'Schemat 3-dniowego wyzwania z konkretnym zadaniem każdego dnia.',
+        isPaid: false,
+        price: '29 zł',
+        checkoutUrl: '',
+        unlockCode: 'SPRINT3',
+        description: 'Trzy krótkie dni z konkretnym zadaniem na każdy dzień.',
         modules: [{
           id: Date.now() + 5,
           title: 'Dzień 1–3: Konkretne tempo',
           lessons: [
-            makeLesson({ id: Date.now() + 51, title: 'Dzień 1: Rozruch', content: 'Pierwszy dzień to wejście w rytm i zrobienie małego kroku.', summary60s: 'Mały krok dzisiaj > idealny plan od poniedziałku.', task: 'Wykonaj zadanie z Dnia 1.' }),
-            makeLesson({ id: Date.now() + 52, title: 'Dzień 2: Rozwinięcie', content: 'Drugi dzień to utrwalenie i sprawdzenie się na fiszkach lub teście.', summary60s: 'Powtórka utrwala to, co zaczęte wczoraj.', task: 'Przejrzyj fiszki i notatki.' }),
-            makeLesson({ id: Date.now() + 53, title: 'Dzień 3: Domknięcie', content: 'Trzeci dzień to podsumowanie i odbiór certyfikatu.', summary60s: 'Dopięcie całości daje największą satysfakcję.', task: 'Oznacz lekcję i odbierz certyfikat.' })
+            makeLesson({ id: Date.now() + 51, title: 'Dzień 1: Rozruch', content: 'Pierwszy dzień to wejście w rytm i mały krok.', summary60s: 'Mały krok dzisiaj daje rozpęd.', task: 'Wykonaj zadanie z Dnia 1.' }),
+            makeLesson({ id: Date.now() + 52, title: 'Dzień 2: Utrwalenie', content: 'Drugi dzień to powtórka i sprawdzenie na fiszkach.', summary60s: 'Powtórka utrwala to, co zaczęte.', task: 'Przejrzyj fiszki.' }),
+            makeLesson({ id: Date.now() + 53, title: 'Dzień 3: Domknięcie', content: 'Trzeci dzień to podsumowanie i certyfikat.', summary60s: 'Dopięcie całości daje satysfakcję.', task: 'Odbierz certyfikat.' })
           ]
         }]
       }),
 
       creative: () => ({
         id: 'course-' + Date.now(),
-        title: '✨ Kreatywne Studio: Pomysł, Styl i Projekt',
+        title: '✨ Kreatywne Studio: Pomysł i Styl',
         author: 'CourseFlow Studio',
         category: 'Kreatywne',
         audience: 'kids',
         level: 'Dla początkujących',
         theme: 'from-amber-500 via-yellow-600 to-amber-800',
-        description: 'Schemat kreatywny: inspiracje, zabawa stylem, fiszki i własny pomysł.',
+        isPaid: false,
+        price: '45 zł',
+        checkoutUrl: '',
+        unlockCode: 'ART',
+        description: 'Kreatywny schemat z inspiracjami, fiszkami i własnym projektem.',
         modules: [{
           id: Date.now() + 6,
           title: 'Moduł 1: Pomysł i wyobraźnia',
           lessons: [makeLesson({
             id: Date.now() + 61,
-            title: 'Lekcja 1: Szukamy fajnych pomysłów',
-            content: 'Każdy wielki pomysł zaczyna się od ciekawości i próbowania różnych wariantów.',
-            summary60s: '• Próbuj bez strachu przed błędem.\n• Łącz różne pomysły w coś własnego.',
-            task: 'Wymyśl swój własny pomysł i zapisz go w notatkach.',
-            flashcards: [{ front: 'Burza pomysłów', back: 'Wypisywanie wielu pomysłów na luzie, bez oceniania ich na start.' }],
-            quizQuestion: 'Co pomaga wymyślać fajne pomysły? (Zaznacz poprawne)',
-            quizOptions: ['Ciekawość i próbowanie', 'Łączenie różnych inspiracji', 'Banie się, że nie wyjdzie idealnie'],
+            title: 'Lekcja 1: Szukamy pomysłów',
+            content: 'Każdy pomysł zaczyna się od ciekawości i próbowania nowych rzeczy.',
+            summary60s: '• Próbuj bez stresu.\n• Łącz pomysły po swojemu.',
+            task: 'Wymyśl swój pomysł i zapisz go w notatkach.',
+            flashcards: [{ front: 'Burza pomysłów', back: 'Luźne wypisywanie pomysłów bez oceniania na start.' }],
+            quizQuestion: 'Co pomaga wymyślać nowe pomysły? (Zaznacz poprawne)',
+            quizOptions: ['Ciekawość i próby', 'Łączenie inspiracji', 'Rezygnacja na starcie'],
             quizCorrectIndices: [0, 1]
           })]
         }]
@@ -751,6 +821,10 @@
         audience: 'teens',
         level: 'Dla początkujących',
         theme: 'from-indigo-600 to-violet-700',
+        isPaid: false,
+        price: '49 zł',
+        checkoutUrl: '',
+        unlockCode: '',
         description: 'Własny kurs od zera.',
         modules: [{
           id: Date.now() + 7,
@@ -772,6 +846,8 @@
     let progressMap = loadStorage(PROGRESS_KEY, {});
     let notesMap = loadStorage(NOTES_KEY, {});
     let masteredCards = loadStorage(MASTERED_FLASHCARDS_KEY, {});
+    let unlockedCourses = loadStorage(UNLOCKED_COURSES_KEY, {});
+
     let currentView = 'dashboard';
     let activeLessonId = null;
     let activeLessonTab = 'lesson';
@@ -780,6 +856,8 @@
     let selectedCategoryFilter = 'Wszystkie';
     let flashcardIndex = 0;
     let flashcardFlipped = false;
+    let flashcardSolvedPulse = false;
+    let unlockFeedbackMsg = '';
     let currentAudience = localStorage.getItem(AUDIENCE_KEY) || getActiveCourse().audience || 'teens';
     let tipOffset = 0;
 
@@ -807,7 +885,7 @@
       if (tag) tag.textContent = meta.accentEmoji;
 
       const pill = document.getElementById('hero-pill');
-      if (pill) pill.textContent = `${meta.emoji} ${meta.label} • 6 Schematów • Logowanie Uczeń / Twórca`;
+      if (pill) pill.textContent = `${meta.emoji} ${meta.label} • Clean Aesthetic`;
 
       const styleNote = document.getElementById('advisor-style-note');
       if (styleNote) styleNote.textContent = meta.note;
@@ -872,10 +950,7 @@
       }
 
       const defaultName = pendingLoginRole === 'creator' ? 'Twórca' : 'Uczeń';
-      currentUser = {
-        role: pendingLoginRole,
-        name: nameInput || defaultName
-      };
+      currentUser = { role: pendingLoginRole, name: nameInput || defaultName };
       localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
       updateUserHeaderUI();
       closeLoginModal();
@@ -889,11 +964,42 @@
       localStorage.setItem(COURSES_KEY, JSON.stringify(courses));
       localStorage.setItem(ACTIVE_COURSE_KEY, activeCourseId);
       const st = document.getElementById('save-status');
-      if (st) st.textContent = 'Zapisano przed chwilą';
+      if (st) st.textContent = 'Zapisano automatycznie';
     }
 
     function getActiveCourse() {
       return courses.find(c => c.id === activeCourseId) || courses[0];
+    }
+
+    function isCourseUnlocked(course) {
+      if (!course || !course.isPaid) return true;
+      if (currentUser.role === 'creator') return true;
+      return Boolean(unlockedCourses[course.id]);
+    }
+
+    function submitUnlockCode(courseId) {
+      const course = courses.find(c => c.id === courseId);
+      if (!course) return;
+      const inputEl = document.getElementById('course-unlock-input');
+      const typed = (inputEl?.value || '').trim();
+      const expected = (course.unlockCode || '').trim();
+
+      if (expected && typed.toLowerCase() === expected.toLowerCase()) {
+        unlockedCourses[course.id] = true;
+        localStorage.setItem(UNLOCKED_COURSES_KEY, JSON.stringify(unlockedCourses));
+        unlockFeedbackMsg = '✅ Kod zaakceptowany — dostęp do kursu został odblokowany.';
+        renderPlayer();
+      } else if (!expected && typed.length >= 3) {
+        unlockedCourses[course.id] = true;
+        localStorage.setItem(UNLOCKED_COURSES_KEY, JSON.stringify(unlockedCourses));
+        unlockFeedbackMsg = '✅ Dostęp odblokowany.';
+        renderPlayer();
+      } else {
+        unlockFeedbackMsg = expected
+          ? '❌ Nieprawidłowy kod dostępu. Sprawdź kod po zakupie.'
+          : '❌ Wpisz kod dostępu (min. 3 znaki).';
+        renderPlayer();
+      }
     }
 
     function changeAdvisorAudience(val) {
@@ -920,10 +1026,9 @@
         player: { name: 'Widok kursanta', list: pack.player }
       };
       const st = stageMap[currentView] || stageMap.dashboard;
-      const list = st.list;
       document.getElementById('advisor-stage-label').textContent = st.name;
       document.getElementById('advisor-audience-badge').textContent = `Odbiorcy: ${pack.label}`;
-      document.getElementById('advisor-tip-text').textContent = list[tipOffset % list.length];
+      document.getElementById('advisor-tip-text').textContent = st.list[tipOffset % st.list.length];
 
       const sel = document.getElementById('advisor-audience-select');
       if (sel) sel.value = currentAudience;
@@ -971,6 +1076,8 @@
       selectedQuizChoices = [];
       flashcardIndex = 0;
       flashcardFlipped = false;
+      flashcardSolvedPulse = false;
+      unlockFeedbackMsg = '';
     }
 
     function getCourseLessons(course) {
@@ -1000,20 +1107,24 @@
         const lessons = getCourseLessons(c);
         const done = (progressMap[c.id] || []).filter(id => lessons.some(l => l.id === id)).length;
         const pct = lessons.length ? Math.round((done / lessons.length) * 100) : 0;
+        const paidBadge = c.isPaid
+          ? `<span class="text-[10px] font-bold bg-amber-500/90 text-slate-950 px-2 py-0.5 rounded-full">💳 ${escapeHtml(c.price || 'Płatny')}</span>`
+          : `<span class="text-[10px] font-bold bg-emerald-500/85 text-white px-2 py-0.5 rounded-full">Darmowy</span>`;
 
         return `
-          <article class="cf-surface border rounded-2xl overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5 shadow-sm">
+          <article class="cf-surface border rounded-2xl overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5">
             <div>
               <div class="h-28 bg-gradient-to-r ${c.theme || 'from-indigo-600 to-violet-700'} p-4 flex flex-col justify-between">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[10px] font-bold uppercase tracking-wider bg-black/40 backdrop-blur px-2.5 py-0.5 rounded-full text-white">
                     ${escapeHtml(c.category || 'Kurs')}
                   </span>
-                  <span class="text-[11px] font-medium bg-black/40 backdrop-blur px-2.5 py-0.5 rounded-full text-white">
-                    ${lessons.length} lekcji
-                  </span>
+                  ${paidBadge}
                 </div>
-                <div class="text-xs text-white/95 font-medium truncate">${escapeHtml(c.author || 'Autor')}</div>
+                <div class="flex items-center justify-between text-xs text-white/95 font-medium">
+                  <span class="truncate">${escapeHtml(c.author || 'Autor')}</span>
+                  <span class="text-[11px] bg-black/35 px-2 py-0.5 rounded-full">${lessons.length} lekcji</span>
+                </div>
               </div>
 
               <div class="p-5 space-y-2">
@@ -1060,11 +1171,8 @@
       courses.unshift(newCourse);
       activeCourseId = newCourse.id;
       saveAll();
-      if (currentUser.role === 'creator') {
-        setView('editor');
-      } else {
-        openCourseInPlayer(newCourse.id);
-      }
+      if (currentUser.role === 'creator') setView('editor');
+      else openCourseInPlayer(newCourse.id);
     }
 
     function openCourseInEditor(id) {
@@ -1099,6 +1207,15 @@
       c.level = document.getElementById('course-level').value;
       c.theme = document.getElementById('course-theme').value;
       c.description = document.getElementById('course-desc').value;
+
+      const paidCheckbox = document.getElementById('course-is-paid');
+      c.isPaid = Boolean(paidCheckbox?.checked);
+      c.price = document.getElementById('course-price')?.value || '';
+      c.checkoutUrl = document.getElementById('course-checkout-url')?.value || '';
+      c.unlockCode = document.getElementById('course-unlock-code')?.value || '';
+
+      document.getElementById('paid-settings-fields')?.classList.toggle('hidden', !c.isPaid);
+
       currentAudience = c.audience;
       localStorage.setItem(AUDIENCE_KEY, currentAudience);
       saveAll();
@@ -1112,6 +1229,16 @@
         title: `Moduł ${c.modules.length + 1}: Nowy dział`,
         lessons: []
       });
+      saveAll();
+      renderEditor();
+    }
+
+    function moveModule(idx, dir) {
+      const c = getActiveCourse();
+      const target = idx + dir;
+      if (target < 0 || target >= c.modules.length) return;
+      const [item] = c.modules.splice(idx, 1);
+      c.modules.splice(target, 0, item);
       saveAll();
       renderEditor();
     }
@@ -1133,6 +1260,16 @@
       c.modules[mIdx].lessons.push(makeLesson({
         title: `Lekcja ${c.modules[mIdx].lessons.length + 1}`
       }));
+      saveAll();
+      renderEditor();
+    }
+
+    function moveLesson(mIdx, lIdx, dir) {
+      const lessons = getActiveCourse().modules[mIdx].lessons;
+      const target = lIdx + dir;
+      if (target < 0 || target >= lessons.length) return;
+      const [item] = lessons.splice(lIdx, 1);
+      lessons.splice(target, 0, item);
       saveAll();
       renderEditor();
     }
@@ -1232,6 +1369,13 @@
       document.getElementById('course-theme').value = c.theme || 'from-indigo-600 to-violet-700';
       document.getElementById('course-desc').value = c.description || '';
 
+      const paidCheckbox = document.getElementById('course-is-paid');
+      if (paidCheckbox) paidCheckbox.checked = Boolean(c.isPaid);
+      document.getElementById('course-price').value = c.price || '';
+      document.getElementById('course-checkout-url').value = c.checkoutUrl || '';
+      document.getElementById('course-unlock-code').value = c.unlockCode || '';
+      document.getElementById('paid-settings-fields')?.classList.toggle('hidden', !c.isPaid);
+
       const container = document.getElementById('modules-container');
       container.innerHTML = '';
 
@@ -1257,7 +1401,11 @@
                   oninput="updateLesson(${mIdx}, ${lIdx}, 'title', this.value)"
                   placeholder="Tytuł lekcji"
                   class="flex-1 min-w-[200px] cf-input rounded-lg px-3 py-1.5 text-sm font-semibold" />
-                <button onclick="deleteLesson(${mIdx}, ${lIdx})" class="px-2.5 py-1 text-xs text-rose-500 hover:bg-rose-500/10 rounded-lg">Usuń</button>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="moveLesson(${mIdx}, ${lIdx}, -1)" class="px-2 py-1 text-xs cf-surface rounded-lg border">↑</button>
+                  <button type="button" onclick="moveLesson(${mIdx}, ${lIdx}, 1)" class="px-2 py-1 text-xs cf-surface rounded-lg border">↓</button>
+                  <button type="button" onclick="deleteLesson(${mIdx}, ${lIdx})" class="px-2.5 py-1 text-xs text-rose-500 hover:bg-rose-500/10 rounded-lg">Usuń</button>
+                </div>
               </div>
 
               <div class="flex flex-wrap gap-1.5 border-b pb-3" style="border-color: var(--border-color)">
@@ -1350,7 +1498,7 @@
               <div class="${currentTab === 'quiz' ? 'space-y-3' : 'hidden'}">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-[11px] font-bold" style="color: var(--accent-text)">
-                    Zaznacz WSZYSTKIE poprawne odpowiedzi (możesz zaznaczyć kilka)
+                    Zaznacz WSZYSTKIE poprawne odpowiedzi
                   </span>
                   <button type="button" onclick="addQuizOption(${mIdx}, ${lIdx})"
                     class="px-2.5 py-1 rounded-lg cf-accent-soft border text-[11px] font-semibold">
@@ -1415,13 +1563,17 @@
             <input type="text" value="${escapeAttr(mod.title)}"
               oninput="updateModuleTitle(${mIdx}, this.value)"
               class="flex-1 min-w-[220px] cf-input rounded-xl px-3.5 py-2 font-bold text-sm" />
-            <button onclick="deleteModule(${mIdx})" class="px-3 py-1.5 text-xs bg-rose-500/15 text-rose-500 rounded-xl border border-rose-500/30">
-              Usuń moduł
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="moveModule(${mIdx}, -1)" class="px-2.5 py-1.5 text-xs cf-surface-2 rounded-xl border">↑</button>
+              <button type="button" onclick="moveModule(${mIdx}, 1)" class="px-2.5 py-1.5 text-xs cf-surface-2 rounded-xl border">↓</button>
+              <button type="button" onclick="deleteModule(${mIdx})" class="px-3 py-1.5 text-xs bg-rose-500/15 text-rose-500 rounded-xl border border-rose-500/30">
+                Usuń moduł
+              </button>
+            </div>
           </div>
           <div class="space-y-3 pl-0 sm:pl-4 sm:border-l-2" style="border-color: var(--border-color)">
             ${lessonsHtml}
-            <button onclick="addLesson(${mIdx})" class="inline-flex items-center gap-1.5 text-xs font-bold py-1.5" style="color: var(--accent-text)">
+            <button type="button" onclick="addLesson(${mIdx})" class="inline-flex items-center gap-1.5 text-xs font-bold py-1.5" style="color: var(--accent-text)">
               + Dodaj lekcję
             </button>
           </div>
@@ -1453,15 +1605,40 @@
     function switchPlayerTab(tab) {
       activeLessonTab = tab;
       flashcardFlipped = false;
+      flashcardSolvedPulse = false;
       renderPlayer();
     }
 
-    function markFlashcardStatus(cardKey, known) {
-      if (known) masteredCards[cardKey] = true;
-      else delete masteredCards[cardKey];
+    function flipCurrentFlashcard() {
+      flashcardFlipped = !flashcardFlipped;
+      flashcardSolvedPulse = false;
+      renderPlayer();
+    }
+
+    function markFlashcardStatus(cardKey, known, totalCards) {
+      if (known) {
+        masteredCards[cardKey] = true;
+        flashcardSolvedPulse = true;
+      } else {
+        delete masteredCards[cardKey];
+        flashcardSolvedPulse = false;
+      }
       localStorage.setItem(MASTERED_FLASHCARDS_KEY, JSON.stringify(masteredCards));
       flashcardFlipped = false;
       renderPlayer();
+
+      if (known && totalCards > 1) {
+        setTimeout(() => {
+          flashcardSolvedPulse = false;
+          flashcardIndex = (flashcardIndex + 1) % totalCards;
+          renderPlayer();
+        }, 520);
+      } else if (known) {
+        setTimeout(() => {
+          flashcardSolvedPulse = false;
+          renderPlayer();
+        }, 550);
+      }
     }
 
     function toggleStudentQuizChoice(idx) {
@@ -1513,10 +1690,10 @@
 
       const statusBanner = document.getElementById('certificate-status-banner');
       if (allLessons.length > 0 && doneCount === allLessons.length) {
-        statusBanner.textContent = '🎉 Kurs ukończony w 100%! Certyfikat jest w pełni gotowy.';
+        statusBanner.textContent = '🎉 Kurs ukończony w 100% — certyfikat gotowy.';
         statusBanner.className = 'text-[11px] font-bold text-emerald-500';
       } else {
-        statusBanner.textContent = `Ukończono ${pct}% lekcji — możesz podejrzeć wzór certyfikatu lub ukończyć wszystkie lekcje.`;
+        statusBanner.textContent = `Postęp: ${pct}% — możesz podejrzeć certyfikat w każdej chwili.`;
         statusBanner.className = 'text-[11px] cf-muted';
       }
 
@@ -1540,6 +1717,41 @@
       `).join('');
 
       const player = document.getElementById('lesson-player');
+
+      // Blokada płatnego kursu dla ucznia, dopóki nie odblokuje kodem
+      if (!isCourseUnlocked(c)) {
+        const checkoutLink = c.checkoutUrl && /^https?:\/\//i.test(c.checkoutUrl.trim())
+          ? `<a href="${escapeAttr(c.checkoutUrl.trim())}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl cf-accent-bg text-xs sm:text-sm font-bold inline-flex items-center gap-2">💳 Przejdź do płatności (${escapeHtml(c.price || 'Kup')})</a>`
+          : `<span class="text-xs cf-muted">Cena kursu: <strong>${escapeHtml(c.price || 'Płatny')}</strong></span>`;
+
+        player.innerHTML = `
+          <div class="space-y-5 py-2">
+            <div class="cf-accent-soft border rounded-2xl p-6 space-y-3">
+              <div class="text-xs font-extrabold uppercase tracking-wider">🔒 Kurs płatny • Dostęp chroniony</div>
+              <h2 class="text-xl sm:text-2xl font-extrabold">${escapeHtml(c.title)}</h2>
+              <p class="text-sm cf-muted leading-relaxed">${escapeHtml(c.description || 'Ten kurs wymaga opłacenia lub wpisania kodu odblokowującego.')}</p>
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                ${checkoutLink}
+              </div>
+            </div>
+
+            <div class="cf-surface-2 border rounded-2xl p-5 space-y-3">
+              <label class="block text-xs font-bold uppercase tracking-wider cf-muted">Masz już kod odblokowujący?</label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="course-unlock-input" type="text" placeholder="Wpisz kod dostępu..."
+                  class="flex-1 cf-input rounded-xl px-4 py-2.5 text-sm" />
+                <button type="button" onclick="submitUnlockCode('${c.id}')"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition">
+                  🔓 Odblokuj kurs
+                </button>
+              </div>
+              ${unlockFeedbackMsg ? `<p class="text-xs font-bold ${unlockFeedbackMsg.startsWith('✅') ? 'text-emerald-500' : 'text-rose-500'}">${escapeHtml(unlockFeedbackMsg)}</p>` : ''}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
       const lesson = allLessons.find(l => l.id === activeLessonId);
       if (!lesson) {
         player.innerHTML = `<p class="cf-muted text-sm">Brak lekcji w tym kursie.</p>`;
@@ -1607,37 +1819,43 @@
         const card = validCards[flashcardIndex];
         const cardKey = `${lesson.id}-${flashcardIndex}`;
         const isMastered = Boolean(masteredCards[cardKey]);
+        const masteredCount = validCards.filter((_, i) => masteredCards[`${lesson.id}-${i}`]).length;
+        const cardAnimClass = flashcardSolvedPulse ? 'flashcard-solved-anim' : 'flashcard-side-anim';
 
         tabBody = `
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs cf-muted">
-              <span>Fiszka ${flashcardIndex + 1} / ${validCards.length}</span>
+              <span>Karta <strong>${flashcardIndex + 1} / ${validCards.length}</strong> • Opanowano: <strong class="text-emerald-500">${masteredCount}/${validCards.length}</strong></span>
               <div class="flex gap-1.5">
-                <button onclick="flashcardIndex = (flashcardIndex - 1 + ${validCards.length}) % ${validCards.length}; flashcardFlipped = false; renderPlayer()"
-                  class="px-3 py-1 rounded-lg border cf-surface-2">← Poprzednia</button>
-                <button onclick="flashcardIndex = (flashcardIndex + 1) % ${validCards.length}; flashcardFlipped = false; renderPlayer()"
-                  class="px-3 py-1 rounded-lg border cf-surface-2">Następna →</button>
+                <button type="button" onclick="flashcardIndex = (flashcardIndex - 1 + ${validCards.length}) % ${validCards.length}; flashcardFlipped = false; flashcardSolvedPulse = false; renderPlayer()"
+                  class="px-3 py-1.5 rounded-xl border cf-surface-2 font-semibold">← Poprzednia</button>
+                <button type="button" onclick="flashcardIndex = (flashcardIndex + 1) % ${validCards.length}; flashcardFlipped = false; flashcardSolvedPulse = false; renderPlayer()"
+                  class="px-3 py-1.5 rounded-xl border cf-surface-2 font-semibold">Następna →</button>
               </div>
             </div>
 
-            <button type="button" onclick="flashcardFlipped = !flashcardFlipped; renderPlayer()"
-              class="w-full min-h-[180px] cf-surface-2 border-2 rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-2 transition">
+            <div class="${cardAnimClass} w-full min-h-[195px] cf-surface-2 border-2 rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-3 transition">
               <span class="text-[11px] font-bold uppercase tracking-wider cf-muted">
-                ${flashcardFlipped ? '🔄 Tył fiszki (kliknij, aby odwrócić)' : '🔄 Przód fiszki (kliknij, aby zobaczyć odpowiedź)'}
+                ${flashcardFlipped ? '💡 Tył fiszki (odpowiedź)' : '🧩 Przód fiszki (pytanie / hasło)'}
               </span>
-              <div class="text-lg sm:text-xl font-extrabold">
-                ${escapeHtml(flashcardFlipped ? card.back : card.front)}
+              <div class="text-lg sm:text-2xl font-extrabold max-w-xl">
+                ${escapeHtml(flashcardFlipped ? (card.back || 'Brak odpowiedzi') : (card.front || 'Brak pytania'))}
               </div>
-              ${isMastered ? `<span class="text-xs font-bold text-emerald-500">✅ Oznaczona: Umiem</span>` : ''}
-            </button>
+              ${flashcardSolvedPulse ? `<div class="text-xs font-extrabold text-emerald-500">✨ Świetnie! Fiszka zaliczona!</div>` : ''}
+              ${isMastered && !flashcardSolvedPulse ? `<span class="text-xs font-bold text-emerald-500">✅ Opanowana</span>` : ''}
+            </div>
 
-            <div class="flex gap-2">
-              <button type="button" onclick="markFlashcardStatus('${cardKey}', true)"
-                class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="flipCurrentFlashcard()"
+                class="cf-accent-soft border text-xs font-bold py-2.5 px-4 rounded-xl transition">
+                🔄 ${flashcardFlipped ? 'Pokaż przód' : 'Odwróć kartę'}
+              </button>
+              <button type="button" onclick="markFlashcardStatus('${cardKey}', true, ${validCards.length})"
+                class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition">
                 ✅ Umiem
               </button>
-              <button type="button" onclick="markFlashcardStatus('${cardKey}', false)"
-                class="flex-1 cf-surface-2 border text-xs font-bold py-2.5 rounded-xl">
+              <button type="button" onclick="markFlashcardStatus('${cardKey}', false, ${validCards.length})"
+                class="cf-surface-2 border text-xs font-bold py-2.5 px-4 rounded-xl transition">
                 🔁 Powtórz później
               </button>
             </div>
@@ -1755,7 +1973,7 @@
         statusEl.textContent = '✅ Kurs ukończony w 100% — certyfikat pełny';
         statusEl.className = 'text-xs font-bold text-emerald-500';
       } else {
-        statusEl.textContent = `Podgląd certyfikatu (aktualny postęp kursu: ${pct}%)`;
+        statusEl.textContent = `Podgląd certyfikatu (aktualny postęp: ${pct}%)`;
         statusEl.className = 'text-xs font-semibold cf-muted';
       }
 
@@ -1770,14 +1988,15 @@
 
     function exportStandaloneHTML() {
       const c = getActiveCourse();
-      const payload = JSON.stringify(c).replace(/<\/script>/gi, '<\\/script>');
+      const payload = JSON.stringify(c).replace(/<\//g, '<\\/');
+      const closeScript = '</' + 'script>';
       const html = `<!DOCTYPE html>
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(c.title || 'Kurs Online')}</title>
-  <script src="https://cdn.tailwindcss.com"><\/script>
+  <script src="https://cdn.tailwindcss.com">${closeScript}
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
   <div class="max-w-6xl mx-auto px-4 py-8 grid lg:grid-cols-12 gap-6">
@@ -1841,7 +2060,7 @@
       \`;
     }
     render();
-  <\/script>
+  ${closeScript}
 </body>
 </html>`;
       const blob = new Blob([html], { type: 'text/html' });
