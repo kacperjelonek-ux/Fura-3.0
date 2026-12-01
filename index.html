@@ -3,63 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CourseFlow 3.5 — Platforma i Kreator Kursów Online</title>
+  <title>CourseFlow 5.0 — Platforma Kursów, Role Uczeń/Twórca, Schematy & AI</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --bg-page: #060913;
       --bg-surface: #0d1324;
       --bg-surface-2: #131b31;
-      --border-color: rgba(148, 163, 184, 0.16);
+      --border-color: rgba(148, 163, 184, 0.18);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #6366f1;
       --accent-hover: #4f46e5;
-      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-soft: rgba(99, 102, 241, 0.16);
       --accent-text: #a5b4fc;
-      --hero-grad: linear-gradient(135deg, rgba(49,46,129,0.65) 0%, rgba(13,19,36,0.95) 60%, rgba(88,28,135,0.45) 100%);
+      --hero-grad: linear-gradient(135deg, rgba(49,46,129,0.7) 0%, rgba(13,19,36,0.96) 60%, rgba(88,28,135,0.45) 100%);
+      --cert-border: #6366f1;
     }
 
     [data-theme="glamour"] {
       --bg-page: #090807;
-      --bg-surface: #14110e;
-      --bg-surface-2: #1e1914;
-      --border-color: rgba(212, 175, 55, 0.24);
+      --bg-surface: #15110e;
+      --bg-surface-2: #211b15;
+      --border-color: rgba(212, 175, 55, 0.32);
       --text-main: #faf6ee;
-      --text-muted: #c2b59b;
-      --accent: #d4af37;
-      --accent-hover: #b89428;
-      --accent-soft: rgba(212, 175, 55, 0.14);
-      --accent-text: #f3d98b;
-      --hero-grad: linear-gradient(135deg, rgba(120,86,20,0.45) 0%, rgba(20,17,14,0.98) 60%, rgba(161,98,7,0.3) 100%);
+      --text-muted: #c8b99d;
+      --accent: #eab308;
+      --accent-hover: #ca8a04;
+      --accent-soft: rgba(234, 179, 8, 0.16);
+      --accent-text: #fde047;
+      --hero-grad: linear-gradient(135deg, rgba(133,77,14,0.5) 0%, rgba(21,17,14,0.98) 60%, rgba(161,98,7,0.32) 100%);
+      --cert-border: #eab308;
     }
 
     [data-theme="light"] {
-      --bg-page: #f4f6fb;
+      --bg-page: #f1f5f9;
       --bg-surface: #ffffff;
       --bg-surface-2: #f8fafc;
-      --border-color: rgba(15, 23, 42, 0.1);
+      --border-color: rgba(15, 23, 42, 0.12);
       --text-main: #0f172a;
       --text-muted: #475569;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-soft: rgba(79, 70, 229, 0.1);
-      --accent-text: #4338ca;
-      --hero-grad: linear-gradient(135deg, #eef2ff 0%, #ffffff 55%, #f5f3ff 100%);
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --accent-text: #1d4ed8;
+      --hero-grad: linear-gradient(135deg, #dbeafe 0%, #ffffff 55%, #e0e7ff 100%);
+      --cert-border: #2563eb;
     }
 
     [data-theme="cream"] {
-      --bg-page: #f6f1e9;
-      --bg-surface: #fffdf9;
-      --bg-surface-2: #f3ece0;
-      --border-color: rgba(120, 83, 47, 0.16);
-      --text-main: #292018;
-      --text-muted: #6e5d4f;
-      --accent: #9a5b25;
-      --accent-hover: #7c471b;
-      --accent-soft: rgba(154, 91, 37, 0.12);
-      --accent-text: #854d1e;
-      --hero-grad: linear-gradient(135deg, #efe4d2 0%, #fffdf9 60%, #e9dac3 100%);
+      --bg-page: #f6f0e4;
+      --bg-surface: #fffdf8;
+      --bg-surface-2: #f2e9d8;
+      --border-color: rgba(120, 83, 47, 0.2);
+      --text-main: #291f16;
+      --text-muted: #6b5848;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: rgba(180, 83, 9, 0.13);
+      --accent-text: #92400e;
+      --hero-grad: linear-gradient(135deg, #fde68a44 0%, #fffdf8 55%, #f5deb366 100%);
+      --cert-border: #b45309;
     }
 
     body {
@@ -74,7 +78,7 @@
     .cf-muted { color: var(--text-muted); }
 
     .cf-accent-bg { background-color: var(--accent); color: #ffffff; }
-    [data-theme="glamour"] .cf-accent-bg { color: #120e07; }
+    [data-theme="glamour"] .cf-accent-bg { color: #141007; }
     .cf-accent-bg:hover { background-color: var(--accent-hover); }
 
     .cf-accent-soft { background-color: var(--accent-soft); color: var(--accent-text); border-color: var(--border-color); }
@@ -87,179 +91,203 @@
     }
     .cf-input:focus { outline: none; border-color: var(--accent); }
 
-    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
-    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.3); border-radius: 9999px; }
+    .cert-frame {
+      border: 3px double var(--cert-border);
+      background-color: var(--bg-surface-2);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #cert-modal, #cert-modal * { visibility: visible; }
+      #cert-modal { position: static; background: white; padding: 0; }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- GÓRNY PASEK NAWIGACJI -->
+  <!-- GÓRNY PASEK NAWIGACJI + LOGOWANIE ROLI -->
   <header class="cf-surface border-b backdrop-blur sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <button onclick="setView('dashboard')" class="flex items-center gap-3 text-left group">
-        <div class="w-9 h-9 rounded-xl cf-accent-bg flex items-center justify-center font-extrabold shadow-md group-hover:scale-105 transition">
-          CF
+        <div id="brand-badge" class="w-10 h-10 rounded-xl cf-accent-bg flex items-center justify-center text-lg font-extrabold shadow-md group-hover:scale-105 transition">
+          🌌
         </div>
         <div>
-          <div class="font-bold text-base leading-tight tracking-tight">CourseFlow <span class="text-xs font-semibold opacity-75">3.5</span></div>
-          <div class="text-[11px] cf-muted">Studio Kursów Online • Szablony & Fiszki</div>
+          <div class="font-bold text-base leading-tight tracking-tight flex items-center gap-1.5">
+            <span>CourseFlow <span class="text-xs font-semibold opacity-75">5.0</span></span>
+            <span id="theme-emoji-tag" class="text-sm">⚡</span>
+          </div>
+          <div id="session-status-line" class="text-[11px] cf-muted">Zalogowano jako: Uczeń</div>
         </div>
       </button>
 
+      <!-- Nawigacja główna -->
       <nav class="flex items-center gap-1.5 cf-surface-2 p-1 rounded-xl border">
-        <button id="nav-dashboard" onclick="setView('dashboard')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cf-accent-bg transition">
-          Strona Główna
+        <button id="nav-dashboard" onclick="setView('dashboard')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cf-accent-bg transition">
+          🏠 Główna
         </button>
-        <button id="nav-editor" onclick="setView('editor')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium cf-muted transition">
-          Edytor Kursu
+        <button id="nav-editor" onclick="setView('editor')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium cf-muted transition">
+          🛠️ Edytor
         </button>
-        <button id="nav-player" onclick="setView('player')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium cf-muted transition">
-          Widok Kursanta
+        <button id="nav-player" onclick="setView('player')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium cf-muted transition">
+          🎓 Kursant
         </button>
       </nav>
 
+      <!-- Styl, Konto (Uczeń/Twórca), Eksport -->
       <div class="flex flex-wrap items-center gap-2">
         <select id="theme-selector" onchange="applyTheme(this.value)" title="Styl wizualny strony"
           class="cf-input rounded-xl px-2.5 py-1.5 text-xs font-semibold cursor-pointer">
-          <option value="dark">Styl: Dark Aesthetic</option>
-          <option value="glamour">Styl: Glamour Gold</option>
-          <option value="light">Styl: Clean Light</option>
-          <option value="cream">Styl: Editorial Cream</option>
+          <option value="dark">🌌 Dark Aesthetic</option>
+          <option value="glamour">✨ Glamour Gold</option>
+          <option value="light">☀️ Clean Light</option>
+          <option value="cream">☕ Editorial Cream</option>
         </select>
 
-        <button onclick="exportStandaloneHTML()" class="px-3 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition shadow-sm">
-          Eksportuj (.html)
+        <button onclick="openLoginModal()" class="px-3 py-1.5 rounded-xl cf-accent-soft border text-xs font-bold transition">
+          🔐 Konto: <span id="header-role-name">Uczeń</span>
         </button>
-        <button onclick="exportActiveCourseJSON()" class="px-3 py-1.5 text-xs font-medium cf-surface-2 border rounded-xl transition">
-          Zapisz (.json)
+
+        <button onclick="exportStandaloneHTML()" class="px-3 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition">
+          📦 Eksport (.html)
         </button>
-        <label class="px-3 py-1.5 text-xs font-medium cf-surface-2 border rounded-xl cursor-pointer transition">
-          Wczytaj
-          <input type="file" accept=".json" onchange="importCourseJSON(event)" class="hidden" />
-        </label>
       </div>
     </div>
   </header>
 
-  <!-- WIDOK 1: STRONA GŁÓWNA / KATALOG KURSÓW -->
-  <main id="view-dashboard" class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
+  <!-- WIDOCZNY PANEL: AI PORADNIK NA KAŻDYM ETAPIE -->
+  <section class="max-w-7xl w-full mx-auto px-4 pt-4">
+    <div class="cf-surface border rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+      <div class="space-y-1 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider cf-accent-soft border px-2.5 py-0.5 rounded-full">
+            🤖 AI Poradnik • <span id="advisor-stage-label">Strona główna</span>
+          </span>
+          <span id="advisor-audience-badge" class="text-[11px] font-semibold cf-muted"></span>
+          <span id="advisor-style-note" class="text-[11px] font-medium" style="color: var(--accent-text)"></span>
+        </div>
+        <p id="advisor-tip-text" class="text-xs sm:text-sm leading-relaxed font-medium"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <select id="advisor-audience-select" onchange="changeAdvisorAudience(this.value)"
+          class="cf-input rounded-xl px-3 py-2 text-xs font-semibold cursor-pointer">
+          <option value="kids">🧸 Dla dzieci</option>
+          <option value="teens">🎧 Dla młodzieży / nastolatków</option>
+          <option value="adults">💼 Dla dorosłych / pro</option>
+        </select>
+        <button type="button" onclick="nextAdvisorTip()"
+          class="px-3.5 py-2 rounded-xl cf-accent-soft border text-xs font-bold transition">
+          🎲 Nowa porada
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIDOK 1: STRONA GŁÓWNA -->
+  <main id="view-dashboard" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
     <section class="cf-hero border rounded-3xl p-6 sm:p-10 space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-3 max-w-2xl">
-          <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider cf-accent-soft border px-3 py-1 rounded-full">
-            Start w 30 sekund • Gotowe szablony • Fiszki & Testy
+          <span id="hero-pill" class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider cf-accent-soft border px-3 py-1 rounded-full">
+            🌌 Styl Dark Aesthetic • 6 Schematów • Logowanie Uczeń / Twórca
           </span>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Platforma do tworzenia i nauki kursów, którą chce się otwierać każdego dnia
+            Twój świat kursów, fiszek, testów i certyfikatów w jednym miejscu 🚀
           </h1>
           <p class="text-sm sm:text-base cf-muted leading-relaxed">
-            Wybierz styl strony, wystartuj z gotowego szablonu albo zbuduj własny program z wideo, eBookami, prezentacjami, fiszkami, ściągawką i testem wielokrotnego wyboru.
+            Zaloguj się jako <strong>Uczeń</strong> lub <strong>Twórca</strong>, wybierz klimat strony i wystartuj z jednego z 6 gotowych schematów albo stwórz własny program.
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
             <button onclick="openTemplatePicker()" class="px-5 py-3 rounded-2xl cf-accent-bg font-bold text-sm transition shadow-lg">
-              + Nowy kurs z szablonu
+              📐 Wybierz schemat kursu (6 wzorów)
             </button>
-            <button onclick="createNewCourse('blank')" class="px-5 py-3 rounded-2xl cf-surface border font-semibold text-sm transition">
-              Pusty kurs od zera
+            <button onclick="openLoginModal('creator')" class="px-4 py-3 rounded-2xl cf-surface border font-semibold text-sm transition">
+              🛠️ Zaloguj jako Twórca
             </button>
-            <button onclick="setView('editor')" class="px-4 py-3 rounded-2xl cf-accent-soft border font-semibold text-sm transition">
-              Edytor aktywnego kursu
+            <button onclick="openLoginModal('student')" class="px-4 py-3 rounded-2xl cf-accent-soft border font-semibold text-sm transition">
+              🎓 Zaloguj jako Uczeń
             </button>
           </div>
         </div>
 
-        <!-- Karta wyboru estetyki -->
+        <!-- Wybór estetyki z emotkami charakterystycznymi -->
         <div class="cf-surface border rounded-2xl p-4 sm:p-5 w-full lg:w-80 space-y-3 shrink-0">
-          <div class="text-xs font-bold uppercase tracking-wider cf-muted">Wybierz estetykę strony</div>
+          <div class="text-xs font-bold uppercase tracking-wider cf-muted">🎨 Styl i klimat strony</div>
           <div class="grid grid-cols-2 gap-2">
             <button onclick="applyTheme('dark')" class="theme-card-btn p-2.5 rounded-xl border text-left transition cf-surface-2" data-t="dark">
-              <div class="flex items-center gap-1.5 mb-1">
-                <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
-                <span class="text-xs font-bold">Dark</span>
-              </div>
-              <div class="text-[10px] cf-muted">Głęboki granat i indygo</div>
+              <div class="text-xs font-bold">🌌 Dark</div>
+              <div class="text-[10px] cf-muted">⚡ Nocny neon i kosmos</div>
             </button>
             <button onclick="applyTheme('glamour')" class="theme-card-btn p-2.5 rounded-xl border text-left transition cf-surface-2" data-t="glamour">
-              <div class="flex items-center gap-1.5 mb-1">
-                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                <span class="text-xs font-bold">Glamour</span>
-              </div>
-              <div class="text-[10px] cf-muted">Czerń i szlachetne złoto</div>
+              <div class="text-xs font-bold">✨ Glamour</div>
+              <div class="text-[10px] cf-muted">👑 Złoto i wieczorowy szyk</div>
             </button>
             <button onclick="applyTheme('light')" class="theme-card-btn p-2.5 rounded-xl border text-left transition cf-surface-2" data-t="light">
-              <div class="flex items-center gap-1.5 mb-1">
-                <span class="w-3 h-3 rounded-full bg-slate-200 border border-slate-400"></span>
-                <span class="text-xs font-bold">Light</span>
-              </div>
-              <div class="text-[10px] cf-muted">Jasny, czysty minimalizm</div>
+              <div class="text-xs font-bold">☀️ Light</div>
+              <div class="text-[10px] cf-muted">📘 Czysty dzień i klarowność</div>
             </button>
             <button onclick="applyTheme('cream')" class="theme-card-btn p-2.5 rounded-xl border text-left transition cf-surface-2" data-t="cream">
-              <div class="flex items-center gap-1.5 mb-1">
-                <span class="w-3 h-3 rounded-full bg-amber-700"></span>
-                <span class="text-xs font-bold">Cream</span>
-              </div>
-              <div class="text-[10px] cf-muted">Ciepły styl editorial</div>
+              <div class="text-xs font-bold">☕ Cream</div>
+              <div class="text-[10px] cf-muted">🖋️ Ciepły papier i notatnik</div>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Panel wyboru szablonu (ukryty dopóki nie kliknie się "+ Nowy kurs z szablonu") -->
-      <div id="template-picker-panel" class="hidden cf-surface border rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2">
+      <!-- 6 Schematów / Wzorów kursów -->
+      <div id="template-picker-panel" class="cf-surface border rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm font-extrabold">Wybierz gotowy szablon startowy</h3>
-            <p class="text-xs cf-muted">Od razu dostaniesz ułożone lekcje, fiszki, ściągawkę i test — wszystko możesz dowolnie zmienić.</p>
+            <h3 class="text-sm font-extrabold">📐 Schematy i wzory kursów do wyboru (kliknij, aby utworzyć)</h3>
+            <p class="text-xs cf-muted">Każdy schemat ma już dopasowaną strukturę, fiszki, ściągawkę i pytania testowe.</p>
           </div>
-          <button onclick="document.getElementById('template-picker-panel').classList.add('hidden')" class="text-xs cf-muted px-2.5 py-1 rounded-lg border cf-surface-2">
-            Zamknij
+          <button onclick="createNewCourse('blank')" class="text-xs font-semibold px-3 py-1.5 rounded-xl border cf-surface-2">
+            ➕ Pusty schemat
           </button>
         </div>
-        <div class="grid sm:grid-cols-3 gap-3">
-          <button onclick="createNewCourse('language')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1.5 hover:border-indigo-400 transition">
-            <div class="text-xs font-extrabold" style="color: var(--accent-text)">Szablon 1 • Języki & Słownictwo</div>
-            <div class="text-sm font-bold">Kurs językowy z fiszkami</div>
-            <p class="text-xs cf-muted">Gotowe zwroty, fiszki przód/tył, ściągawka gramatyczna i quiz wielokrotnego wyboru.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <button onclick="createNewCourse('language')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">🗣️ Schemat 1 • Językowy</div>
+            <div class="text-sm font-bold">Słownictwo, zwroty i fiszki</div>
+            <p class="text-xs cf-muted">Fiszki przód/tył, ściągawka i quiz wielokrotnego wyboru.</p>
           </button>
-          <button onclick="createNewCourse('exam')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1.5 hover:border-indigo-400 transition">
-            <div class="text-xs font-extrabold" style="color: var(--accent-text)">Szablon 2 • Powtórka do egzaminu</div>
-            <div class="text-sm font-bold">Szybka powtórka z esencją</div>
-            <p class="text-xs cf-muted">Krótkie notatki, ściągawka w 60 sekund, fiszki pojęć i test sprawdzający.</p>
+          <button onclick="createNewCourse('exam')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">📝 Schemat 2 • Egzaminacyjny</div>
+            <div class="text-sm font-bold">Powtórka i pewniaki do testu</div>
+            <p class="text-xs cf-muted">Ściągawka 60s, definicje na fiszkach i trudniejsze pytania.</p>
           </button>
-          <button onclick="createNewCourse('workshop')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1.5 hover:border-indigo-400 transition">
-            <div class="text-xs font-extrabold" style="color: var(--accent-text)">Szablon 3 • Warsztat / Projekt</div>
-            <div class="text-sm font-bold">Program praktyczny krok po kroku</div>
-            <p class="text-xs cf-muted">Moduły z wideo, eBookiem, prezentacją, dodatkami i własną zakładką twórcy.</p>
+          <button onclick="createNewCourse('workshop')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">🛠️ Schemat 3 • Warsztatowy</div>
+            <div class="text-sm font-bold">Praktyka od zera do efektu</div>
+            <p class="text-xs cf-muted">Wideo, eBook, prezentacja, dodatki i własna zakładka.</p>
           </button>
-        </div>
-      </div>
-
-      <!-- Kafelki przewag -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-        <div class="cf-surface border rounded-2xl p-3.5">
-          <div class="text-xs font-bold">Fiszki & Ściągawka 60s</div>
-          <div class="text-[11px] cf-muted mt-0.5">Aktywne powtórki „Umiem / Powtórz” i esencja lekcji</div>
-        </div>
-        <div class="cf-surface border rounded-2xl p-3.5">
-          <div class="text-xs font-bold">Quiz wielokrotnego wyboru</div>
-          <div class="text-[11px] cf-muted mt-0.5">Jedna lub wiele poprawnych odpowiedzi z weryfikacją</div>
-        </div>
-        <div class="cf-surface border rounded-2xl p-3.5">
-          <div class="text-xs font-bold">Własne zakładki twórcy</div>
-          <div class="text-[11px] cf-muted mt-0.5">Dodaj własną zakładkę i ukryj puste u kursanta</div>
-        </div>
-        <div class="cf-surface border rounded-2xl p-3.5">
-          <div class="text-xs font-bold">4 motywy + Eksport HTML</div>
-          <div class="text-[11px] cf-muted mt-0.5">Dark, Glamour, Light, Cream i eksport jednym kliknięciem</div>
+          <button onclick="createNewCourse('onboarding')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">🤝 Schemat 4 • Wdrożenie / Start</div>
+            <div class="text-sm font-bold">Onboarding nowego członka / klienta</div>
+            <p class="text-xs cf-muted">Zasady, szybki start w 3 krokach, checklisty i FAQ.</p>
+          </button>
+          <button onclick="createNewCourse('sprint3d')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">🔥 Schemat 5 • Wyzwanie 3 dni</div>
+            <div class="text-sm font-bold">Krótki sprint z codziennym zadaniem</div>
+            <p class="text-xs cf-muted">Dzień 1, Dzień 2, Dzień 3 — szybkie tempo i zero przeciągania.</p>
+          </button>
+          <button onclick="createNewCourse('creative')" class="p-4 rounded-xl border cf-surface-2 text-left space-y-1 transition hover:scale-[1.01]">
+            <div class="text-xs font-extrabold" style="color: var(--accent-text)">✨ Schemat 6 • Kreatywny / Styl</div>
+            <div class="text-sm font-bold">Estetyka, pomysł i własny projekt</div>
+            <p class="text-xs cf-muted">Inspiracje, szkice, prezentacja i certyfikat na koniec.</p>
+          </button>
         </div>
       </div>
     </section>
 
+    <!-- Katalog kursów -->
     <section class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-extrabold">Katalog Twoich Kursów (<span id="courses-count">0</span>)</h2>
-          <p class="text-xs cf-muted">Wybierz kurs, aby wejść w tryb nauki lub rozbudować jego materiały.</p>
+          <h2 class="text-xl font-extrabold">📚 Katalog kursów (<span id="courses-count">0</span>)</h2>
+          <p class="text-xs cf-muted">Kliknij „Otwórz kurs”, aby wejść w tryb nauki i certyfikatu.</p>
         </div>
         <div id="category-filters" class="flex flex-wrap gap-1.5"></div>
       </div>
@@ -267,18 +295,18 @@
     </section>
   </main>
 
-  <!-- WIDOK 2: EDYTOR KURSU -->
-  <main id="view-editor" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-7 space-y-6">
+  <!-- WIDOK 2: EDYTOR KURSU (DOSTĘPNY DLA TWÓRCY) -->
+  <main id="view-editor" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
     <section class="cf-surface border rounded-2xl p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-4" style="border-color: var(--border-color)">
         <div>
-          <h2 class="text-lg font-bold">Ustawienia kursu</h2>
-          <p class="text-xs cf-muted">Dane wyświetlane na stronie głównej i w widoku kursanta.</p>
+          <h2 class="text-lg font-bold">🛠️ Edytor kursu (Panel Twórcy)</h2>
+          <p class="text-xs cf-muted">Wszystkie zmiany zapisują się automatycznie.</p>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5">
           <span id="save-status" class="text-xs text-emerald-500 font-medium">Zapisano automatycznie</span>
           <button onclick="setView('player')" class="px-3.5 py-1.5 rounded-xl cf-accent-soft border text-xs font-semibold transition">
-            Podgląd kursanta →
+            🎓 Widok kursanta →
           </button>
         </div>
       </div>
@@ -289,15 +317,23 @@
           <input id="course-title" type="text" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-medium cf-muted mb-1.5">Autor / Marka</label>
+          <label class="block text-xs font-medium cf-muted mb-1.5">Autor / Prowadzący</label>
           <input id="course-author" type="text" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
         </div>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-4">
+      <div class="grid md:grid-cols-4 gap-4">
         <div>
           <label class="block text-xs font-medium cf-muted mb-1.5">Kategoria</label>
           <input id="course-category" type="text" oninput="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium cf-muted mb-1.5">Grupa odbiorców (AI Poradnik)</label>
+          <select id="course-audience" onchange="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm">
+            <option value="kids">🧸 Dla dzieci</option>
+            <option value="teens">🎧 Dla młodzieży / nastolatków</option>
+            <option value="adults">💼 Dla dorosłych / pro</option>
+          </select>
         </div>
         <div>
           <label class="block text-xs font-medium cf-muted mb-1.5">Poziom</label>
@@ -308,13 +344,13 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-medium cf-muted mb-1.5">Baner okładki kursu</label>
+          <label class="block text-xs font-medium cf-muted mb-1.5">Baner kursu</label>
           <select id="course-theme" onchange="updateCourseMeta()" class="w-full cf-input rounded-xl px-4 py-2.5 text-sm">
-            <option value="from-indigo-600 to-violet-700">Indygo / Fiolet</option>
-            <option value="from-amber-500 via-yellow-600 to-amber-800">Glamour Gold</option>
-            <option value="from-emerald-600 to-teal-700">Szmaragd / Morski</option>
-            <option value="from-rose-600 to-pink-700">Malinowy / Róż</option>
-            <option value="from-slate-700 to-slate-900">Grafitowy Noir</option>
+            <option value="from-indigo-600 to-violet-700">🌌 Indygo / Fiolet</option>
+            <option value="from-amber-500 via-yellow-600 to-amber-800">✨ Glamour Gold</option>
+            <option value="from-emerald-600 to-teal-700">🌿 Szmaragd / Morski</option>
+            <option value="from-rose-600 to-pink-700">🌸 Malinowy / Róż</option>
+            <option value="from-slate-700 to-slate-900">🖤 Grafitowy Noir</option>
           </select>
         </div>
       </div>
@@ -328,20 +364,19 @@
     <section class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold">Moduły i lekcje z zakładkami</h2>
-          <p class="text-xs cf-muted">Każda lekcja może mieć: Lekcję, Ściągawkę 60s, Fiszki, eBooki, Prezentacje, Test, Dodatki oraz Własną zakładkę.</p>
+          <h2 class="text-lg font-bold">📂 Moduły i lekcje</h2>
+          <p class="text-xs cf-muted">Każda lekcja ma: Lekcję, Ściągawkę 60s, Fiszki, eBooki, Prezentacje, Test wielokrotnego wyboru, Dodatki i Własną zakładkę.</p>
         </div>
         <button onclick="addModule()" class="cf-accent-bg font-semibold px-4 py-2.5 rounded-xl text-sm transition shadow-md">
           + Dodaj moduł
         </button>
       </div>
-
       <div id="modules-container" class="space-y-5"></div>
     </section>
   </main>
 
   <!-- WIDOK 3: WIDOK KURSANTA -->
-  <main id="view-player" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-7">
+  <main id="view-player" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6">
     <div class="grid lg:grid-cols-12 gap-6 items-start">
       <aside class="lg:col-span-4 space-y-4">
         <div class="cf-surface border rounded-2xl overflow-hidden">
@@ -364,13 +399,14 @@
               </div>
             </div>
 
-            <div id="certificate-box" class="hidden pt-3 border-t" style="border-color: var(--border-color)">
-              <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3.5 space-y-2">
-                <div class="text-xs font-bold text-emerald-500">Ukończono 100% materiału!</div>
-                <button onclick="openCertificateModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold py-2 rounded-lg transition">
-                  Odbierz certyfikat ukończenia
-                </button>
+            <!-- Certyfikat dostępny od razu do podglądu oraz w pełni odblokowany po 100% -->
+            <div class="pt-3 border-t space-y-2" style="border-color: var(--border-color)">
+              <div id="certificate-status-banner" class="text-[11px] cf-muted">
+                Podgląd certyfikatu dostępny od razu; pełne ukończenie pojawia się po 100% lekcji.
               </div>
+              <button onclick="openCertificateModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                🏆 Otwórz Certyfikat Ukończenia
+              </button>
             </div>
           </div>
         </div>
@@ -384,25 +420,75 @@
     </div>
   </main>
 
+  <!-- MODAL LOGOWANIA: UCZEŃ / TWÓRCA -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cf-surface border rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">🔐 Logowanie i wybór roli</h3>
+        <button onclick="closeLoginModal()" class="text-xs cf-muted px-2.5 py-1 rounded-lg border cf-surface-2">✕</button>
+      </div>
+      <p class="text-xs cf-muted">Wybierz, czy wchodzisz jako <strong>Uczeń</strong> (nauka, fiszki, notatki, certyfikat) czy <strong>Twórca</strong> (edycja kursów, modułów, pytań i zakładek).</p>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="role-choice-student" onclick="selectLoginRole('student')" class="p-3 rounded-xl border text-left transition cf-accent-bg">
+          <div class="text-sm font-bold">🎓 Uczeń</div>
+          <div class="text-[11px] opacity-85">Nauka i postępy</div>
+        </button>
+        <button type="button" id="role-choice-creator" onclick="selectLoginRole('creator')" class="p-3 rounded-xl border text-left transition cf-surface-2">
+          <div class="text-sm font-bold">🛠️ Twórca</div>
+          <div class="text-[11px] cf-muted">Edytor kursu</div>
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium cf-muted mb-1">Twoje imię / nazwa użytkownika</label>
+        <input id="login-username-input" type="text" placeholder="Np. Kuba / Twórca" class="w-full cf-input rounded-xl px-3.5 py-2 text-sm" />
+      </div>
+
+      <div id="creator-pin-box" class="hidden space-y-1.5">
+        <label class="block text-xs font-medium cf-muted">Kod twórcy (opcjonalnie, domyślnie 1234 — zostaw puste, jeśli bez hasła)</label>
+        <input id="creator-pin-input" type="password" placeholder="np. 1234" class="w-full cf-input rounded-xl px-3.5 py-2 text-sm" />
+      </div>
+
+      <div id="login-error-msg" class="text-xs font-bold text-rose-500 hidden"></div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl border cf-surface-2 text-xs font-semibold">Anuluj</button>
+        <button type="button" onclick="confirmLoginRole()" class="px-5 py-2 rounded-xl cf-accent-bg text-xs font-bold">Zaloguj się</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL CERTYFIKATU -->
   <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="cf-surface border rounded-2xl max-w-lg w-full p-6 space-y-4 text-center">
-      <div class="text-xs uppercase tracking-widest text-amber-500 font-bold">Certyfikat Ukończenia</div>
-      <h3 class="text-2xl font-extrabold">Potwierdzenie Ukończenia Kursu</h3>
-      <p id="cert-course-name" class="text-lg font-semibold" style="color: var(--accent-text)"></p>
-      <div class="py-3 border-y space-y-1" style="border-color: var(--border-color)">
-        <div class="text-xs cf-muted">Imię i nazwisko kursanta:</div>
-        <input id="student-name-input" type="text" placeholder="Wpisz swoje imię i nazwisko"
-          oninput="document.getElementById('cert-student-display').textContent = this.value || 'Kursant'"
-          class="w-full cf-input rounded-xl px-3 py-2 text-center text-sm mt-1" />
-        <div id="cert-student-display" class="text-xl font-bold pt-2">Kursant</div>
+    <div class="cf-surface border rounded-2xl max-w-xl w-full p-6 space-y-5 text-center">
+      <div class="cert-frame rounded-2xl p-6 space-y-3">
+        <div class="text-2xl">🏆✨🎓</div>
+        <div class="text-[11px] uppercase tracking-widest font-extrabold" style="color: var(--accent-text)">Certyfikat Ukończenia Kursu</div>
+        <h3 class="text-2xl font-extrabold">Potwierdzenie Ukończenia</h3>
+        <p id="cert-course-name" class="text-base font-bold"></p>
+
+        <div class="py-2 space-y-1">
+          <div class="text-xs cf-muted">Wystawiono dla:</div>
+          <div id="cert-student-display" class="text-xl font-extrabold" style="color: var(--accent-text)">Uczeń</div>
+        </div>
+
+        <p id="cert-status-note" class="text-xs font-semibold text-emerald-500"></p>
+        <p id="cert-meta" class="text-xs cf-muted"></p>
       </div>
-      <p id="cert-meta" class="text-xs cf-muted"></p>
-      <div class="flex justify-center gap-3 pt-2">
-        <button onclick="window.print()" class="px-4 py-2 rounded-xl cf-accent-bg text-sm font-semibold">
-          Drukuj / Zapisz PDF
+
+      <div class="no-print text-left space-y-1">
+        <label class="block text-xs cf-muted">Imię i nazwisko na certyfikacie:</label>
+        <input id="student-name-input" type="text" placeholder="Wpisz imię i nazwisko"
+          oninput="document.getElementById('cert-student-display').textContent = this.value || currentUser.name || 'Uczeń'"
+          class="w-full cf-input rounded-xl px-3 py-2 text-sm" />
+      </div>
+
+      <div class="no-print flex flex-wrap justify-center gap-3 pt-1">
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl cf-accent-bg text-sm font-bold">
+          🖨️ Drukuj / Zapisz PDF
         </button>
-        <button onclick="closeCertificateModal()" class="px-4 py-2 rounded-xl cf-surface-2 border text-sm font-medium">
+        <button onclick="closeCertificateModal()" class="px-4 py-2.5 rounded-xl cf-surface-2 border text-sm font-medium">
           Zamknij
         </button>
       </div>
@@ -410,12 +496,69 @@
   </div>
 
   <script>
-    const COURSES_KEY = 'courseflow_v35_courses';
-    const ACTIVE_COURSE_KEY = 'courseflow_v35_active_id';
-    const PROGRESS_KEY = 'courseflow_v35_progress';
-    const NOTES_KEY = 'courseflow_v35_notes';
-    const MASTERED_FLASHCARDS_KEY = 'courseflow_v35_mastered_cards';
-    const THEME_KEY = 'courseflow_v35_theme';
+    const COURSES_KEY = 'courseflow_v50_courses';
+    const ACTIVE_COURSE_KEY = 'courseflow_v50_active_id';
+    const PROGRESS_KEY = 'courseflow_v50_progress';
+    const NOTES_KEY = 'courseflow_v50_notes';
+    const MASTERED_FLASHCARDS_KEY = 'courseflow_v50_mastered_cards';
+    const THEME_KEY = 'courseflow_v50_theme';
+    const AUDIENCE_KEY = 'courseflow_v50_audience';
+    const USER_KEY = 'courseflow_v50_user';
+
+    const themeMeta = {
+      dark: { emoji: '🌌', accentEmoji: '⚡', label: 'Dark Aesthetic', note: 'Tryb nocny • pełen kontrast i neony' },
+      glamour: { emoji: '✨', accentEmoji: '👑', label: 'Glamour Gold', note: 'Styl wieczorowy • złoto i elegancja' },
+      light: { emoji: '☀️', accentEmoji: '📘', label: 'Clean Light', note: 'Styl dzienny • lekkość i przejrzystość' },
+      cream: { emoji: '☕', accentEmoji: '🖋️', label: 'Editorial Cream', note: 'Styl notatnika • ciepły kremowy ton' }
+    };
+
+    const advisorTips = {
+      kids: {
+        label: 'Dla dzieci',
+        dashboard: [
+          '🧸 Zrób tytuł prosty i zachęcający jak przygoda — dzieci od razu chcą wiedzieć, co fajnego będą mogły zrobić albo odkryć!',
+          '🎨 Wybierz jasny lub kremowy motyw (☀️ Light albo ☕ Cream), żeby tekst był super czytelny i przyjazny na co dzień.'
+        ],
+        editor: [
+          '🧩 Wpisuj krótkie zdania i małe zadania-misje. Dzieci najlepiej uczą się, gdy mogą coś szybko kliknąć, sprawdzić na fiszce albo rozwiązać mały test.',
+          '⭐ Dodaj 2–3 proste fiszki z obrazowymi hasłami — odwracanie kart działa jak mała gra!'
+        ],
+        player: [
+          '🎯 Zacznij od lekcji, zajrzyj do „Ściągawki 60s” i poćwicz fiszki. Każdy ukończony krok zbliża Cię do certyfikatu 🏆!',
+          '💡 Jak czegoś nie pamiętasz na fiszce, kliknij „Powtórz później” — wrócisz do niej na spokojnie.'
+        ]
+      },
+      teens: {
+        label: 'Dla młodzieży / nastolatków',
+        dashboard: [
+          '🎧 Zero sztucznego zadęcia: pokaż od razu po co ten kurs, ile zajmie i jaki realny efekt daje w szkole, projekcie albo codziennym życiu.',
+          '⚡ Przetestuj 🌌 Dark albo ✨ Glamour — dobierz klimat tak, żeby strona miała charakter i nie wyglądała jak nudny podręcznik.'
+        ],
+        editor: [
+          '🔥 Dorzuć ściągawkę w 60 sekund i pytanie wielokrotnego wyboru z kilkoma poprawnymi opcjami — to świetnie sprawdza, czy temat jest naprawdę ogarnięty.',
+          '📌 Nie musisz wypełniać każdej zakładki w każdej lekcji — puste zakładki same znikną w widoku kursanta.'
+        ],
+        player: [
+          '⚡ Masz mało czasu? Odpal „Ściągawkę 60s”, przeleć fiszki i sprawdź się w teście. Szybko i konkretnie.',
+          '📝 Zapisuj krótkie notatki w lekcji — przydadzą się przy powtórkach przed sprawdzianem albo projektem.'
+        ]
+      },
+      adults: {
+        label: 'Dla dorosłych / pro',
+        dashboard: [
+          '💼 Przejrzysta struktura, konkretny rezultat kursu i szybki wybór schematu budują zaufanie już od pierwszej sekundy.',
+          '📦 Po przygotowaniu programu możesz wyeksportować samodzielny plik HTML i udostępnić go dalej.'
+        ],
+        editor: [
+          '✅ Każdą lekcję warto zakończyć jednym konkretnym działaniem wdrożeniowym oraz zwięzłym podsumowaniem kluczowych wniosków.',
+          '🧠 Pytania wielokrotnego wyboru świetnie sprawdzają ocenę sytuacji, w których liczy się więcej niż jeden warunek.'
+        ],
+        player: [
+          '📌 Przechodź kolejne lekcje we własnym tempie, odnotowuj wnioski i pobierz certyfikat po ukończeniu materiału.',
+          '🏆 Możesz podejrzeć certyfikat w każdej chwili, a po ukończeniu wszystkich lekcji wygenerować finalną wersję.'
+        ]
+      }
+    };
 
     function makeLesson(partial = {}) {
       return {
@@ -425,7 +568,7 @@
         content: '',
         summary60s: '',
         task: '',
-        flashcards: [], // [{ front: '', back: '' }]
+        flashcards: [],
         ebookTitle: '',
         ebookContent: '',
         ebookUrl: '',
@@ -447,149 +590,189 @@
     const templates = {
       language: () => ({
         id: 'course-' + Date.now(),
-        title: 'Szybki Start: Słownictwo i Zwroty w Praktyce',
+        title: '🗣️ Słownictwo i Zwroty w Praktyce',
         author: 'CourseFlow Studio',
         category: 'Języki',
+        audience: 'teens',
         level: 'Dla początkujących',
         theme: 'from-indigo-600 to-violet-700',
-        description: 'Praktyczny kurs z fiszkami przód/tył, ściągawką w 60 sekund i quizem wielokrotnego wyboru.',
-        modules: [
-          {
-            id: Date.now() + 1,
-            title: 'Moduł 1: Codzienna komunikacja',
-            lessons: [
-              makeLesson({
-                id: Date.now() + 11,
-                title: 'Lekcja 1: Pewne rozpoczęcie rozmowy',
-                content: 'Najlepiej zapamiętuje się wyrażenia w gotowych kontekstach.\n\n• Zamiast uczyć się pojedynczych słów w izolacji, powtarzaj całe zdania.\n• Wróć do fiszek po 24 godzinach i zaznacz te, które już pewnie znasz.',
-                summary60s: '1. Ucz się całych zwrotów, nie pojedynczych słówek.\n2. Najpierw zgadnij znaczenie, dopiero potem odwróć fiszkę.\n3. Oznaczaj karty „Umiem” dopiero, gdy przypomnisz je bez wahania.',
-                task: 'Przejrzyj wszystkie fiszki w zakładce Fiszki i zaznacz te, które wymagają powtórki.',
-                flashcards: [
-                  { front: 'Break the ice', back: 'Przełamać pierwsze lody / rozluźnić atmosferę' },
-                  { front: 'By and large', back: 'Ogólnie rzecz biorąc / w gruncie rzeczy' },
-                  { front: 'Catch up with someone', back: 'Nadrobić zaległości w kontakcie z kimś' }
-                ],
-                quizQuestion: 'Co pomaga skuteczniej utrwalać nowe wyrażenia? (Zaznacz poprawne)',
-                quizOptions: [
-                  'Nauka w kontekście całego zdania',
-                  'Powtórki z fiszek przód–tył',
-                  'Jednorazowe przeczytanie bez powtarzania'
-                ],
-                quizCorrectIndices: [0, 1]
-              })
-            ]
-          }
-        ]
+        description: 'Schemat językowy: zwroty w kontekście, fiszki przód/tył, ściągawka i quiz wielokrotnego wyboru.',
+        modules: [{
+          id: Date.now() + 1,
+          title: 'Moduł 1: Rozmowa i kontekst',
+          lessons: [makeLesson({
+            id: Date.now() + 11,
+            title: 'Lekcja 1: Pewne rozpoczęcie rozmowy',
+            content: 'Ucz się zwrotów w całych zdaniach i powtarzaj je na głos.\n\n• Najpierw spróbuj przypomnieć sobie znaczenie.\n• Dopiero potem odwróć fiszkę.',
+            summary60s: '• Ucz się całych zwrotów, nie pojedynczych słówek.\n• Powtarzaj w krótkich seriach.\n• Zaznaczaj „Umiem” dopiero przy pewnej odpowiedzi.',
+            task: 'Przejrzyj fiszki w zakładce Fiszki i zaznacz te, które już znasz.',
+            flashcards: [
+              { front: 'Break the ice', back: 'Przełamać pierwsze lody' },
+              { front: 'By and large', back: 'Ogólnie rzecz biorąc' }
+            ],
+            quizQuestion: 'Co pomaga najlepiej zapamiętać nowe zwroty? (Zaznacz poprawne)',
+            quizOptions: ['Nauka w kontekście zdania', 'Powtórki z fiszek', 'Brak jakiejkolwiek powtórki'],
+            quizCorrectIndices: [0, 1]
+          })]
+        }]
       }),
 
       exam: () => ({
         id: 'course-' + Date.now(),
-        title: 'Powtórka Egzaminacyjna: Esencja i Kluczowe Pojęcia',
+        title: '📝 Powtórka do Egzaminu: Esencja i Pewniaki',
         author: 'CourseFlow Studio',
         category: 'Egzaminy',
+        audience: 'teens',
         level: 'Średniozaawansowany',
         theme: 'from-amber-500 via-yellow-600 to-amber-800',
-        description: 'Skondensowana powtórka z zakładką Ściągawka 60s, fiszkami definicji i testem wielokrotnego wyboru.',
-        modules: [
-          {
-            id: Date.now() + 2,
-            title: 'Moduł 1: Najważniejsze fundamenty',
-            lessons: [
-              makeLesson({
-                id: Date.now() + 21,
-                title: 'Lekcja 1: Główne pojęcia i pułapki',
-                content: 'Na egzaminie najwięcej punktów ucieka na niedokładnym czytaniu poleceń i mieszaniu podobnych pojęć.\n\n• Zwracaj uwagę na słowa typu: „zawsze”, „wyłącznie”, „najbardziej”.\n• Korzystaj ze ściągawki przed samym testem.',
-                summary60s: '• Czytaj pytanie dwa razy przed zaznaczeniem odpowiedzi.\n• W pytaniach wielokrotnego wyboru sprawdź każdą opcję osobno.\n• Zapisz w notatkach to, co sprawiło trudność.',
-                task: 'Rozwiąż test w zakładce Test i sprawdź, czy zaznaczyłeś wszystkie właściwe opcje.',
-                flashcards: [
-                  { front: 'Co sprawdzić na końcu każdej odpowiedzi?', back: 'Czy odpowiedź bezpośrednio odpowiada na postawione pytanie i nie pomija warunku.' }
-                ],
-                quizQuestion: 'Na co warto zwrócić uwagę przy pytaniach testowych? (Zaznacz wszystkie poprawne)',
-                quizOptions: [
-                  'Na dokładne brzmienie polecenia',
-                  'Na sprawdzenie każdej opcji osobno',
-                  'Na zgadywanie w ciemno bez czytania pytania'
-                ],
-                quizCorrectIndices: [0, 1]
-              })
-            ]
-          }
-        ]
+        description: 'Schemat powtórkowy: ściągawka 60s, definicje na fiszkach i test wielokrotnego wyboru.',
+        modules: [{
+          id: Date.now() + 2,
+          title: 'Moduł 1: Najważniejsze punkty',
+          lessons: [makeLesson({
+            id: Date.now() + 21,
+            title: 'Lekcja 1: Kluczowe pojęcia i pułapki',
+            content: 'Zwracaj uwagę na słowa ograniczające w pytaniach oraz powiązania między pojęciami.',
+            summary60s: '• Czytaj polecenie uważnie.\n• W pytaniach wielokrotnego wyboru oceń każdą opcję osobno.',
+            task: 'Rozwiąż test w zakładce Test.',
+            flashcards: [{ front: 'Pułapka w pytaniu', back: 'Słowa typu „zawsze” lub „wyłącznie” — sprawdź, czy nie ma wyjątku.' }],
+            quizQuestion: 'Co warto zrobić w teście wielokrotnego wyboru? (Zaznacz poprawne)',
+            quizOptions: ['Sprawdzić każdą odpowiedź osobno', 'Przeczytać pytanie uważnie', 'Zaznaczyć pierwszą lepszą opcję'],
+            quizCorrectIndices: [0, 1]
+          })]
+        }]
       }),
 
       workshop: () => ({
         id: 'course-' + Date.now(),
-        title: 'Warsztat Projektowy: Od Pomysłu do Gotowego Produktu',
+        title: '🛠️ Warsztat: Od Pomysłu do Realizacji',
         author: 'CourseFlow Studio',
-        category: 'Projekty',
+        category: 'Warsztaty',
+        audience: 'adults',
         level: 'Dla początkujących',
         theme: 'from-emerald-600 to-teal-700',
-        description: 'Kompletny układ lekcji z wideo, eBookiem, prezentacją, dodatkami i własną zakładką autora.',
-        modules: [
-          {
-            id: Date.now() + 3,
-            title: 'Moduł 1: Plan i wykonanie',
-            lessons: [
-              makeLesson({
-                id: Date.now() + 31,
-                title: 'Lekcja 1: Pierwsza wersja (MVP) w 1 dzień',
-                videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-                content: 'Najlepsza pierwsza wersja to taka, którą można szybko pokazać i przetestować.\n\n1. Określ jeden główny cel.\n2. Zrób prosty prototyp.\n3. Dopiero potem dodawaj detale i ulepszenia.',
-                summary60s: '• Najpierw działający szkielet, potem szlifowanie detali.\n• Jeden konkretny cel na jedną lekcję.\n• Krótki test po lekcji utrwala najważniejsze wnioski.',
-                task: 'Przejrzyj zakładki eBooki, Prezentacje oraz Materiały.',
-                ebookTitle: 'eBook: Checklista startu projektu',
-                ebookContent: 'KROK 1: Cel i odbiorca\nKROK 2: Podział na małe etapy\nKROK 3: Publikacja pierwszej wersji',
-                ebookUrl: 'https://docs.google.com',
-                presentationTitle: 'Prezentacja: Proces pracy w 4 krokach',
-                presentationNotes: 'Slajd 1: Wizja\nSlajd 2: Plan\nSlajd 3: Wdrożenie\nSlajd 4: Ulepszanie',
-                presentationUrl: 'https://docs.google.com/presentation',
-                extrasTitle: 'Lista kontrolna PDF',
-                extrasUrl: 'https://drive.google.com',
-                customTabTitle: 'Materiały',
-                customTabContent: 'Własna zakładka twórcy — możesz tu wpisać dowolne instrukcje, zasoby albo linki dla uczestników.',
-                customTabUrl: '',
-                quizQuestion: 'Jaka jest najlepsza zasada przy starcie nowego projektu? (Zaznacz poprawne)',
-                quizOptions: [
-                  'Najpierw prosty, działający szkielet',
-                  'Stopniowe dopracowywanie na bazie testów',
-                  'Czekanie miesiącami na ideał przed startem'
-                ],
-                quizCorrectIndices: [0, 1]
-              })
-            ]
-          }
-        ]
+        description: 'Schemat warsztatowy: wideo, eBook, prezentacja, dodatki i test.',
+        modules: [{
+          id: Date.now() + 3,
+          title: 'Moduł 1: Pierwszy krok',
+          lessons: [makeLesson({
+            id: Date.now() + 31,
+            title: 'Lekcja 1: Plan działania bez chaosu',
+            content: 'Podziel duży cel na małe etapy i zacznij od najprostszego działającego kroku.',
+            summary60s: '• Jeden cel na jedną lekcję.\n• Najpierw prosty szkic, potem dopracowanie.',
+            task: 'Zapisz swój pierwszy mały krok w notatniku lekcji.',
+            ebookTitle: 'eBook: Checklista startu',
+            ebookContent: '1. Określ cel.\n2. Ustal pierwszy krok.\n3. Sprawdź efekt.',
+            quizQuestion: 'Co ułatwia start nowego zadania? (Zaznacz poprawne)',
+            quizOptions: ['Podział na małe kroki', 'Jasny cel', 'Odkładanie wszystkiego na później'],
+            quizCorrectIndices: [0, 1]
+          })]
+        }]
+      }),
+
+      onboarding: () => ({
+        id: 'course-' + Date.now(),
+        title: '🤝 Wdrożenie / Onboarding: Szybki Start',
+        author: 'CourseFlow Studio',
+        category: 'Wdrożenia',
+        audience: 'adults',
+        level: 'Dla początkujących',
+        theme: 'from-indigo-600 to-violet-700',
+        description: 'Schemat wdrożeniowy: zasady, pierwsze kroki, zasoby i szybkie sprawdzenie.',
+        modules: [{
+          id: Date.now() + 4,
+          title: 'Moduł 1: Witamy na pokładzie',
+          lessons: [makeLesson({
+            id: Date.now() + 41,
+            title: 'Lekcja 1: Jak korzystać z przestrzeni',
+            content: 'Wszystkie najważniejsze materiały masz w zakładkach lekcji oraz w notatniku.',
+            summary60s: '• Przejrzyj zakładki lekcji.\n• Zaznacz ukończenie po przerobieniu tematu.',
+            task: 'Uzupełnij swoje notatki w tej lekcji.',
+            extrasTitle: 'Pakiet startowy / zasoby',
+            extrasUrl: 'https://drive.google.com',
+            quizQuestion: 'Gdzie znajdziesz podsumowanie lekcji? (Zaznacz poprawne)',
+            quizOptions: ['W zakładce Ściągawka 60s', 'W treści lekcji'],
+            quizCorrectIndices: [0, 1]
+          })]
+        }]
+      }),
+
+      sprint3d: () => ({
+        id: 'course-' + Date.now(),
+        title: '🔥 Wyzwanie 3 Dni: Szybki Rozruch',
+        author: 'CourseFlow Studio',
+        category: 'Wyzwania',
+        audience: 'teens',
+        level: 'Dla początkujących',
+        theme: 'from-rose-600 to-pink-700',
+        description: 'Schemat 3-dniowego wyzwania z konkretnym zadaniem każdego dnia.',
+        modules: [{
+          id: Date.now() + 5,
+          title: 'Dzień 1–3: Konkretne tempo',
+          lessons: [
+            makeLesson({ id: Date.now() + 51, title: 'Dzień 1: Rozruch', content: 'Pierwszy dzień to wejście w rytm i zrobienie małego kroku.', summary60s: 'Mały krok dzisiaj > idealny plan od poniedziałku.', task: 'Wykonaj zadanie z Dnia 1.' }),
+            makeLesson({ id: Date.now() + 52, title: 'Dzień 2: Rozwinięcie', content: 'Drugi dzień to utrwalenie i sprawdzenie się na fiszkach lub teście.', summary60s: 'Powtórka utrwala to, co zaczęte wczoraj.', task: 'Przejrzyj fiszki i notatki.' }),
+            makeLesson({ id: Date.now() + 53, title: 'Dzień 3: Domknięcie', content: 'Trzeci dzień to podsumowanie i odbiór certyfikatu.', summary60s: 'Dopięcie całości daje największą satysfakcję.', task: 'Oznacz lekcję i odbierz certyfikat.' })
+          ]
+        }]
+      }),
+
+      creative: () => ({
+        id: 'course-' + Date.now(),
+        title: '✨ Kreatywne Studio: Pomysł, Styl i Projekt',
+        author: 'CourseFlow Studio',
+        category: 'Kreatywne',
+        audience: 'kids',
+        level: 'Dla początkujących',
+        theme: 'from-amber-500 via-yellow-600 to-amber-800',
+        description: 'Schemat kreatywny: inspiracje, zabawa stylem, fiszki i własny pomysł.',
+        modules: [{
+          id: Date.now() + 6,
+          title: 'Moduł 1: Pomysł i wyobraźnia',
+          lessons: [makeLesson({
+            id: Date.now() + 61,
+            title: 'Lekcja 1: Szukamy fajnych pomysłów',
+            content: 'Każdy wielki pomysł zaczyna się od ciekawości i próbowania różnych wariantów.',
+            summary60s: '• Próbuj bez strachu przed błędem.\n• Łącz różne pomysły w coś własnego.',
+            task: 'Wymyśl swój własny pomysł i zapisz go w notatkach.',
+            flashcards: [{ front: 'Burza pomysłów', back: 'Wypisywanie wielu pomysłów na luzie, bez oceniania ich na start.' }],
+            quizQuestion: 'Co pomaga wymyślać fajne pomysły? (Zaznacz poprawne)',
+            quizOptions: ['Ciekawość i próbowanie', 'Łączenie różnych inspiracji', 'Banie się, że nie wyjdzie idealnie'],
+            quizCorrectIndices: [0, 1]
+          })]
+        }]
       }),
 
       blank: () => ({
         id: 'course-' + Date.now(),
-        title: 'Nowy Kurs Online',
+        title: 'Nowy Kurs',
         author: 'Twórca',
-        category: 'Edukacja',
+        category: 'Ogólne',
+        audience: 'teens',
         level: 'Dla początkujących',
         theme: 'from-indigo-600 to-violet-700',
-        description: 'Wpisz opis swojego kursu i zacznij dodawać moduły oraz lekcje.',
-        modules: [
-          {
-            id: Date.now() + 4,
-            title: 'Moduł 1: Wprowadzenie',
-            lessons: [makeLesson({ id: Date.now() + 41, title: 'Lekcja 1: Start', content: 'Wpisz treść lekcji...' })]
-          }
-        ]
+        description: 'Własny kurs od zera.',
+        modules: [{
+          id: Date.now() + 7,
+          title: 'Moduł 1: Start',
+          lessons: [makeLesson({ id: Date.now() + 71, title: 'Lekcja 1: Wprowadzenie', content: 'Wpisz treść lekcji...' })]
+        }]
       })
     };
 
-    let courses = loadStorage(COURSES_KEY, [templates.workshop(), templates.language()]);
-    if (!Array.isArray(courses) || courses.length === 0) {
-      courses = [templates.workshop()];
-    }
+    let courses = loadStorage(COURSES_KEY, [templates.workshop(), templates.language(), templates.sprint3d()]);
+    if (!Array.isArray(courses) || courses.length === 0) courses = [templates.workshop()];
 
     let activeCourseId = localStorage.getItem(ACTIVE_COURSE_KEY) || courses[0].id;
     if (!courses.some(c => c.id === activeCourseId)) activeCourseId = courses[0].id;
 
+    let currentUser = loadStorage(USER_KEY, { role: 'student', name: 'Uczeń' });
+    let pendingLoginRole = currentUser.role || 'student';
+
     let progressMap = loadStorage(PROGRESS_KEY, {});
     let notesMap = loadStorage(NOTES_KEY, {});
     let masteredCards = loadStorage(MASTERED_FLASHCARDS_KEY, {});
+    let currentView = 'dashboard';
     let activeLessonId = null;
     let activeLessonTab = 'lesson';
     let editorOpenTab = {};
@@ -597,6 +780,8 @@
     let selectedCategoryFilter = 'Wszystkie';
     let flashcardIndex = 0;
     let flashcardFlipped = false;
+    let currentAudience = localStorage.getItem(AUDIENCE_KEY) || getActiveCourse().audience || 'teens';
+    let tipOffset = 0;
 
     function loadStorage(key, fallback) {
       try {
@@ -608,10 +793,24 @@
     }
 
     function applyTheme(themeName) {
+      const meta = themeMeta[themeName] || themeMeta.dark;
       document.documentElement.setAttribute('data-theme', themeName);
       localStorage.setItem(THEME_KEY, themeName);
+
       const sel = document.getElementById('theme-selector');
       if (sel) sel.value = themeName;
+
+      const badge = document.getElementById('brand-badge');
+      if (badge) badge.textContent = meta.emoji;
+
+      const tag = document.getElementById('theme-emoji-tag');
+      if (tag) tag.textContent = meta.accentEmoji;
+
+      const pill = document.getElementById('hero-pill');
+      if (pill) pill.textContent = `${meta.emoji} ${meta.label} • 6 Schematów • Logowanie Uczeń / Twórca`;
+
+      const styleNote = document.getElementById('advisor-style-note');
+      if (styleNote) styleNote.textContent = meta.note;
 
       document.querySelectorAll('.theme-card-btn').forEach(btn => {
         if (btn.dataset.t === themeName) {
@@ -622,6 +821,68 @@
           btn.style.boxShadow = 'none';
         }
       });
+    }
+
+    function updateUserHeaderUI() {
+      const isCreator = currentUser.role === 'creator';
+      document.getElementById('header-role-name').textContent = isCreator ? `Twórca (${currentUser.name})` : `Uczeń (${currentUser.name})`;
+      document.getElementById('session-status-line').textContent =
+        `Zalogowano jako: ${isCreator ? '🛠️ Twórca' : '🎓 Uczeń'} • ${currentUser.name}`;
+    }
+
+    function openLoginModal(forceRole = null) {
+      pendingLoginRole = forceRole || currentUser.role || 'student';
+      document.getElementById('login-username-input').value = currentUser.name || '';
+      document.getElementById('creator-pin-input').value = '';
+      document.getElementById('login-error-msg').classList.add('hidden');
+      selectLoginRole(pendingLoginRole);
+      document.getElementById('login-modal').classList.remove('hidden');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    function selectLoginRole(role) {
+      pendingLoginRole = role;
+      const stBtn = document.getElementById('role-choice-student');
+      const crBtn = document.getElementById('role-choice-creator');
+      const pinBox = document.getElementById('creator-pin-box');
+
+      if (role === 'creator') {
+        crBtn.className = 'p-3 rounded-xl border text-left transition cf-accent-bg';
+        stBtn.className = 'p-3 rounded-xl border text-left transition cf-surface-2';
+        pinBox.classList.remove('hidden');
+      } else {
+        stBtn.className = 'p-3 rounded-xl border text-left transition cf-accent-bg';
+        crBtn.className = 'p-3 rounded-xl border text-left transition cf-surface-2';
+        pinBox.classList.add('hidden');
+      }
+    }
+
+    function confirmLoginRole() {
+      const nameInput = document.getElementById('login-username-input').value.trim();
+      const pinInput = document.getElementById('creator-pin-input').value.trim();
+      const errEl = document.getElementById('login-error-msg');
+
+      if (pendingLoginRole === 'creator' && pinInput && pinInput !== '1234') {
+        errEl.textContent = 'Nieprawidłowy kod twórcy (domyślny to 1234 lub zostaw puste).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const defaultName = pendingLoginRole === 'creator' ? 'Twórca' : 'Uczeń';
+      currentUser = {
+        role: pendingLoginRole,
+        name: nameInput || defaultName
+      };
+      localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+      updateUserHeaderUI();
+      closeLoginModal();
+
+      if (pendingLoginRole === 'creator' && currentView === 'editor') {
+        renderEditor();
+      }
     }
 
     function saveAll() {
@@ -635,20 +896,59 @@
       return courses.find(c => c.id === activeCourseId) || courses[0];
     }
 
+    function changeAdvisorAudience(val) {
+      currentAudience = val;
+      localStorage.setItem(AUDIENCE_KEY, val);
+      const c = getActiveCourse();
+      c.audience = val;
+      const audSel = document.getElementById('course-audience');
+      if (audSel) audSel.value = val;
+      saveAll();
+      renderAdvisor();
+    }
+
+    function nextAdvisorTip() {
+      tipOffset += 1;
+      renderAdvisor();
+    }
+
+    function renderAdvisor() {
+      const pack = advisorTips[currentAudience] || advisorTips.teens;
+      const stageMap = {
+        dashboard: { name: 'Strona główna', list: pack.dashboard },
+        editor: { name: 'Edytor kursu', list: pack.editor },
+        player: { name: 'Widok kursanta', list: pack.player }
+      };
+      const st = stageMap[currentView] || stageMap.dashboard;
+      const list = st.list;
+      document.getElementById('advisor-stage-label').textContent = st.name;
+      document.getElementById('advisor-audience-badge').textContent = `Odbiorcy: ${pack.label}`;
+      document.getElementById('advisor-tip-text').textContent = list[tipOffset % list.length];
+
+      const sel = document.getElementById('advisor-audience-select');
+      if (sel) sel.value = currentAudience;
+    }
+
     function openTemplatePicker() {
       const panel = document.getElementById('template-picker-panel');
-      panel.classList.toggle('hidden');
+      panel.classList.remove('hidden');
       panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function setView(viewName) {
+      if (viewName === 'editor' && currentUser.role !== 'creator') {
+        openLoginModal('creator');
+        return;
+      }
+
+      currentView = viewName;
       ['dashboard', 'editor', 'player'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
         const btn = document.getElementById(`nav-${v}`);
         if (v === viewName) {
-          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cf-accent-bg transition';
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cf-accent-bg transition';
         } else {
-          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium cf-muted transition';
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium cf-muted transition';
         }
       });
 
@@ -663,6 +963,7 @@
         }
         renderPlayer();
       }
+      renderAdvisor();
     }
 
     function resetLessonInteractionState() {
@@ -717,7 +1018,7 @@
 
               <div class="p-5 space-y-2">
                 <h3 class="font-extrabold text-base line-clamp-2">${escapeHtml(c.title || 'Bez tytułu')}</h3>
-                <p class="text-xs cf-muted line-clamp-2 leading-relaxed">${escapeHtml(c.description || 'Brak opisu kursu.')}</p>
+                <p class="text-xs cf-muted line-clamp-2 leading-relaxed">${escapeHtml(c.description || '')}</p>
               </div>
             </div>
 
@@ -734,13 +1035,10 @@
 
               <div class="flex items-center gap-2 pt-1">
                 <button onclick="openCourseInPlayer('${c.id}')" class="flex-1 cf-accent-bg text-xs font-semibold py-2 rounded-xl transition">
-                  Otwórz kurs
+                  🎓 Otwórz kurs
                 </button>
                 <button onclick="openCourseInEditor('${c.id}')" class="px-3 py-2 cf-surface-2 text-xs font-medium rounded-xl border transition">
-                  Edytuj
-                </button>
-                <button onclick="duplicateCourse('${c.id}')" title="Duplikuj" class="px-2.5 py-2 cf-surface-2 text-xs rounded-xl border transition">
-                  ⧉
+                  🛠️ Edytuj
                 </button>
                 ${courses.length > 1 ? `
                   <button onclick="deleteCourse('${c.id}')" title="Usuń" class="px-2.5 py-2 bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 text-xs rounded-xl border border-rose-500/30 transition">
@@ -757,10 +1055,16 @@
     function createNewCourse(templateKey = 'workshop') {
       const builder = templates[templateKey] || templates.workshop;
       const newCourse = builder();
+      currentAudience = newCourse.audience || currentAudience;
+      localStorage.setItem(AUDIENCE_KEY, currentAudience);
       courses.unshift(newCourse);
       activeCourseId = newCourse.id;
       saveAll();
-      setView('editor');
+      if (currentUser.role === 'creator') {
+        setView('editor');
+      } else {
+        openCourseInPlayer(newCourse.id);
+      }
     }
 
     function openCourseInEditor(id) {
@@ -777,17 +1081,6 @@
       setView('player');
     }
 
-    function duplicateCourse(id) {
-      const orig = courses.find(c => c.id === id);
-      if (!orig) return;
-      const copy = structuredClone(orig);
-      copy.id = 'course-' + Date.now();
-      copy.title = `${copy.title} (Kopia)`;
-      courses.unshift(copy);
-      saveAll();
-      renderDashboard();
-    }
-
     function deleteCourse(id) {
       if (courses.length <= 1) return;
       courses = courses.filter(c => c.id !== id);
@@ -802,10 +1095,14 @@
       c.title = document.getElementById('course-title').value;
       c.author = document.getElementById('course-author').value;
       c.category = document.getElementById('course-category').value;
+      c.audience = document.getElementById('course-audience').value;
       c.level = document.getElementById('course-level').value;
       c.theme = document.getElementById('course-theme').value;
       c.description = document.getElementById('course-desc').value;
+      currentAudience = c.audience;
+      localStorage.setItem(AUDIENCE_KEY, currentAudience);
       saveAll();
+      renderAdvisor();
     }
 
     function addModule() {
@@ -815,16 +1112,6 @@
         title: `Moduł ${c.modules.length + 1}: Nowy dział`,
         lessons: []
       });
-      saveAll();
-      renderEditor();
-    }
-
-    function moveModule(idx, dir) {
-      const c = getActiveCourse();
-      const target = idx + dir;
-      if (target < 0 || target >= c.modules.length) return;
-      const [item] = c.modules.splice(idx, 1);
-      c.modules.splice(target, 0, item);
       saveAll();
       renderEditor();
     }
@@ -846,16 +1133,6 @@
       c.modules[mIdx].lessons.push(makeLesson({
         title: `Lekcja ${c.modules[mIdx].lessons.length + 1}`
       }));
-      saveAll();
-      renderEditor();
-    }
-
-    function moveLesson(mIdx, lIdx, dir) {
-      const lessons = getActiveCourse().modules[mIdx].lessons;
-      const target = lIdx + dir;
-      if (target < 0 || target >= lessons.length) return;
-      const [item] = lessons.splice(lIdx, 1);
-      lessons.splice(target, 0, item);
       saveAll();
       renderEditor();
     }
@@ -950,6 +1227,7 @@
       document.getElementById('course-title').value = c.title || '';
       document.getElementById('course-author').value = c.author || '';
       document.getElementById('course-category').value = c.category || '';
+      document.getElementById('course-audience').value = c.audience || currentAudience || 'teens';
       document.getElementById('course-level').value = c.level || 'Dla początkujących';
       document.getElementById('course-theme').value = c.theme || 'from-indigo-600 to-violet-700';
       document.getElementById('course-desc').value = c.description || '';
@@ -979,11 +1257,7 @@
                   oninput="updateLesson(${mIdx}, ${lIdx}, 'title', this.value)"
                   placeholder="Tytuł lekcji"
                   class="flex-1 min-w-[200px] cf-input rounded-lg px-3 py-1.5 text-sm font-semibold" />
-                <div class="flex items-center gap-1">
-                  <button onclick="moveLesson(${mIdx}, ${lIdx}, -1)" class="px-2 py-1 text-xs cf-surface rounded-lg border">↑</button>
-                  <button onclick="moveLesson(${mIdx}, ${lIdx}, 1)" class="px-2 py-1 text-xs cf-surface rounded-lg border">↓</button>
-                  <button onclick="deleteLesson(${mIdx}, ${lIdx})" class="px-2.5 py-1 text-xs text-rose-500 hover:bg-rose-500/10 rounded-lg">Usuń</button>
-                </div>
+                <button onclick="deleteLesson(${mIdx}, ${lIdx})" class="px-2.5 py-1 text-xs text-rose-500 hover:bg-rose-500/10 rounded-lg">Usuń</button>
               </div>
 
               <div class="flex flex-wrap gap-1.5 border-b pb-3" style="border-color: var(--border-color)">
@@ -996,21 +1270,18 @@
                 ${tabBtn('custom', '7. Własna zakładka')}
               </div>
 
-              <!-- 1. LEKCJA & ŚCIĄGAWKA 60S -->
               <div class="${currentTab === 'lesson' ? 'space-y-3' : 'hidden'}">
                 <div class="grid md:grid-cols-2 gap-3">
                   <div>
                     <label class="block text-[11px] cf-muted mb-1">Link wideo YouTube</label>
                     <input type="text" value="${escapeAttr(les.videoUrl)}"
                       oninput="updateLesson(${mIdx}, ${lIdx}, 'videoUrl', this.value)"
-                      placeholder="https://www.youtube.com/watch?v=..."
                       class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
                   </div>
                   <div>
                     <label class="block text-[11px] cf-muted mb-1">Zadanie praktyczne</label>
                     <input type="text" value="${escapeAttr(les.task || '')}"
                       oninput="updateLesson(${mIdx}, ${lIdx}, 'task', this.value)"
-                      placeholder="Np. Wykonaj ćwiczenie..."
                       class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
                   </div>
                 </div>
@@ -1020,17 +1291,15 @@
                     class="w-full cf-input rounded-lg px-3 py-2 text-xs leading-relaxed">${escapeHtml(les.content || '')}</textarea>
                 </div>
                 <div>
-                  <label class="block text-[11px] cf-muted mb-1">Ściągawka / Podsumowanie w 60 sekund</label>
+                  <label class="block text-[11px] cf-muted mb-1">Ściągawka 60s</label>
                   <textarea rows="2" oninput="updateLesson(${mIdx}, ${lIdx}, 'summary60s', this.value)"
-                    placeholder="Krótka esencja najważniejszych punktów do szybkiej powtórki..."
                     class="w-full cf-input rounded-lg px-3 py-2 text-xs leading-relaxed">${escapeHtml(les.summary60s || '')}</textarea>
                 </div>
               </div>
 
-              <!-- 2. FISZKI -->
               <div class="${currentTab === 'flashcards' ? 'space-y-3' : 'hidden'}">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold cf-muted">Karty przód / tył do aktywnej powtórki</span>
+                  <span class="text-[11px] font-bold cf-muted">Fiszki (przód / tył)</span>
                   <button type="button" onclick="addFlashcard(${mIdx}, ${lIdx})"
                     class="px-2.5 py-1 rounded-lg cf-accent-soft border text-[11px] font-semibold">
                     + Dodaj fiszkę
@@ -1041,12 +1310,10 @@
                     <div class="grid sm:grid-cols-12 gap-2 items-center cf-surface border rounded-lg p-2.5">
                       <input type="text" value="${escapeAttr(fc.front)}"
                         oninput="updateFlashcard(${mIdx}, ${lIdx}, ${fIdx}, 'front', this.value)"
-                        placeholder="Przód fiszki (np. pojęcie / słówko)"
-                        class="sm:col-span-5 cf-input rounded-lg px-2.5 py-1.5 text-xs" />
+                        placeholder="Przód" class="sm:col-span-5 cf-input rounded-lg px-2.5 py-1.5 text-xs" />
                       <input type="text" value="${escapeAttr(fc.back)}"
                         oninput="updateFlashcard(${mIdx}, ${lIdx}, ${fIdx}, 'back', this.value)"
-                        placeholder="Tył fiszki (np. definicja / tłumaczenie)"
-                        class="sm:col-span-6 cf-input rounded-lg px-2.5 py-1.5 text-xs" />
+                        placeholder="Tył" class="sm:col-span-6 cf-input rounded-lg px-2.5 py-1.5 text-xs" />
                       <button type="button" onclick="removeFlashcard(${mIdx}, ${lIdx}, ${fIdx})"
                         class="sm:col-span-1 text-xs text-rose-500 text-center py-1">✕</button>
                     </div>
@@ -1054,69 +1321,45 @@
                 </div>
               </div>
 
-              <!-- 3. EBOOKI -->
               <div class="${currentTab === 'ebook' ? 'space-y-3' : 'hidden'}">
                 <div class="grid md:grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-[11px] cf-muted mb-1">Tytuł eBooka / Rozdziału</label>
-                    <input type="text" value="${escapeAttr(les.ebookTitle || '')}"
-                      oninput="updateLesson(${mIdx}, ${lIdx}, 'ebookTitle', this.value)"
-                      class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] cf-muted mb-1">Link do PDF / eBooka</label>
-                    <input type="text" value="${escapeAttr(les.ebookUrl || '')}"
-                      oninput="updateLesson(${mIdx}, ${lIdx}, 'ebookUrl', this.value)"
-                      class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
-                  </div>
+                  <input type="text" value="${escapeAttr(les.ebookTitle || '')}"
+                    oninput="updateLesson(${mIdx}, ${lIdx}, 'ebookTitle', this.value)"
+                    placeholder="Tytuł eBooka" class="cf-input rounded-lg px-3 py-1.5 text-xs" />
+                  <input type="text" value="${escapeAttr(les.ebookUrl || '')}"
+                    oninput="updateLesson(${mIdx}, ${lIdx}, 'ebookUrl', this.value)"
+                    placeholder="Link PDF / eBook" class="cf-input rounded-lg px-3 py-1.5 text-xs" />
                 </div>
-                <div>
-                  <label class="block text-[11px] cf-muted mb-1">Treść eBooka</label>
-                  <textarea rows="4" oninput="updateLesson(${mIdx}, ${lIdx}, 'ebookContent', this.value)"
-                    class="w-full cf-input rounded-lg px-3 py-2 text-xs leading-relaxed">${escapeHtml(les.ebookContent || '')}</textarea>
-                </div>
+                <textarea rows="3" oninput="updateLesson(${mIdx}, ${lIdx}, 'ebookContent', this.value)"
+                  placeholder="Treść eBooka" class="w-full cf-input rounded-lg px-3 py-2 text-xs">${escapeHtml(les.ebookContent || '')}</textarea>
               </div>
 
-              <!-- 4. PREZENTACJE -->
               <div class="${currentTab === 'presentation' ? 'space-y-3' : 'hidden'}">
                 <div class="grid md:grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-[11px] cf-muted mb-1">Tytuł prezentacji</label>
-                    <input type="text" value="${escapeAttr(les.presentationTitle || '')}"
-                      oninput="updateLesson(${mIdx}, ${lIdx}, 'presentationTitle', this.value)"
-                      class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] cf-muted mb-1">Link do prezentacji</label>
-                    <input type="text" value="${escapeAttr(les.presentationUrl || '')}"
-                      oninput="updateLesson(${mIdx}, ${lIdx}, 'presentationUrl', this.value)"
-                      class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
-                  </div>
+                  <input type="text" value="${escapeAttr(les.presentationTitle || '')}"
+                    oninput="updateLesson(${mIdx}, ${lIdx}, 'presentationTitle', this.value)"
+                    placeholder="Tytuł prezentacji" class="cf-input rounded-lg px-3 py-1.5 text-xs" />
+                  <input type="text" value="${escapeAttr(les.presentationUrl || '')}"
+                    oninput="updateLesson(${mIdx}, ${lIdx}, 'presentationUrl', this.value)"
+                    placeholder="Link do prezentacji" class="cf-input rounded-lg px-3 py-1.5 text-xs" />
                 </div>
-                <div>
-                  <label class="block text-[11px] cf-muted mb-1">Konspekt / Notatki z prezentacji</label>
-                  <textarea rows="4" oninput="updateLesson(${mIdx}, ${lIdx}, 'presentationNotes', this.value)"
-                    class="w-full cf-input rounded-lg px-3 py-2 text-xs leading-relaxed">${escapeHtml(les.presentationNotes || '')}</textarea>
-                </div>
+                <textarea rows="3" oninput="updateLesson(${mIdx}, ${lIdx}, 'presentationNotes', this.value)"
+                  placeholder="Notatki ze slajdów" class="w-full cf-input rounded-lg px-3 py-2 text-xs">${escapeHtml(les.presentationNotes || '')}</textarea>
               </div>
 
-              <!-- 5. TEST WIELOKROTNEGO WYBORU -->
               <div class="${currentTab === 'quiz' ? 'space-y-3' : 'hidden'}">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-[11px] font-bold" style="color: var(--accent-text)">
-                    Zaznacz po lewej WSZYSTKIE poprawne odpowiedzi (1, 2 lub więcej)
+                    Zaznacz WSZYSTKIE poprawne odpowiedzi (możesz zaznaczyć kilka)
                   </span>
                   <button type="button" onclick="addQuizOption(${mIdx}, ${lIdx})"
                     class="px-2.5 py-1 rounded-lg cf-accent-soft border text-[11px] font-semibold">
                     + Dodaj odpowiedź
                   </button>
                 </div>
-
                 <input type="text" value="${escapeAttr(les.quizQuestion || '')}"
                   oninput="updateLesson(${mIdx}, ${lIdx}, 'quizQuestion', this.value)"
-                  placeholder="Treść pytania testowego..."
-                  class="w-full cf-input rounded-lg px-3 py-2 text-xs font-medium" />
-
+                  placeholder="Treść pytania" class="w-full cf-input rounded-lg px-3 py-2 text-xs font-medium" />
                 <div class="space-y-2">
                   ${les.quizOptions.map((opt, oIdx) => {
                     const isChecked = les.quizCorrectIndices.includes(oIdx);
@@ -1140,45 +1383,28 @@
                 </div>
               </div>
 
-              <!-- 6. DODATKI -->
               <div class="${currentTab === 'extras' ? 'space-y-3' : 'hidden'}">
                 <div class="grid md:grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-[11px] cf-muted mb-1">Nazwa materiału dodatkowego</label>
-                    <input type="text" value="${escapeAttr(les.extrasTitle || '')}"
-                      oninput="updateLesson(${mIdx}, ${lIdx}, 'extrasTitle', this.value)"
-                      class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] cf-muted mb-1">Link URL</label>
-                    <input type="text" value="${escapeAttr(les.extrasUrl || '')}"
-                      oninput="updateLesson(${mIdx}, ${lIdx}, 'extrasUrl', this.value)"
-                      class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
-                  </div>
+                  <input type="text" value="${escapeAttr(les.extrasTitle || '')}"
+                    oninput="updateLesson(${mIdx}, ${lIdx}, 'extrasTitle', this.value)"
+                    placeholder="Nazwa dodatku" class="cf-input rounded-lg px-3 py-1.5 text-xs" />
+                  <input type="text" value="${escapeAttr(les.extrasUrl || '')}"
+                    oninput="updateLesson(${mIdx}, ${lIdx}, 'extrasUrl', this.value)"
+                    placeholder="Link URL" class="cf-input rounded-lg px-3 py-1.5 text-xs" />
                 </div>
               </div>
 
-              <!-- 7. WŁASNA ZAKŁADKA TWÓRCY -->
               <div class="${currentTab === 'custom' ? 'space-y-3' : 'hidden'}">
                 <div class="grid md:grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-[11px] cf-muted mb-1">Nazwa własnej zakładki (np. Zadania, Słowniczek)</label>
-                    <input type="text" value="${escapeAttr(les.customTabTitle || '')}"
-                      oninput="updateLesson(${mIdx}, ${lIdx}, 'customTabTitle', this.value)"
-                      class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] cf-muted mb-1">Opcjonalny link</label>
-                    <input type="text" value="${escapeAttr(les.customTabUrl || '')}"
-                      oninput="updateLesson(${mIdx}, ${lIdx}, 'customTabUrl', this.value)"
-                      class="w-full cf-input rounded-lg px-3 py-1.5 text-xs" />
-                  </div>
+                  <input type="text" value="${escapeAttr(les.customTabTitle || '')}"
+                    oninput="updateLesson(${mIdx}, ${lIdx}, 'customTabTitle', this.value)"
+                    placeholder="Nazwa własnej zakładki" class="cf-input rounded-lg px-3 py-1.5 text-xs" />
+                  <input type="text" value="${escapeAttr(les.customTabUrl || '')}"
+                    oninput="updateLesson(${mIdx}, ${lIdx}, 'customTabUrl', this.value)"
+                    placeholder="Opcjonalny link" class="cf-input rounded-lg px-3 py-1.5 text-xs" />
                 </div>
-                <div>
-                  <label class="block text-[11px] cf-muted mb-1">Treść własnej zakładki</label>
-                  <textarea rows="3" oninput="updateLesson(${mIdx}, ${lIdx}, 'customTabContent', this.value)"
-                    class="w-full cf-input rounded-lg px-3 py-2 text-xs leading-relaxed">${escapeHtml(les.customTabContent || '')}</textarea>
-                </div>
+                <textarea rows="3" oninput="updateLesson(${mIdx}, ${lIdx}, 'customTabContent', this.value)"
+                  placeholder="Treść własnej zakładki" class="w-full cf-input rounded-lg px-3 py-2 text-xs">${escapeHtml(les.customTabContent || '')}</textarea>
               </div>
             </div>
           `;
@@ -1189,18 +1415,14 @@
             <input type="text" value="${escapeAttr(mod.title)}"
               oninput="updateModuleTitle(${mIdx}, this.value)"
               class="flex-1 min-w-[220px] cf-input rounded-xl px-3.5 py-2 font-bold text-sm" />
-            <div class="flex items-center gap-1.5">
-              <button onclick="moveModule(${mIdx}, -1)" class="px-2.5 py-1.5 text-xs cf-surface-2 rounded-xl border">↑</button>
-              <button onclick="moveModule(${mIdx}, 1)" class="px-2.5 py-1.5 text-xs cf-surface-2 rounded-xl border">↓</button>
-              <button onclick="deleteModule(${mIdx})" class="px-3 py-1.5 text-xs bg-rose-500/15 text-rose-500 rounded-xl border border-rose-500/30">
-                Usuń moduł
-              </button>
-            </div>
+            <button onclick="deleteModule(${mIdx})" class="px-3 py-1.5 text-xs bg-rose-500/15 text-rose-500 rounded-xl border border-rose-500/30">
+              Usuń moduł
+            </button>
           </div>
           <div class="space-y-3 pl-0 sm:pl-4 sm:border-l-2" style="border-color: var(--border-color)">
             ${lessonsHtml}
             <button onclick="addLesson(${mIdx})" class="inline-flex items-center gap-1.5 text-xs font-bold py-1.5" style="color: var(--accent-text)">
-              + Dodaj lekcję do modułu
+              + Dodaj lekcję
             </button>
           </div>
         `;
@@ -1235,11 +1457,8 @@
     }
 
     function markFlashcardStatus(cardKey, known) {
-      if (known) {
-        masteredCards[cardKey] = true;
-      } else {
-        delete masteredCards[cardKey];
-      }
+      if (known) masteredCards[cardKey] = true;
+      else delete masteredCards[cardKey];
       localStorage.setItem(MASTERED_FLASHCARDS_KEY, JSON.stringify(masteredCards));
       flashcardFlipped = false;
       renderPlayer();
@@ -1267,10 +1486,10 @@
 
       const isMatch = expected.length === actual.length && expected.every((v, i) => v === actual[i]);
       if (isMatch) {
-        fb.textContent = 'Świetnie! Wszystkie poprawne odpowiedzi zostały zaznaczone.';
+        fb.textContent = '✅ Super! Wszystkie poprawne odpowiedzi zostały zaznaczone.';
         fb.className = 'text-xs font-bold text-emerald-500 pt-2';
       } else {
-        fb.textContent = `Nie do końca — upewnij się, że zaznaczyłeś wszystkie poprawne odpowiedzi (poprawnych: ${expected.length}).`;
+        fb.textContent = `❌ Jeszcze nie to — sprawdź, czy zaznaczyłeś wszystkie poprawne opcje (liczba poprawnych: ${expected.length}).`;
         fb.className = 'text-xs font-bold text-rose-500 pt-2';
       }
     }
@@ -1291,7 +1510,15 @@
 
       document.getElementById('progress-text').textContent = `${pct}% (${doneCount}/${allLessons.length})`;
       document.getElementById('progress-bar').style.width = `${pct}%`;
-      document.getElementById('certificate-box').classList.toggle('hidden', !(allLessons.length > 0 && doneCount === allLessons.length));
+
+      const statusBanner = document.getElementById('certificate-status-banner');
+      if (allLessons.length > 0 && doneCount === allLessons.length) {
+        statusBanner.textContent = '🎉 Kurs ukończony w 100%! Certyfikat jest w pełni gotowy.';
+        statusBanner.className = 'text-[11px] font-bold text-emerald-500';
+      } else {
+        statusBanner.textContent = `Ukończono ${pct}% lekcji — możesz podejrzeć wzór certyfikatu lub ukończyć wszystkie lekcje.`;
+        statusBanner.className = 'text-[11px] cf-muted';
+      }
 
       document.getElementById('player-sidebar').innerHTML = (c.modules || []).map(mod => `
         <div class="space-y-1.5">
@@ -1304,7 +1531,7 @@
                 <button onclick="activeLessonId = ${les.id}; resetLessonInteractionState(); renderPlayer()"
                   class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center justify-between gap-2 transition ${isAct ? 'cf-accent-bg font-semibold' : 'cf-surface-2 cf-muted'}">
                   <span class="truncate">${escapeHtml(les.title)}</span>
-                  <span class="shrink-0 text-xs">${isDone ? '✓' : '○'}</span>
+                  <span class="shrink-0 text-xs">${isDone ? '✅' : '○'}</span>
                 </button>
               `;
             }).join('')}
@@ -1315,7 +1542,7 @@
       const player = document.getElementById('lesson-player');
       const lesson = allLessons.find(l => l.id === activeLessonId);
       if (!lesson) {
-        player.innerHTML = `<p class="cf-muted text-sm">Brak lekcji w tym kursie. Dodaj lekcję w zakładce Edytor Kursu.</p>`;
+        player.innerHTML = `<p class="cf-muted text-sm">Brak lekcji w tym kursie.</p>`;
         return;
       }
 
@@ -1328,19 +1555,17 @@
       const hasCustom = Boolean(lesson.customTabTitle && (lesson.customTabContent || lesson.customTabUrl));
 
       const availableTabs = [
-        { id: 'lesson', label: 'Lekcja' },
-        ...(lesson.summary60s ? [{ id: 'summary', label: 'Ściągawka 60s' }] : []),
-        ...(validCards.length ? [{ id: 'flashcards', label: `Fiszki (${validCards.length})` }] : []),
-        ...(hasEbook ? [{ id: 'ebook', label: 'eBooki' }] : []),
-        ...(hasPresentation ? [{ id: 'presentation', label: 'Prezentacje' }] : []),
-        ...(hasQuiz ? [{ id: 'quiz', label: 'Test' }] : []),
-        ...(hasExtras ? [{ id: 'extras', label: 'Dodatki' }] : []),
-        ...(hasCustom ? [{ id: 'custom', label: lesson.customTabTitle }] : [])
+        { id: 'lesson', label: '📖 Lekcja' },
+        ...(lesson.summary60s ? [{ id: 'summary', label: '⚡ Ściągawka 60s' }] : []),
+        ...(validCards.length ? [{ id: 'flashcards', label: `🃏 Fiszki (${validCards.length})` }] : []),
+        ...(hasEbook ? [{ id: 'ebook', label: '📘 eBooki' }] : []),
+        ...(hasPresentation ? [{ id: 'presentation', label: '📊 Prezentacje' }] : []),
+        ...(hasQuiz ? [{ id: 'quiz', label: '✅ Test' }] : []),
+        ...(hasExtras ? [{ id: 'extras', label: '📎 Dodatki' }] : []),
+        ...(hasCustom ? [{ id: 'custom', label: `⭐ ${lesson.customTabTitle}` }] : [])
       ];
 
-      if (!availableTabs.some(t => t.id === activeLessonTab)) {
-        activeLessonTab = 'lesson';
-      }
+      if (!availableTabs.some(t => t.id === activeLessonTab)) activeLessonTab = 'lesson';
 
       const embed = getYouTubeEmbed(lesson.videoUrl);
       const isDone = completed.includes(lesson.id);
@@ -1356,26 +1581,24 @@
               <iframe class="w-full h-full" src="${embed}" frameborder="0" allowfullscreen></iframe>
             </div>
           ` : ''}
-          <div class="text-sm sm:text-base whitespace-pre-line leading-relaxed">
-            ${escapeHtml(lesson.content || 'Brak opisu dla tej lekcji.')}
-          </div>
+          <div class="text-sm sm:text-base whitespace-pre-line leading-relaxed">${escapeHtml(lesson.content || '')}</div>
           ${lesson.task ? `
             <div class="cf-accent-soft border rounded-xl p-4 space-y-1">
-              <div class="text-xs font-bold uppercase tracking-wider">Zadanie praktyczne</div>
+              <div class="text-xs font-bold uppercase tracking-wider">🎯 Zadanie praktyczne</div>
               <p class="text-sm">${escapeHtml(lesson.task)}</p>
             </div>
           ` : ''}
           <div class="cf-surface-2 border rounded-xl p-4 space-y-2">
-            <label class="block text-xs font-bold uppercase tracking-wider cf-muted">Twoje notatki z lekcji</label>
+            <label class="block text-xs font-bold uppercase tracking-wider cf-muted">📝 Notatki (${escapeHtml(currentUser.name)})</label>
             <textarea rows="3" oninput="saveNote(${lesson.id}, this.value)"
-              placeholder="Zapisz własne wnioski..."
+              placeholder="Wpisz swoje notatki..."
               class="w-full cf-input rounded-lg px-3 py-2 text-xs sm:text-sm">${escapeHtml(notesMap[lesson.id] || '')}</textarea>
           </div>
         `;
       } else if (activeLessonTab === 'summary') {
         tabBody = `
-          <div class="cf-accent-soft border rounded-2xl p-5 space-y-3">
-            <div class="text-xs font-extrabold uppercase tracking-wider">Ściągawka • Esencja w 60 sekund</div>
+          <div class="cf-accent-soft border rounded-2xl p-5 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider">⚡ Ściągawka • Esencja w 60 sekund</div>
             <div class="text-sm sm:text-base whitespace-pre-line leading-relaxed">${escapeHtml(lesson.summary60s)}</div>
           </div>
         `;
@@ -1384,12 +1607,11 @@
         const card = validCards[flashcardIndex];
         const cardKey = `${lesson.id}-${flashcardIndex}`;
         const isMastered = Boolean(masteredCards[cardKey]);
-        const masteredCount = validCards.filter((_, i) => masteredCards[`${lesson.id}-${i}`]).length;
 
         tabBody = `
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs cf-muted">
-              <span>Fiszka ${flashcardIndex + 1} z ${validCards.length} • Opanowano: <strong class="text-emerald-500">${masteredCount}/${validCards.length}</strong></span>
+              <span>Fiszka ${flashcardIndex + 1} / ${validCards.length}</span>
               <div class="flex gap-1.5">
                 <button onclick="flashcardIndex = (flashcardIndex - 1 + ${validCards.length}) % ${validCards.length}; flashcardFlipped = false; renderPlayer()"
                   class="px-3 py-1 rounded-lg border cf-surface-2">← Poprzednia</button>
@@ -1399,46 +1621,42 @@
             </div>
 
             <button type="button" onclick="flashcardFlipped = !flashcardFlipped; renderPlayer()"
-              class="w-full min-h-[190px] cf-surface-2 border-2 rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-2 transition">
+              class="w-full min-h-[180px] cf-surface-2 border-2 rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-2 transition">
               <span class="text-[11px] font-bold uppercase tracking-wider cf-muted">
-                ${flashcardFlipped ? 'Tył fiszki (kliknij, aby zobaczyć przód)' : 'Przód fiszki (kliknij, aby odwrócić)'}
+                ${flashcardFlipped ? '🔄 Tył fiszki (kliknij, aby odwrócić)' : '🔄 Przód fiszki (kliknij, aby zobaczyć odpowiedź)'}
               </span>
               <div class="text-lg sm:text-xl font-extrabold">
-                ${escapeHtml(flashcardFlipped ? (card.back || 'Brak treści') : (card.front || 'Brak treści'))}
+                ${escapeHtml(flashcardFlipped ? card.back : card.front)}
               </div>
-              ${isMastered ? `<span class="text-[11px] font-bold text-emerald-500">Oznaczona jako: Umiem ✓</span>` : ''}
+              ${isMastered ? `<span class="text-xs font-bold text-emerald-500">✅ Oznaczona: Umiem</span>` : ''}
             </button>
 
-            <div class="flex flex-wrap gap-2">
+            <div class="flex gap-2">
               <button type="button" onclick="markFlashcardStatus('${cardKey}', true)"
-                class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl transition">
-                Umiem ✓
+                class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl">
+                ✅ Umiem
               </button>
               <button type="button" onclick="markFlashcardStatus('${cardKey}', false)"
-                class="flex-1 cf-surface-2 border text-xs font-bold py-2.5 rounded-xl transition">
-                Powtórz później
+                class="flex-1 cf-surface-2 border text-xs font-bold py-2.5 rounded-xl">
+                🔁 Powtórz później
               </button>
             </div>
           </div>
         `;
       } else if (activeLessonTab === 'ebook') {
         tabBody = `
-          <div class="cf-surface-2 border rounded-2xl p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-extrabold">${escapeHtml(lesson.ebookTitle || 'eBook do lekcji')}</h3>
-              ${lesson.ebookUrl ? `<a href="${escapeAttr(lesson.ebookUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">Otwórz PDF / eBook</a>` : ''}
-            </div>
-            <div class="text-sm whitespace-pre-line leading-relaxed border-t pt-4" style="border-color: var(--border-color)">${escapeHtml(lesson.ebookContent || '')}</div>
+          <div class="cf-surface-2 border rounded-2xl p-5 space-y-3">
+            <h3 class="text-lg font-extrabold">${escapeHtml(lesson.ebookTitle || 'eBook')}</h3>
+            ${lesson.ebookUrl ? `<a href="${escapeAttr(lesson.ebookUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">📥 Otwórz PDF / eBook</a>` : ''}
+            <div class="text-sm whitespace-pre-line leading-relaxed pt-2">${escapeHtml(lesson.ebookContent || '')}</div>
           </div>
         `;
       } else if (activeLessonTab === 'presentation') {
         tabBody = `
-          <div class="cf-surface-2 border rounded-2xl p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-extrabold">${escapeHtml(lesson.presentationTitle || 'Prezentacja')}</h3>
-              ${lesson.presentationUrl ? `<a href="${escapeAttr(lesson.presentationUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">Otwórz prezentację</a>` : ''}
-            </div>
-            <div class="text-sm whitespace-pre-line leading-relaxed border-t pt-4" style="border-color: var(--border-color)">${escapeHtml(lesson.presentationNotes || '')}</div>
+          <div class="cf-surface-2 border rounded-2xl p-5 space-y-3">
+            <h3 class="text-lg font-extrabold">${escapeHtml(lesson.presentationTitle || 'Prezentacja')}</h3>
+            ${lesson.presentationUrl ? `<a href="${escapeAttr(lesson.presentationUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">📊 Otwórz prezentację</a>` : ''}
+            <div class="text-sm whitespace-pre-line leading-relaxed pt-2">${escapeHtml(lesson.presentationNotes || '')}</div>
           </div>
         `;
       } else if (activeLessonTab === 'quiz') {
@@ -1446,7 +1664,7 @@
         tabBody = `
           <div class="cf-surface-2 border rounded-2xl p-5 space-y-4">
             <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-text)">
-              ${isMulti ? 'Pytanie wielokrotnego wyboru (zaznacz wszystkie poprawne)' : 'Pytanie testowe'}
+              ${isMulti ? '☑️ Test wielokrotnego wyboru (zaznacz wszystkie poprawne)' : '🔘 Test'}
             </span>
             <p class="font-bold text-base">${escapeHtml(lesson.quizQuestion)}</p>
             <div class="space-y-2">
@@ -1464,29 +1682,25 @@
                 `;
               }).join('')}
             </div>
-            <div class="pt-1">
-              <button type="button" onclick="verifyMultiChoiceQuiz()" class="px-5 py-2.5 rounded-xl cf-accent-bg text-xs sm:text-sm font-bold">
-                Sprawdź odpowiedzi
-              </button>
-              <div id="quiz-feedback"></div>
-            </div>
+            <button type="button" onclick="verifyMultiChoiceQuiz()" class="px-5 py-2.5 rounded-xl cf-accent-bg text-xs sm:text-sm font-bold">
+              Sprawdź odpowiedzi
+            </button>
+            <div id="quiz-feedback"></div>
           </div>
         `;
       } else if (activeLessonTab === 'extras') {
         tabBody = `
           <div class="cf-surface-2 border rounded-2xl p-5 space-y-3">
-            <h3 class="text-base font-extrabold">Dodatkowe materiały</h3>
-            ${lesson.extrasUrl ? `<a href="${escapeAttr(lesson.extrasUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl cf-accent-bg text-xs sm:text-sm font-bold">📎 ${escapeHtml(lesson.extrasTitle || 'Otwórz materiał')}</a>` : `<p class="text-sm font-medium">${escapeHtml(lesson.extrasTitle)}</p>`}
+            <h3 class="text-base font-extrabold">📎 Dodatki</h3>
+            ${lesson.extrasUrl ? `<a href="${escapeAttr(lesson.extrasUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">${escapeHtml(lesson.extrasTitle || 'Otwórz materiał')}</a>` : `<p class="text-sm">${escapeHtml(lesson.extrasTitle)}</p>`}
           </div>
         `;
       } else if (activeLessonTab === 'custom') {
         tabBody = `
-          <div class="cf-surface-2 border rounded-2xl p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-extrabold">${escapeHtml(lesson.customTabTitle)}</h3>
-              ${lesson.customTabUrl ? `<a href="${escapeAttr(lesson.customTabUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">Otwórz link</a>` : ''}
-            </div>
-            <div class="text-sm whitespace-pre-line leading-relaxed">${escapeHtml(lesson.customTabContent || '')}</div>
+          <div class="cf-surface-2 border rounded-2xl p-5 space-y-3">
+            <h3 class="text-lg font-extrabold">${escapeHtml(lesson.customTabTitle)}</h3>
+            ${lesson.customTabUrl ? `<a href="${escapeAttr(lesson.customTabUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl cf-accent-bg text-xs font-bold">🔗 Otwórz link</a>` : ''}
+            <div class="text-sm whitespace-pre-line leading-relaxed pt-2">${escapeHtml(lesson.customTabContent || '')}</div>
           </div>
         `;
       }
@@ -1496,7 +1710,7 @@
           <h2 class="text-xl sm:text-2xl font-extrabold">${escapeHtml(lesson.title)}</h2>
           <button onclick="toggleLessonComplete(${lesson.id})"
             class="px-4 py-2 rounded-xl text-xs font-semibold transition ${isDone ? 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/40' : 'cf-surface-2 border'}">
-            ${isDone ? 'Ukończono ✓' : 'Oznacz jako ukończoną'}
+            ${isDone ? '✅ Ukończono' : 'Oznacz jako ukończoną'}
           </button>
         </div>
 
@@ -1525,40 +1739,33 @@
     // --- CERTIFICATE & EXPORT ---
     function openCertificateModal() {
       const c = getActiveCourse();
+      const allLessons = getCourseLessons(c);
+      const completed = progressMap[c.id] || [];
+      const doneCount = allLessons.filter(l => completed.includes(l.id)).length;
+      const isFull = allLessons.length > 0 && doneCount === allLessons.length;
+      const pct = allLessons.length ? Math.round((doneCount / allLessons.length) * 100) : 0;
+
+      const displayName = currentUser.name || 'Uczeń';
+      document.getElementById('student-name-input').value = displayName;
+      document.getElementById('cert-student-display').textContent = displayName;
       document.getElementById('cert-course-name').textContent = c.title || 'Kurs online';
-      document.getElementById('cert-meta').textContent = `Autor: ${c.author || 'Twórca'} • Data: ${new Date().toLocaleDateString('pl-PL')}`;
+
+      const statusEl = document.getElementById('cert-status-note');
+      if (isFull) {
+        statusEl.textContent = '✅ Kurs ukończony w 100% — certyfikat pełny';
+        statusEl.className = 'text-xs font-bold text-emerald-500';
+      } else {
+        statusEl.textContent = `Podgląd certyfikatu (aktualny postęp kursu: ${pct}%)`;
+        statusEl.className = 'text-xs font-semibold cf-muted';
+      }
+
+      document.getElementById('cert-meta').textContent =
+        `Autor: ${c.author || 'Twórca'} • Poziom: ${c.level || ''} • Data: ${new Date().toLocaleDateString('pl-PL')}`;
       document.getElementById('cert-modal').classList.remove('hidden');
     }
 
     function closeCertificateModal() {
       document.getElementById('cert-modal').classList.add('hidden');
-    }
-
-    function exportActiveCourseJSON() {
-      const c = getActiveCourse();
-      downloadFile(JSON.stringify(c, null, 2), `${slugify(c.title || 'kurs')}.json`, 'application/json');
-    }
-
-    function importCourseJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed.modules)) throw new Error();
-          parsed.id = 'course-' + Date.now();
-          courses.unshift(parsed);
-          activeCourseId = parsed.id;
-          saveAll();
-          setView('editor');
-          alert('Kurs zaimportowany!');
-        } catch {
-          alert('Nieprawidłowy plik JSON.');
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
     }
 
     function exportStandaloneHTML() {
@@ -1637,15 +1844,11 @@
   <\/script>
 </body>
 </html>`;
-      downloadFile(html, `${slugify(c.title || 'kurs')}.html`, 'text/html');
-    }
-
-    function downloadFile(content, filename, mime) {
-      const blob = new Blob([content], { type: mime });
+      const blob = new Blob([html], { type: 'text/html' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = filename;
+      a.download = `${slugify(c.title || 'kurs')}.html`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
@@ -1663,6 +1866,7 @@
       return escapeHtml(str).replace(/"/g, '&quot;');
     }
 
+    updateUserHeaderUI();
     applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
     setView('dashboard');
   </script>
