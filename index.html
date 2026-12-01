@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CourseFlow Studio — Platforma i Kreator Kursów Online</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- GÓRNY PASEK NAWIGACJI -->
+  <header class="border-b border-slate-800/90 bg-slate-900/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="setView('dashboard')" class="flex items-center gap-3 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center font-extrabold text-white shadow-lg shadow-indigo-600/25 group-hover:scale-105 transition">
+          CF
+        </div>
+        <div>
+          <div class="font-bold text-base leading-tight tracking-tight">CourseFlow</div>
+          <div class="text-[11px] text-slate-400">Platforma kursów • 0 zł</div>
+        </div>
+      </button>
+
+      <!-- Nawigacja główna -->
+      <nav class="flex items-center gap-1.5 bg-slate-800/90 p-1 rounded-xl border border-slate-700/70">
+        <button id="nav-dashboard" onclick="setView('dashboard')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition">
+          Moje Kursy
+        </button>
+        <button id="nav-editor" onclick="setView('editor')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition">
+          Edytor Kursu
+        </button>
+        <button id="nav-player" onclick="setView('player')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition">
+          Podgląd Kursanta
+        </button>
+      </nav>
+
+      <!-- Akcje globalne -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="exportStandaloneHTML()" class="px-3 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl transition shadow-sm">
+          Eksportuj stronę kursu (.html)
+        </button>
+        <button onclick="exportActiveCourseJSON()" class="px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition">
+          Zapisz (.json)
+        </button>
+        <label class="px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl cursor-pointer transition">
+          Importuj
+          <input type="file" accept=".json" onchange="importCourseJSON(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- WIDOK 1: KATALOG / MOJE KURSY -->
+  <main id="view-dashboard" class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
+    <section class="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-900 border border-indigo-500/25 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-2.5 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 px-3 py-1 rounded-full">
+          Twoje Centrum Edukacyjne
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Twórz, publikuj i udostępniaj własne kursy online
+        </h1>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Zarządzaj wieloma kursami w jednym miejscu. Buduj lekcje z wideo, zadaniami i quizami, a gotowy kurs pobierz jako samodzielną stronę HTML do wysłania kursantom.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <button onclick="createNewCourse()" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition shadow-lg shadow-indigo-600/25">
+          + Stwórz nowy kurs
+        </button>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white">Twoje projekty kursów (<span id="courses-count">0</span>)</h2>
+        <span class="text-xs text-slate-400">Kliknij kurs, aby go edytować lub uruchomić</span>
+      </div>
+      <div id="courses-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- WIDOK 2: EDYTOR KURSU -->
+  <main id="view-editor" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-7 space-y-6">
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">Ustawienia kursu</h2>
+          <p class="text-xs text-slate-400">Podstawowe informacje widoczne na karcie kursu oraz w panelu kursanta.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="save-status" class="text-xs text-emerald-400">Zapisano automatycznie</span>
+          <button onclick="setView('player')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-600/30 text-xs font-semibold transition">
+            Zobacz jako kursant →
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="md:col-span-2">
+          <label class="block text-xs font-medium text-slate-400 mb-1.5">Tytuł kursu</label>
+          <input id="course-title" type="text" oninput="updateCourseMeta()" placeholder="Np. Od Zera do Pierwszego Klienta"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1.5">Autor / Marka</label>
+          <input id="course-author" type="text" oninput="updateCourseMeta()" placeholder="Twoje imię lub nazwa"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500" />
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1.5">Kategoria</label>
+          <input id="course-category" type="text" oninput="updateCourseMeta()" placeholder="Np. Biznes, Programowanie, Design"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1.5">Poziom</label>
+          <select id="course-level" onchange="updateCourseMeta()"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+            <option value="Dla początkujących">Dla początkujących</option>
+            <option value="Średniozaawansowany">Średniozaawansowany</option>
+            <option value="Zaawansowany">Zaawansowany</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1.5">Motyw kolorystyczny karty</label>
+          <select id="course-theme" onchange="updateCourseMeta()"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+            <option value="from-indigo-600 to-violet-700">Indygo / Fiolet</option>
+            <option value="from-emerald-600 to-teal-700">Szmaragd / Morski</option>
+            <option value="from-amber-500 to-orange-600">Złoty / Pomarańczowy</option>
+            <option value="from-rose-600 to-pink-700">Malinowy / Róż</option>
+            <option value="from-sky-600 to-blue-700">Błękitny / Niebieski</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-slate-400 mb-1.5">Opis kursu</label>
+        <textarea id="course-desc" rows="2" oninput="updateCourseMeta()" placeholder="Krótki opis czego nauczy się uczestnik..."
+          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">Program kursu (Moduły i Lekcje)</h2>
+          <p class="text-xs text-slate-400">Dodawaj moduły, wklejaj linki z YouTube, materiały i pytania sprawdzające.</p>
+        </div>
+        <button onclick="addModule()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition shadow-lg shadow-indigo-600/20">
+          + Dodaj moduł
+        </button>
+      </div>
+
+      <div id="modules-container" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <!-- WIDOK 3: ODTWARZACZ KURSANTA -->
+  <main id="view-player" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-7">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+          <div id="player-banner" class="h-24 bg-gradient-to-r from-indigo-600 to-violet-700 p-4 flex items-end justify-between">
+            <span id="player-category" class="text-[11px] font-bold uppercase tracking-wider bg-black/35 backdrop-blur px-2.5 py-1 rounded-full text-white"></span>
+            <span id="player-level" class="text-[11px] font-medium bg-black/35 backdrop-blur px-2.5 py-1 rounded-full text-white"></span>
+          </div>
+          <div class="p-5 space-y-3">
+            <h1 id="player-title" class="text-xl font-extrabold leading-snug"></h1>
+            <p id="player-author" class="text-xs text-slate-400"></p>
+            <p id="player-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+
+            <div class="pt-2 space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-400 font-medium">Twój postęp</span>
+                <span id="progress-text" class="font-bold text-emerald-400">0%</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="certificate-box" class="hidden pt-3 border-t border-slate-800">
+              <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-3.5 space-y-2">
+                <div class="text-xs font-bold text-emerald-300">Gratulacje! Kurs ukończony w 100%</div>
+                <button onclick="openCertificateModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold py-2 rounded-lg transition">
+                  Odbierz certyfikat ukończenia
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="player-sidebar" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4 max-h-[60vh] overflow-y-auto scrollbar-thin"></div>
+      </aside>
+
+      <section class="lg:col-span-8">
+        <div id="lesson-player" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL CERTYFIKATU -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 text-center">
+      <div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Certyfikat Ukończenia</div>
+      <h3 class="text-2xl font-extrabold">Potwierdzenie Ukończenia Kursu</h3>
+      <p id="cert-course-name" class="text-lg font-semibold text-indigo-300"></p>
+      <div class="py-3 border-y border-slate-800 space-y-1">
+        <div class="text-xs text-slate-400">Imię i nazwisko kursanta:</div>
+        <input id="student-name-input" type="text" placeholder="Wpisz swoje imię i nazwisko"
+          oninput="document.getElementById('cert-student-display').textContent = this.value || 'Kursant'"
+          class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-center text-sm mt-1" />
+        <div id="cert-student-display" class="text-xl font-bold text-white pt-2">Kursant</div>
+      </div>
+      <p id="cert-meta" class="text-xs text-slate-400"></p>
+      <div class="flex justify-center gap-3 pt-2">
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold">
+          Drukuj / Zapisz PDF
+        </button>
+        <button onclick="closeCertificateModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium">
+          Zamknij
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COURSES_KEY = 'courseflow_v3_courses';
+    const ACTIVE_COURSE_KEY = 'courseflow_v3_active_id';
+    const PROGRESS_KEY = 'courseflow_v3_progress';
+    const NOTES_KEY = 'courseflow_v3_notes';
+
+    const starterCourses = [
+      {
+        id: 'course-1',
+        title: 'Od Pomysłu do Pierwszego Produktu Online',
+        author: 'CourseFlow Academy',
+        category: 'Biznes Online',
+        level: 'Dla początkujących',
+        theme: 'from-indigo-600 to-violet-700',
+        description: 'Praktyczny kurs krok po kroku: jak zaplanować, nagrać i udostępnić własny kurs lub poradnik bez budżetu.',
+        modules: [
+          {
+            id: 101,
+            title: 'Moduł 1: Fundamenty projektu',
+            lessons: [
+              {
+                id: 1001,
+                title: 'Lekcja 1: Wybór tematu i grupy odbiorców',
+                videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                content: 'Najlepsze kursy rozwiązują jeden konkretny problem.\n\n• Zdefiniuj punkt startowy kursanta.\n• Określ rezultat po ukończeniu materiału.\n• Podziel cały proces na 3-5 logicznych modułów.',
+                task: 'Zapisz w notatniku jedno zdanie: "Po tym kursie uczestnik będzie potrafił..."',
+                resourceLabel: 'Szablon planu kursu (Google Docs)',
+                resourceUrl: 'https://docs.google.com',
+                quizQuestion: 'Co decyduje o wartości kursu online?',
+                quizOptions: ['Konkretny rezultat dla kursanta', 'Jak największa liczba godzin nagrań'],
+                quizCorrect: 0
+              },
+              {
+                id: 1002,
+                title: 'Lekcja 2: Tworzenie angażujących lekcji',
+                videoUrl: '',
+                content: 'Krótka lekcja + zadanie praktyczne daje znacznie lepsze efekty niż długi wykład teoretyczny.',
+                task: 'Dodaj do każdej lekcji jedno krótkie ćwiczenie do wykonania od razu.',
+                resourceLabel: '',
+                resourceUrl: '',
+                quizQuestion: 'Ile głównych wątków powinna mieć pojedyncza lekcja?',
+                quizOptions: ['Jeden konkretny wątek', 'Kilka niezwiązanych tematów naraz'],
+                quizCorrect: 0
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let courses = loadStorage(COURSES_KEY, starterCourses);
+    if (!Array.isArray(courses) || courses.length === 0) {
+      courses = structuredClone(starterCourses);
+    }
+    let activeCourseId = localStorage.getItem(ACTIVE_COURSE_KEY) || courses[0].id;
+    if (!courses.some(c => c.id === activeCourseId)) {
+      activeCourseId = courses[0].id;
+    }
+
+    let progressMap = loadStorage(PROGRESS_KEY, {});
+    let notesMap = loadStorage(NOTES_KEY, {});
+    let activeLessonId = null;
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : structuredClone(fallback);
+      } catch {
+        return structuredClone(fallback);
+      }
+    }
+
+    function saveAll() {
+      localStorage.setItem(COURSES_KEY, JSON.stringify(courses));
+      localStorage.setItem(ACTIVE_COURSE_KEY, activeCourseId);
+      const st = document.getElementById('save-status');
+      if (st) st.textContent = 'Zapisano przed chwilą';
+    }
+
+    function getActiveCourse() {
+      return courses.find(c => c.id === activeCourseId) || courses[0];
+    }
+
+    function setView(viewName) {
+      ['dashboard', 'editor', 'player'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+        const btn = document.getElementById(`nav-${v}`);
+        if (v === viewName) {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition';
+        }
+      });
+
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'editor') renderEditor();
+      if (viewName === 'player') {
+        const c = getActiveCourse();
+        const flat = getCourseLessons(c);
+        if (!flat.some(l => l.id === activeLessonId)) {
+          activeLessonId = flat[0]?.id || null;
+        }
+        renderPlayer();
+      }
+    }
+
+    function getCourseLessons(course) {
+      return (course.modules || []).flatMap(m => m.lessons || []);
+    }
+
+    function renderDashboard() {
+      document.getElementById('courses-count').textContent = courses.length;
+      const grid = document.getElementById('courses-grid');
+      grid.innerHTML = courses.map(c => {
+        const lessons = getCourseLessons(c);
+        const done = (progressMap[c.id] || []).filter(id => lessons.some(l => l.id === id)).length;
+        const pct = lessons.length ? Math.round((done / lessons.length) * 100) : 0;
+
+        return `
+          <article class="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl overflow-hidden flex flex-col justify-between transition group">
+            <div>
+              <div class="h-28 bg-gradient-to-r ${c.theme || 'from-indigo-600 to-violet-700'} p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider bg-black/35 backdrop-blur px-2.5 py-0.5 rounded-full text-white">
+                    ${escapeHtml(c.category || 'Kurs')}
+                  </span>
+                  <span class="text-[11px] font-medium bg-black/35 backdrop-blur px-2.5 py-0.5 rounded-full text-white">
+                    ${lessons.length} lekcji
+                  </span>
+                </div>
+                <div class="text-xs text-white/90 font-medium truncate">${escapeHtml(c.author || 'Autor')}</div>
+              </div>
+
+              <div class="p-5 space-y-2.5">
+                <h3 class="font-extrabold text-base text-white line-clamp-2">${escapeHtml(c.title || 'Bez tytułu')}</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">${escapeHtml(c.description || 'Brak opisu kursu.')}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 space-y-3">
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] text-slate-400">
+                  <span>Postęp</span>
+                  <span>${pct}%</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full" style="width: ${pct}%"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <button onclick="openCourseInPlayer('${c.id}')" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold py-2 rounded-xl transition">
+                  Otwórz kurs
+                </button>
+                <button onclick="openCourseInEditor('${c.id}')" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-xl border border-slate-700 transition">
+                  Edytuj
+                </button>
+                <button onclick="duplicateCourse('${c.id}')" title="Duplikuj kurs" class="px-2.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-xl border border-slate-700 transition">
+                  ⧉
+                </button>
+                ${courses.length > 1 ? `
+                  <button onclick="deleteCourse('${c.id}')" title="Usuń kurs" class="px-2.5 py-2 bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 text-xs rounded-xl border border-rose-900/40 transition">
+                    ✕
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function createNewCourse() {
+      const id = 'course-' + Date.now();
+      courses.unshift({
+        id,
+        title: 'Nowy Kurs Online',
+        author: 'Twórca',
+        category: 'Edukacja',
+        level: 'Dla początkujących',
+        theme: 'from-indigo-600 to-violet-700',
+        description: 'Krótki opis nowego programu edukacyjnego.',
+        modules: [
+          {
+            id: Date.now() + 1,
+            title: 'Moduł 1: Wprowadzenie',
+            lessons: [
+              {
+                id: Date.now() + 2,
+                title: 'Lekcja 1: Start',
+                videoUrl: '',
+                content: 'Wpisz treść pierwszej lekcji...',
+                task: '',
+                resourceLabel: '',
+                resourceUrl: '',
+                quizQuestion: '',
+                quizOptions: ['Odpowiedź A', 'Odpowiedź B'],
+                quizCorrect: 0
+              }
+            ]
+          }
+        ]
+      });
+      activeCourseId = id;
+      saveAll();
+      setView('editor');
+    }
+
+    function openCourseInEditor(id) {
+      activeCourseId = id;
+      saveAll();
+      setView('editor');
+    }
+
+    function openCourseInPlayer(id) {
+      activeCourseId = id;
+      activeLessonId = null;
+      saveAll();
+      setView('player');
+    }
+
+    function duplicateCourse(id) {
+      const orig = courses.find(c => c.id === id);
+      if (!orig) return;
+      const copy = structuredClone(orig);
+      copy.id = 'course-' + Date.now();
+      copy.title = `${copy.title} (Kopia)`;
+      courses.unshift(copy);
+      saveAll();
+      renderDashboard();
+    }
+
+    function deleteCourse(id) {
+      if (courses.length <= 1) return;
+      courses = courses.filter(c => c.id !== id);
+      if (activeCourseId === id) activeCourseId = courses[0].id;
+      saveAll();
+      renderDashboard();
+    }
+
+    function updateCourseMeta() {
+      const c = getActiveCourse();
+      c.title = document.getElementById('course-title').value;
+      c.author = document.getElementById('course-author').value;
+      c.category = document.getElementById('course-category').value;
+      c.level = document.getElementById('course-level').value;
+      c.theme = document.getElementById('course-theme').value;
+      c.description = document.getElementById('course-desc').value;
+      saveAll();
+    }
+
+    function addModule() {
+      const c = getActiveCourse();
+      c.modules.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        title: `Moduł ${c.modules.length + 1}: Nowy dział`,
+        lessons: []
+      });
+      saveAll();
+      renderEditor();
+    }
+
+    function moveModule(idx, dir) {
+      const c = getActiveCourse();
+      const target = idx + dir;
+      if (target < 0 || target >= c.modules.length) return;
+      const [item] = c.modules.splice(idx, 1);
+      c.modules.splice(target, 0, item);
+      saveAll();
+      renderEditor();
+    }
+
+    function deleteModule(idx) {
+      const c = getActiveCourse();
+      c.modules.splice(idx, 1);
+      saveAll();
+      renderEditor();
+    }
+
+    function updateModuleTitle(idx, val) {
+      getActiveCourse().modules[idx].title = val;
+      saveAll();
+    }
+
+    function addLesson(mIdx) {
+      const c = getActiveCourse();
+      c.modules[mIdx].lessons.push({
+        id: Date.now() + Math.floor(Math.random() * 10000),
+        title: `Lekcja ${c.modules[mIdx].lessons.length + 1}`,
+        videoUrl: '',
+        content: '',
+        task: '',
+        resourceLabel: '',
+        resourceUrl: '',
+        quizQuestion: '',
+        quizOptions: ['Opcja A', 'Opcja B'],
+        quizCorrect: 0
+      });
+      saveAll();
+      renderEditor();
+    }
+
+    function moveLesson(mIdx, lIdx, dir) {
+      const lessons = getActiveCourse().modules[mIdx].lessons;
+      const target = lIdx + dir;
+      if (target < 0 || target >= lessons.length) return;
+      const [item] = lessons.splice(lIdx, 1);
+      lessons.splice(target, 0, item);
+      saveAll();
+      renderEditor();
+    }
+
+    function deleteLesson(mIdx, lIdx) {
+      getActiveCourse().modules[mIdx].lessons.splice(lIdx, 1);
+      saveAll();
+      renderEditor();
+    }
+
+    function updateLesson(mIdx, lIdx, field, val) {
+      getActiveCourse().modules[mIdx].lessons[lIdx][field] = val;
+      saveAll();
+    }
+
+    function updateQuizOption(mIdx, lIdx, oIdx, val) {
+      getActiveCourse().modules[mIdx].lessons[lIdx].quizOptions[oIdx] = val;
+      saveAll();
+    }
+
+    function insertSnippet(mIdx, lIdx, snippet) {
+      const textarea = document.getElementById(`content-${mIdx}-${lIdx}`);
+      if (!textarea) return;
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const current = textarea.value;
+      const updated = current.slice(0, start) + snippet + current.slice(end);
+      textarea.value = updated;
+      updateLesson(mIdx, lIdx, 'content', updated);
+      textarea.focus();
+    }
+
+    function renderEditor() {
+      const c = getActiveCourse();
+      document.getElementById('course-title').value = c.title || '';
+      document.getElementById('course-author').value = c.author || '';
+      document.getElementById('course-category').value = c.category || '';
+      document.getElementById('course-level').value = c.level || 'Dla początkujących';
+      document.getElementById('course-theme').value = c.theme || 'from-indigo-600 to-violet-700';
+      document.getElementById('course-desc').value = c.description || '';
+
+      const container = document.getElementById('modules-container');
+      container.innerHTML = '';
+
+      (c.modules || []).forEach((mod, mIdx) => {
+        const modCard = document.createElement('div');
+        modCard.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4';
+
+        const lessonsHtml = (mod.lessons || []).map((les, lIdx) => `
+          <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <input type="text" value="${escapeAttr(les.title)}"
+                oninput="updateLesson(${mIdx}, ${lIdx}, 'title', this.value)"
+                placeholder="Tytuł lekcji"
+                class="flex-1 min-w-[200px] bg-slate-900 border border-slate-700/80 rounded-lg px-3 py-1.5 text-sm font-semibold focus:outline-none focus:border-indigo-500" />
+              <div class="flex items-center gap-1">
+                <button onclick="moveLesson(${mIdx}, ${lIdx}, -1)" class="px-2 py-1 text-xs bg-slate-900 hover:bg-slate-800 rounded-lg border border-slate-800">↑</button>
+                <button onclick="moveLesson(${mIdx}, ${lIdx}, 1)" class="px-2 py-1 text-xs bg-slate-900 hover:bg-slate-800 rounded-lg border border-slate-800">↓</button>
+                <button onclick="deleteLesson(${mIdx}, ${lIdx})" class="px-2.5 py-1 text-xs text-rose-400 hover:bg-rose-950/50 rounded-lg">Usuń</button>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Link wideo YouTube</label>
+                <input type="text" value="${escapeAttr(les.videoUrl)}"
+                  oninput="updateLesson(${mIdx}, ${lIdx}, 'videoUrl', this.value)"
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Zadanie praktyczne dla kursanta</label>
+                <input type="text" value="${escapeAttr(les.task || '')}"
+                  oninput="updateLesson(${mIdx}, ${lIdx}, 'task', this.value)"
+                  placeholder="Np. Wykonaj pierwszy szkic..."
+                  class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-[11px] text-slate-400">Treść lekcji</label>
+                <div class="flex gap-1">
+                  <button type="button" onclick="insertSnippet(${mIdx}, ${lIdx}, '\\n• ')" class="px-2 py-0.5 text-[11px] bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded">• Lista</button>
+                  <button type="button" onclick="insertSnippet(${mIdx}, ${lIdx}, '\\n---\\n')" class="px-2 py-0.5 text-[11px] bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded">Linia</button>
+                  <button type="button" onclick="insertSnippet(${mIdx}, ${lIdx}, '\\nWSKAZÓWKA: ')" class="px-2 py-0.5 text-[11px] bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded">Wskazówka</button>
+                </div>
+              </div>
+              <textarea id="content-${mIdx}-${lIdx}" rows="3" oninput="updateLesson(${mIdx}, ${lIdx}, 'content', this.value)"
+                placeholder="Wpisz treść lekcji..."
+                class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs leading-relaxed focus:outline-none focus:border-indigo-500">${escapeHtml(les.content || '')}</textarea>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Nazwa załącznika / linku (opcjonalnie)</label>
+                <input type="text" value="${escapeAttr(les.resourceLabel || '')}"
+                  oninput="updateLesson(${mIdx}, ${lIdx}, 'resourceLabel', this.value)"
+                  placeholder="Np. Pobierz checklistę PDF"
+                  class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Adres URL załącznika (Google Drive, PDF itp.)</label>
+                <input type="text" value="${escapeAttr(les.resourceUrl || '')}"
+                  oninput="updateLesson(${mIdx}, ${lIdx}, 'resourceUrl', this.value)"
+                  placeholder="https://..."
+                  class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800/80 space-y-2">
+              <div class="text-[11px] font-semibold text-indigo-400">Mini-quiz (zaznacz poprawną odpowiedź)</div>
+              <input type="text" value="${escapeAttr(les.quizQuestion || '')}"
+                oninput="updateLesson(${mIdx}, ${lIdx}, 'quizQuestion', this.value)"
+                placeholder="Pytanie kontrolne..."
+                class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-indigo-500" />
+              <div class="grid sm:grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5">
+                  <input type="radio" name="correct-${les.id}" ${les.quizCorrect === 0 ? 'checked' : ''}
+                    onchange="updateLesson(${mIdx}, ${lIdx}, 'quizCorrect', 0)" />
+                  <input type="text" value="${escapeAttr(les.quizOptions?.[0] || '')}"
+                    oninput="updateQuizOption(${mIdx}, ${lIdx}, 0, this.value)"
+                    placeholder="Odpowiedź A"
+                    class="w-full bg-transparent text-xs focus:outline-none" />
+                </label>
+                <label class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5">
+                  <input type="radio" name="correct-${les.id}" ${les.quizCorrect === 1 ? 'checked' : ''}
+                    onchange="updateLesson(${mIdx}, ${lIdx}, 'quizCorrect', 1)" />
+                  <input type="text" value="${escapeAttr(les.quizOptions?.[1] || '')}"
+                    oninput="updateQuizOption(${mIdx}, ${lIdx}, 1, this.value)"
+                    placeholder="Odpowiedź B"
+                    class="w-full bg-transparent text-xs focus:outline-none" />
+                </label>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        modCard.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <input type="text" value="${escapeAttr(mod.title)}"
+              oninput="updateModuleTitle(${mIdx}, this.value)"
+              class="flex-1 min-w-[220px] bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 font-bold text-sm focus:outline-none focus:border-indigo-500" />
+            <div class="flex items-center gap-1.5">
+              <button onclick="moveModule(${mIdx}, -1)" class="px-2.5 py-1.5 text-xs bg-slate-800 hover:bg-slate-700 rounded-xl border border-slate-700">↑</button>
+              <button onclick="moveModule(${mIdx}, 1)" class="px-2.5 py-1.5 text-xs bg-slate-800 hover:bg-slate-700 rounded-xl border border-slate-700">↓</button>
+              <button onclick="deleteModule(${mIdx})" class="px-3 py-1.5 text-xs bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 rounded-xl border border-rose-900/50">
+                Usuń moduł
+              </button>
+            </div>
+          </div>
+          <div class="space-y-3 pl-0 sm:pl-4 sm:border-l-2 border-slate-800">
+            ${lessonsHtml}
+            <button onclick="addLesson(${mIdx})" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 hover:text-indigo-300 py-1.5">
+              + Dodaj lekcję do modułu
+            </button>
+          </div>
+        `;
+        container.appendChild(modCard);
+      });
+    }
+
+    function getYouTubeEmbed(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?\/]+)/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+    }
+
+    function toggleLessonComplete(lessonId) {
+      const c = getActiveCourse();
+      const list = progressMap[c.id] || [];
+      if (list.includes(lessonId)) {
+        progressMap[c.id] = list.filter(x => x !== lessonId);
+      } else {
+        progressMap[c.id] = [...list, lessonId];
+      }
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressMap));
+      renderPlayer();
+    }
+
+    function saveNote(lessonId, val) {
+      notesMap[lessonId] = val;
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notesMap));
+    }
+
+    function checkQuiz(selected, correct) {
+      const fb = document.getElementById('quiz-feedback');
+      if (!fb) return;
+      if (selected === correct) {
+        fb.textContent = 'Poprawna odpowiedź!';
+        fb.className = 'text-xs font-semibold text-emerald-400 pt-1';
+      } else {
+        fb.textContent = 'Niepoprawnie — spróbuj jeszcze raz.';
+        fb.className = 'text-xs font-semibold text-rose-400 pt-1';
+      }
+    }
+
+    function renderPlayer() {
+      const c = getActiveCourse();
+      const banner = document.getElementById('player-banner');
+      banner.className = `h-24 bg-gradient-to-r ${c.theme || 'from-indigo-600 to-violet-700'} p-4 flex items-end justify-between`;
+      document.getElementById('player-category').textContent = c.category || 'Kurs';
+      document.getElementById('player-level').textContent = c.level || '';
+      document.getElementById('player-title').textContent = c.title || 'Bez tytułu';
+      document.getElementById('player-author').textContent = c.author ? `Autor: ${c.author}` : '';
+      document.getElementById('player-desc').textContent = c.description || '';
+
+      const allLessons = getCourseLessons(c);
+      const completed = progressMap[c.id] || [];
+      const doneCount = allLessons.filter(l => completed.includes(l.id)).length;
+      const pct = allLessons.length ? Math.round((doneCount / allLessons.length) * 100) : 0;
+
+      document.getElementById('progress-text').textContent = `${pct}% (${doneCount}/${allLessons.length})`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('certificate-box').classList.toggle('hidden', !(allLessons.length > 0 && doneCount === allLessons.length));
+
+      const sidebar = document.getElementById('player-sidebar');
+      sidebar.innerHTML = (c.modules || []).map(mod => `
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">${escapeHtml(mod.title)}</div>
+          <div class="space-y-1">
+            ${(mod.lessons || []).map(les => {
+              const isAct = les.id === activeLessonId;
+              const isDone = completed.includes(les.id);
+              return `
+                <button onclick="activeLessonId = ${les.id}; renderPlayer()"
+                  class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center justify-between gap-2 transition ${isAct ? 'bg-indigo-600 text-white font-semibold' : 'hover:bg-slate-800/80 text-slate-300'}">
+                  <span class="truncate">${escapeHtml(les.title)}</span>
+                  <span class="shrink-0 text-xs">${isDone ? '✓' : '○'}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const player = document.getElementById('lesson-player');
+      const lesson = allLessons.find(l => l.id === activeLessonId);
+      if (!lesson) {
+        player.innerHTML = `<p class="text-slate-400 text-sm">Brak lekcji w tym kursie. Dodaj lekcję w zakładce Edytor Kursu.</p>`;
+        return;
+      }
+
+      const embed = getYouTubeEmbed(lesson.videoUrl);
+      const isDone = completed.includes(lesson.id);
+      const idx = allLessons.findIndex(l => l.id === lesson.id);
+      const nextLesson = idx >= 0 && idx + 1 < allLessons.length ? allLessons[idx + 1] : null;
+
+      player.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold">${escapeHtml(lesson.title)}</h2>
+          <button onclick="toggleLessonComplete(${lesson.id})"
+            class="px-4 py-2 rounded-xl text-xs font-semibold transition ${isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 hover:bg-slate-700 text-white'}">
+            ${isDone ? 'Ukończono ✓' : 'Oznacz jako ukończoną'}
+          </button>
+        </div>
+
+        ${embed ? `
+          <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800">
+            <iframe class="w-full h-full" src="${embed}" frameborder="0" allowfullscreen></iframe>
+          </div>
+        ` : ''}
+
+        <div class="text-slate-200 text-sm sm:text-base whitespace-pre-line leading-relaxed">
+          ${escapeHtml(lesson.content || 'Brak opisu dla tej lekcji.')}
+        </div>
+
+        ${lesson.resourceUrl ? `
+          <div>
+            <a href="${escapeAttr(lesson.resourceUrl)}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-indigo-300 transition">
+              📎 ${escapeHtml(lesson.resourceLabel || 'Otwórz materiał dodatkowy')}
+            </a>
+          </div>
+        ` : ''}
+
+        ${lesson.task ? `
+          <div class="bg-indigo-950/40 border border-indigo-500/25 rounded-xl p-4 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-300">Zadanie praktyczne</div>
+            <p class="text-sm text-slate-200">${escapeHtml(lesson.task)}</p>
+          </div>
+        ` : ''}
+
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Notatki kursanta</label>
+          <textarea rows="3" oninput="saveNote(${lesson.id}, this.value)"
+            placeholder="Zapisz swoje przemyślenia z tej lekcji..."
+            class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-indigo-500">${escapeHtml(notesMap[lesson.id] || '')}</textarea>
+        </div>
+
+        ${lesson.quizQuestion ? `
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-400">Sprawdź wiedzę</div>
+            <p class="font-semibold text-sm sm:text-base">${escapeHtml(lesson.quizQuestion)}</p>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              ${(lesson.quizOptions || []).map((opt, oIdx) => `
+                <button onclick="checkQuiz(${oIdx}, ${Number(lesson.quizCorrect || 0)})"
+                  class="text-left px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm transition">
+                  ${escapeHtml(opt)}
+                </button>
+              `).join('')}
+            </div>
+            <div id="quiz-feedback"></div>
+          </div>
+        ` : ''}
+
+        <div class="flex justify-end pt-2">
+          ${nextLesson ? `
+            <button onclick="activeLessonId = ${nextLesson.id}; renderPlayer()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold transition">
+              Następna lekcja →
+            </button>
+          ` : `<span class="text-xs text-slate-400">Koniec programu kursu.</span>`}
+        </div>
+      `;
+    }
+
+    function openCertificateModal() {
+      const c = getActiveCourse();
+      document.getElementById('cert-course-name').textContent = c.title || 'Kurs online';
+      document.getElementById('cert-meta').textContent = `Autor: ${c.author || 'Twórca'} • Data: ${new Date().toLocaleDateString('pl-PL')}`;
+      document.getElementById('cert-modal').classList.remove('hidden');
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('cert-modal').classList.add('hidden');
+    }
+
+    function exportActiveCourseJSON() {
+      const c = getActiveCourse();
+      downloadFile(JSON.stringify(c, null, 2), `${slugify(c.title || 'kurs')}.json`, 'application/json');
+    }
+
+    function importCourseJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.modules)) throw new Error();
+          parsed.id = 'course-' + Date.now();
+          courses.unshift(parsed);
+          activeCourseId = parsed.id;
+          saveAll();
+          setView('editor');
+          alert('Kurs zaimportowany jako nowy projekt!');
+        } catch {
+          alert('Nieprawidłowy plik kursu JSON.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function exportStandaloneHTML() {
+      const c = getActiveCourse();
+      const payload = JSON.stringify(c).replace(/<\/script>/gi, '<\\/script>');
+      const html = `<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(c.title || 'Kurs Online')}</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-8 grid lg:grid-cols-12 gap-6">
+    <aside class="lg:col-span-4 space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+        <div class="h-20 bg-gradient-to-r ${c.theme || 'from-indigo-600 to-violet-700'} p-4 flex items-end">
+          <span class="text-xs font-bold uppercase bg-black/35 px-2.5 py-0.5 rounded-full">${escapeHtml(c.category || 'Kurs')}</span>
+        </div>
+        <div class="p-5 space-y-2">
+          <h1 class="text-xl font-extrabold">${escapeHtml(c.title || 'Kurs')}</h1>
+          <div class="text-xs text-slate-400">${escapeHtml(c.author || '')}</div>
+          <p class="text-sm text-slate-300 pt-1">${escapeHtml(c.description || '')}</p>
+        </div>
+      </div>
+      <div id="nav" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4"></div>
+    </aside>
+    <main id="view" class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5"></main>
+  </div>
+  <script>
+    const data = ${payload};
+    const flat = (data.modules || []).flatMap(m => m.lessons || []);
+    let current = flat[0]?.id || null;
+    function yt(u) {
+      if (!u) return null;
+      const m = u.match(/(?:youtu\\.be\\/|youtube\\.com\\/(?:watch\\?v=|embed\\/|shorts\\/))([^&?\\/]+)/);
+      return m ? 'https://www.youtube.com/embed/' + m[1] : null;
+    }
+    function render() {
+      document.getElementById('nav').innerHTML = (data.modules || []).map(m => \`
+        <div class="space-y-1">
+          <div class="text-xs font-bold text-slate-400 uppercase">\${m.title}</div>
+          \${(m.lessons || []).map(l => \`
+            <button onclick="current=\${l.id};render()" class="w-full text-left px-3 py-2 rounded-xl text-sm \${l.id===current?'bg-indigo-600 text-white':'hover:bg-slate-800 text-slate-300'}">\${l.title}</button>
+          \`).join('')}
+        </div>
+      \`).join('');
+      const les = flat.find(l => l.id === current);
+      if (!les) return;
+      const emb = yt(les.videoUrl);
+      document.getElementById('view').innerHTML = \`
+        <h2 class="text-2xl font-extrabold border-b border-slate-800 pb-3">\${les.title}</h2>
+        \${emb ? \`<div class="aspect-video rounded-xl overflow-hidden bg-black"><iframe class="w-full h-full" src="\${emb}" allowfullscreen></iframe></div>\` : ''}
+        <div class="whitespace-pre-line text-slate-200 leading-relaxed">\${les.content || ''}</div>
+        \${les.resourceUrl ? \`<div><a href="\${les.resourceUrl}" target="_blank" class="inline-block px-4 py-2 rounded-xl bg-slate-800 text-indigo-300 text-sm font-semibold">📎 \${les.resourceLabel || 'Materiał dodatkowy'}</a></div>\` : ''}
+        \${les.task ? \`<div class="bg-indigo-950/40 border border-indigo-500/25 rounded-xl p-4 text-sm"><strong>Zadanie:</strong> \${les.task}</div>\` : ''}
+      \`;
+    }
+    render();
+  <\/script>
+</body>
+</html>`;
+      downloadFile(html, `${slugify(c.title || 'kurs')}.html`, 'text/html');
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function slugify(str) {
+      return String(str).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'kurs';
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, '&quot;');
+    }
+
+    setView('dashboard');
+  </script>
+</body>
+</html>
