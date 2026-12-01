@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CourseFlow 6.2 — Logowanie E-mail, Uczeń & Twórca</title>
+  <title>CourseFlow 6.3 — Strona Główna, Kod E-mail, Gmail & Apple</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -129,22 +129,22 @@
   <!-- GÓRNY PASEK NAWIGACJI -->
   <header class="cf-surface border-b backdrop-blur sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <button type="button" onclick="handleBrandClick()" class="flex items-center gap-3 text-left group">
+      <button type="button" onclick="handleBrandClick()" title="Przejdź na stronę główną" class="flex items-center gap-3 text-left group">
         <div id="brand-badge" class="w-10 h-10 rounded-xl cf-accent-bg flex items-center justify-center text-lg font-extrabold shadow-sm group-hover:scale-105 transition">
           🌌
         </div>
         <div>
           <div class="font-bold text-base leading-tight tracking-tight flex items-center gap-1.5">
-            <span>CourseFlow <span class="text-xs font-semibold opacity-75">6.2</span></span>
+            <span>CourseFlow <span class="text-xs font-semibold opacity-75">6.3</span></span>
             <span id="theme-emoji-tag" class="text-sm">⚡</span>
           </div>
-          <div id="session-status-line" class="text-[11px] cf-muted">Zalogowano jako: Uczeń</div>
+          <div id="session-status-line" class="text-[11px] cf-muted">Strona główna • Uczeń</div>
         </div>
       </button>
 
       <nav id="main-nav" class="flex items-center gap-1 cf-surface-2 p-1 rounded-xl border">
         <button type="button" id="nav-dashboard" onclick="setView('dashboard')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold cf-accent-bg transition">
-          🏠 Katalog
+          🏠 Strona główna
         </button>
         <button type="button" id="nav-player" onclick="setView('player')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium cf-muted transition">
           🎓 Strona ucznia
@@ -164,7 +164,7 @@
         </select>
 
         <button type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-xl cf-accent-soft border text-xs font-bold transition">
-          ✉️ <span id="header-role-name">Zaloguj e-mailem</span>
+          ✉️ <span id="header-role-name">Zaloguj</span>
         </button>
 
         <button type="button" onclick="openAuthModal('register')" class="px-3 py-1.5 rounded-xl cf-surface-2 border text-xs font-bold transition">
@@ -184,7 +184,7 @@
       <div class="space-y-1 max-w-4xl">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] font-bold uppercase tracking-wider cf-accent-soft border px-2.5 py-0.5 rounded-full">
-            🤖 AI Poradnik • <span id="advisor-stage-label">Strona ucznia</span>
+            🤖 AI Poradnik • <span id="advisor-stage-label">Strona główna</span>
           </span>
           <span id="advisor-audience-badge" class="text-[11px] font-semibold cf-muted"></span>
           <span id="advisor-style-note" class="text-[11px] font-medium" style="color: var(--accent-text)"></span>
@@ -207,7 +207,7 @@
     </div>
   </section>
 
-  <!-- WIDOK 1: KATALOG KURSÓW -->
+  <!-- WIDOK 1: STRONA GŁÓWNA / KATALOG KURSÓW -->
   <main id="view-dashboard" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
     <section class="cf-hero border rounded-3xl p-6 sm:p-9 space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -216,20 +216,20 @@
             🌌 Dark Aesthetic • Clean Studio
           </span>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Szukaj kursów, ucz się na fiszkach i twórz własne materiały ✨
+            Strona główna — szukaj kursów, ucz się i twórz ✨
           </h1>
           <p class="text-sm sm:text-base cf-muted leading-relaxed">
-            Logowanie i rejestracja odbywają się po samym adresie e-mail — bez haseł. Uczeń od razu przechodzi do nauki i przeglądania kursów, a Twórca ma dostęp do tworzenia.
+            Logowanie przez Gmail, Apple lub dowolny e-mail: dostajesz kod na maila, wpisujesz go na stronie, a potem możesz opcjonalnie ustawić hasło. Kliknięcie ikony w lewym górnym rogu zawsze wraca na stronę główną.
           </p>
           <div class="flex flex-wrap gap-2.5 pt-1">
             <button type="button" onclick="setView('player')" class="px-5 py-2.5 rounded-xl cf-accent-bg font-bold text-sm transition shadow-sm">
-              🎓 Przejdź do strony ucznia
+              🎓 Strona ucznia
             </button>
             <button type="button" id="dashboard-creator-btn" onclick="openAuthModal('login', 'creator')" class="px-4 py-2.5 rounded-xl cf-surface border font-semibold text-sm transition">
               🛠️ Zaloguj jako Twórca
             </button>
             <button type="button" onclick="openAuthModal('register', 'student')" class="px-4 py-2.5 rounded-xl cf-accent-soft border font-semibold text-sm transition">
-              ✉️ Zarejestruj przez e-mail
+              ✉️ Zarejestruj (Gmail / Apple / E-mail)
             </button>
           </div>
         </div>
@@ -472,24 +472,30 @@
     </div>
   </main>
 
-  <!-- MODAL LOGOWANIA I REJESTRACJI PO E-MAILU (BEZ HASEŁ) -->
+  <!-- MODAL LOGOWANIA I REJESTRACJI (GMAIL / APPLE / E-MAIL + KOD + OPCJONALNE HASŁO) -->
   <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="cf-surface border rounded-2xl max-w-md w-full p-6 space-y-4">
+    <div class="cf-surface border rounded-2xl max-w-md w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="auth-modal-title" class="text-lg font-extrabold">✉️ Logowanie przez e-mail</h3>
         <button type="button" onclick="closeLoginModal()" class="text-xs cf-muted px-2.5 py-1 rounded-lg border cf-surface-2">✕</button>
       </div>
 
-      <p class="text-xs cf-muted">
-        Bez haseł — wpisz swój adres e-mail, aby się zalogować lub zarejestrować.
-      </p>
-
       <div class="grid grid-cols-2 gap-1.5 cf-surface-2 p-1 rounded-xl border">
         <button type="button" id="auth-mode-login" onclick="switchAuthMode('login')" class="py-1.5 rounded-lg text-xs font-bold cf-accent-bg transition">
-          Zaloguj e-mailem
+          Zaloguj
         </button>
         <button type="button" id="auth-mode-register" onclick="switchAuthMode('register')" class="py-1.5 rounded-lg text-xs font-bold cf-muted transition">
-          Zarejestruj e-mailem
+          Rejestracja
+        </button>
+      </div>
+
+      <!-- Szybki wybór Gmail / Apple -->
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="quickProviderLogin('gmail')" class="py-2 px-3 rounded-xl border cf-surface-2 text-xs font-bold flex items-center justify-center gap-1.5 transition hover:border-indigo-400">
+          <span>✉️</span> <span>Gmail</span>
+        </button>
+        <button type="button" onclick="quickProviderLogin('apple')" class="py-2 px-3 rounded-xl border cf-surface-2 text-xs font-bold flex items-center justify-center gap-1.5 transition hover:border-indigo-400">
+          <span></span> <span>Apple</span>
         </button>
       </div>
 
@@ -508,12 +514,34 @@
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-medium cf-muted mb-1">Adres e-mail</label>
-          <input id="login-email-input" type="email" placeholder="twoj@email.pl" class="w-full cf-input rounded-xl px-3.5 py-2 text-sm" />
+          <div class="flex gap-2">
+            <input id="login-email-input" type="email" placeholder="twoj@email.pl" class="flex-1 cf-input rounded-xl px-3.5 py-2 text-sm" />
+            <button type="button" onclick="sendEmailVerificationCode()" class="px-3 py-2 rounded-xl cf-accent-soft border text-xs font-bold shrink-0 transition">
+              Wyślij kod
+            </button>
+          </div>
+        </div>
+
+        <!-- Podgląd powiadomienia / kodu wysłanego na maila -->
+        <div id="email-code-banner" class="hidden cf-accent-soft border rounded-xl p-3 space-y-1 text-xs">
+          <div class="font-bold">📩 Wysłano kod na e-mail: <span id="code-target-email"></span></div>
+          <div class="cf-muted">Twój kod weryfikacyjny: <strong id="generated-code-preview" class="text-base tracking-widest" style="color: var(--accent-text)"></strong></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium cf-muted mb-1">Kod z e-maila</label>
+          <input id="login-code-input" type="text" maxlength="8" placeholder="Wpisz 6-cyfrowy kod z maila" class="w-full cf-input rounded-xl px-3.5 py-2 text-sm tracking-wider font-bold" />
         </div>
 
         <div>
           <label class="block text-xs font-medium cf-muted mb-1">Imię lub nazwa (opcjonalnie)</label>
           <input id="login-username-input" type="text" placeholder="Np. Kuba" class="w-full cf-input rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+
+        <!-- Opcjonalne ustawienie hasła po potwierdzeniu maila -->
+        <div>
+          <label class="block text-xs font-medium cf-muted mb-1">Ustaw hasło na maila (opcjonalnie — nie wymagane)</label>
+          <input id="login-password-input" type="password" placeholder="Możesz zostawić puste" class="w-full cf-input rounded-xl px-3.5 py-2 text-sm" />
         </div>
       </div>
 
@@ -521,7 +549,7 @@
 
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl border cf-surface-2 text-xs font-semibold">Anuluj</button>
-        <button type="button" id="auth-submit-btn" onclick="confirmLoginRole()" class="px-5 py-2 rounded-xl cf-accent-bg text-xs font-bold">Kontynuuj</button>
+        <button type="button" id="auth-submit-btn" onclick="confirmLoginRole()" class="px-5 py-2 rounded-xl cf-accent-bg text-xs font-bold">Potwierdź i wejdź</button>
       </div>
     </div>
   </div>
@@ -563,16 +591,16 @@
   </div>
 
   <script>
-    const COURSES_KEY = 'courseflow_v62_courses';
-    const ACTIVE_COURSE_KEY = 'courseflow_v62_active_id';
-    const PROGRESS_KEY = 'courseflow_v62_progress';
-    const NOTES_KEY = 'courseflow_v62_notes';
-    const MASTERED_FLASHCARDS_KEY = 'courseflow_v62_mastered_cards';
-    const UNLOCKED_COURSES_KEY = 'courseflow_v62_unlocked_courses';
-    const THEME_KEY = 'courseflow_v62_theme';
-    const AUDIENCE_KEY = 'courseflow_v62_audience';
-    const USER_KEY = 'courseflow_v62_user';
-    const ACCOUNTS_KEY = 'courseflow_v62_accounts';
+    const COURSES_KEY = 'courseflow_v63_courses';
+    const ACTIVE_COURSE_KEY = 'courseflow_v63_active_id';
+    const PROGRESS_KEY = 'courseflow_v63_progress';
+    const NOTES_KEY = 'courseflow_v63_notes';
+    const MASTERED_FLASHCARDS_KEY = 'courseflow_v63_mastered_cards';
+    const UNLOCKED_COURSES_KEY = 'courseflow_v63_unlocked_courses';
+    const THEME_KEY = 'courseflow_v63_theme';
+    const AUDIENCE_KEY = 'courseflow_v63_audience';
+    const USER_KEY = 'courseflow_v63_user';
+    const ACCOUNTS_KEY = 'courseflow_v63_accounts';
 
     const themeMeta = {
       dark: { emoji: '🌌', accentEmoji: '⚡', label: 'Dark Aesthetic', note: 'Czysty nocny kontrast' },
@@ -585,7 +613,7 @@
       kids: {
         label: 'Dla dzieci',
         dashboard: [
-          '🧸 Wpisz tytuł lub temat w wyszukiwarkę i kliknij „Otwórz kurs”, żeby zacząć naukę!',
+          '🧸 Kliknięcie ikony w lewym górnym rogu zawsze wraca na stronę główną!',
           '🎨 Jasny albo kremowy motyw (☀️ Light / ☕ Cream) daje bardzo przyjemny kontrast.'
         ],
         editor: [
@@ -600,8 +628,8 @@
       teens: {
         label: 'Dla młodzieży',
         dashboard: [
-          '🎧 Szukasz konkretnego kursu? Użyj wyszukiwarki albo filtrów kategorii i odpal widok ucznia.',
-          '⚡ Styl 🌌 Dark albo ✨ Glamour dobrze pasuje do kursów nastawionych na tempo i styl.'
+          '🎧 Ikona w lewym górnym rogu od razu wraca na stronę główną z katalogiem i wyszukiwarką.',
+          '⚡ Możesz zalogować się przez Gmail, Apple albo e-mail kodem, a hasło ustawić opcjonalnie.'
         ],
         editor: [
           '🔥 Dorzuć ściągawkę w 60 sekund i fiszki — puste zakładki ukrywają się same.',
@@ -615,7 +643,7 @@
       adults: {
         label: 'Dla dorosłych',
         dashboard: [
-          '💼 Przeglądaj katalog, filtruj kategorie i otwieraj wybrane kursy bezpośrednio w widoku ucznia.',
+          '💼 Ikona marki w lewym górnym rogu zawsze przenosi na stronę główną.',
           '🛠️ Jako Twórca masz dostęp do edytora kursów oraz eksportu do osobnego pliku HTML.'
         ],
         editor: [
@@ -888,16 +916,18 @@
     if (!courses.some(c => c.id === activeCourseId)) activeCourseId = courses[0].id;
 
     let accountsMap = loadStorage(ACCOUNTS_KEY, {});
-    let currentUser = loadStorage(USER_KEY, { role: 'student', name: 'Uczeń', email: '' });
+    let currentUser = loadStorage(USER_KEY, { role: 'student', name: 'Uczeń', email: '', provider: 'email' });
     let pendingLoginRole = currentUser.role || 'student';
     let authMode = 'login';
+    let currentProvider = currentUser.provider || 'email';
+    let sentVerificationCode = '';
 
     let progressMap = loadStorage(PROGRESS_KEY, {});
     let notesMap = loadStorage(NOTES_KEY, {});
     let masteredCards = loadStorage(MASTERED_FLASHCARDS_KEY, {});
     let unlockedCourses = loadStorage(UNLOCKED_COURSES_KEY, {});
 
-    let currentView = currentUser.role === 'creator' ? 'editor' : 'player';
+    let currentView = 'dashboard';
     let activeLessonId = null;
     let activeLessonTab = 'lesson';
     let editorOpenTab = {};
@@ -914,8 +944,9 @@
       return currentUser.role === 'creator';
     }
 
+    // Kliknięcie ikony strony w lewym górnym rogu zawsze prowadzi na stronę główną
     function handleBrandClick() {
-      setView(isCreator() ? 'editor' : 'player');
+      setView('dashboard');
     }
 
     function applyTheme(themeName) {
@@ -979,12 +1010,19 @@
       pendingLoginRole = forceRole || currentUser.role || 'student';
 
       const emailInput = document.getElementById('login-email-input');
+      const codeInput = document.getElementById('login-code-input');
       const nameInput = document.getElementById('login-username-input');
+      const passInput = document.getElementById('login-password-input');
       const errEl = document.getElementById('login-error-msg');
+      const banner = document.getElementById('email-code-banner');
 
       if (emailInput) emailInput.value = currentUser.email || '';
+      if (codeInput) codeInput.value = '';
       if (nameInput) nameInput.value = currentUser.name || '';
+      if (passInput) passInput.value = '';
       if (errEl) errEl.classList.add('hidden');
+      if (banner) banner.classList.add('hidden');
+      sentVerificationCode = '';
 
       switchAuthMode(authMode);
       selectLoginRole(pendingLoginRole);
@@ -1004,10 +1042,8 @@
       const titleEl = document.getElementById('auth-modal-title');
       const loginTab = document.getElementById('auth-mode-login');
       const regTab = document.getElementById('auth-mode-register');
-      const submitBtn = document.getElementById('auth-submit-btn');
 
-      if (titleEl) titleEl.textContent = isReg ? '✨ Rejestracja przez e-mail' : '✉️ Logowanie przez e-mail';
-      if (submitBtn) submitBtn.textContent = isReg ? 'Zarejestruj' : 'Zaloguj';
+      if (titleEl) titleEl.textContent = isReg ? '✨ Rejestracja kodem na e-mail' : '✉️ Logowanie kodem na e-mail';
 
       if (loginTab && regTab) {
         loginTab.className = isReg
@@ -1033,17 +1069,76 @@
       }
     }
 
+    function quickProviderLogin(provider) {
+      currentProvider = provider;
+      const emailInput = document.getElementById('login-email-input');
+      const errEl = document.getElementById('login-error-msg');
+      if (errEl) errEl.classList.add('hidden');
+
+      let val = (emailInput?.value || '').trim().toLowerCase();
+      if (!val || !val.includes('@')) {
+        val = provider === 'apple' ? 'uczen.apple@icloud.com' : 'uczen.gmail@gmail.com';
+        if (emailInput) emailInput.value = val;
+      }
+      sendEmailVerificationCode();
+    }
+
+    function sendEmailVerificationCode() {
+      const emailInput = document.getElementById('login-email-input');
+      const codeInput = document.getElementById('login-code-input');
+      const errEl = document.getElementById('login-error-msg');
+      const banner = document.getElementById('email-code-banner');
+      const targetEl = document.getElementById('code-target-email');
+      const previewEl = document.getElementById('generated-code-preview');
+
+      const emailVal = (emailInput?.value || '').trim().toLowerCase();
+      if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
+        if (errEl) {
+          errEl.textContent = 'Wpisz poprawny adres e-mail, aby wysłać kod.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+      sentVerificationCode = String(Math.floor(100000 + Math.random() * 900000));
+      if (targetEl) targetEl.textContent = emailVal;
+      if (previewEl) previewEl.textContent = sentVerificationCode;
+      if (banner) banner.classList.remove('hidden');
+      if (codeInput) {
+        codeInput.value = sentVerificationCode;
+        codeInput.focus();
+      }
+    }
+
     function confirmLoginRole() {
       const emailInput = document.getElementById('login-email-input');
+      const codeInput = document.getElementById('login-code-input');
       const nameInput = document.getElementById('login-username-input');
+      const passInput = document.getElementById('login-password-input');
       const errEl = document.getElementById('login-error-msg');
 
       const emailVal = (emailInput?.value || '').trim().toLowerCase();
+      const typedCode = (codeInput?.value || '').trim();
       const nameVal = (nameInput?.value || '').trim();
+      const passVal = (passInput?.value || '').trim();
 
       if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
         if (errEl) {
           errEl.textContent = 'Wpisz poprawny adres e-mail.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (!sentVerificationCode) {
+        sendEmailVerificationCode();
+        return;
+      }
+
+      if (!typedCode || typedCode !== sentVerificationCode) {
+        if (errEl) {
+          errEl.textContent = 'Wpisz poprawny kod wysłany na e-mail.';
           errEl.classList.remove('hidden');
         }
         return;
@@ -1057,21 +1152,23 @@
       accountsMap[emailVal] = {
         email: emailVal,
         name: finalName,
-        role: finalRole
+        role: finalRole,
+        provider: currentProvider,
+        passwordSet: Boolean(passVal) || Boolean(savedAccount && savedAccount.passwordSet)
       };
       saveStorage(ACCOUNTS_KEY, accountsMap);
 
       currentUser = {
         email: emailVal,
         name: finalName,
-        role: finalRole
+        role: finalRole,
+        provider: currentProvider
       };
       saveStorage(USER_KEY, currentUser);
 
       updateRoleAccessUI();
       closeLoginModal();
 
-      // Od razu otwieramy właściwą stronę dla wybranej roli
       if (finalRole === 'creator') {
         setView('editor');
       } else {
@@ -1134,11 +1231,11 @@
     function renderAdvisor() {
       const pack = advisorTips[currentAudience] || advisorTips.teens;
       const stageMap = {
-        dashboard: { name: 'Katalog kursów', list: pack.dashboard },
+        dashboard: { name: 'Strona główna', list: pack.dashboard },
         editor: { name: 'Tworzenie kursu (Twórca)', list: pack.editor },
         player: { name: 'Strona ucznia', list: pack.player }
       };
-      const st = stageMap[currentView] || stageMap.player;
+      const st = stageMap[currentView] || stageMap.dashboard;
       const stageEl = document.getElementById('advisor-stage-label');
       const audEl = document.getElementById('advisor-audience-badge');
       const tipEl = document.getElementById('advisor-tip-text');
@@ -2249,7 +2346,7 @@
     try { savedTheme = localStorage.getItem(THEME_KEY) || 'dark'; } catch {}
     updateRoleAccessUI();
     applyTheme(savedTheme);
-    setView(currentView);
+    setView('dashboard');
   </script>
 </body>
 </html>
